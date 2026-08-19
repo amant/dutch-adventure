@@ -1,4 +1,4 @@
-import type { Chapter } from '~/types/learning';
+import type { BuildingBlock, Chapter, Exercise } from '~/types/learning';
 
 export const introductionChapter: Chapter = {
   slug: 'introduceer-jezelf',
@@ -524,6 +524,15 @@ export const talkingAboutDayChapter: Chapter = {
         explanation: 'Use the perfect tense to describe your morning.',
         skills: ['speaking', 'production', 'automaticity'],
         grammar: ['perfect-tense', 'separable-verbs'],
+        buildingBlocks: [
+          { label: 'vanochtend' },
+          { label: 'ik heb ... gedaan', matches: ['gedaan'] },
+          { label: 'ik ben ... gegaan', matches: ['gegaan'] },
+          { label: 'opgestaan' },
+          { label: 'ontbeten' },
+          { label: 'gedoucht' },
+          { label: 'schoongemaakt' },
+        ],
       }],
     },
   ],
@@ -1282,6 +1291,12 @@ export const mediationChapter: Chapter = {
           prompt: 'Explain a "rule" or "process" from your daily life in simple Dutch.',
           skills: ['speaking', 'interaction'],
           grammar: ['subordinate-clauses'],
+          buildingBlocks: [
+            { label: 'eerst' },
+            { label: 'daarna' },
+            { label: 'omdat' },
+            { label: 'je moet ...' },
+          ],
         },
       ],
     },
@@ -8610,12 +8625,67 @@ export const footballCruyffChapter: Chapter = {
   ],
 };
 
+const dutchStopWords = new Set([
+  'aan', 'als', 'bij', 'dat', 'de', 'een', 'en', 'er', 'het', 'ik', 'in', 'is', 'je', 'met', 'naar',
+  'niet', 'om', 'op', 'te', 'van', 'voor', 'wat', 'we', 'wil', 'zijn', 'zo', 'zou',
+]);
+
+const containsDutch = (text: string) => /\b(aan|als|ben|bij|dat|de|een|en|er|gaat|graag|heb|heeft|het|hoe|ik|is|je|kunt|mag|met|naar|niet|om|op|te|u|uw|van|volgens|voor|waarom|wat|we|wilt|wil|zijn|zou)\b/i.test(text);
+
+const targetWords = (text: string) => [...new Set(
+  text.toLowerCase().match(/[a-zÀ-ÿ]+(?:['’][a-zÀ-ÿ]+)?/gi)?.filter(word => word.length > 3 && !dutchStopWords.has(word)) || [],
+)].slice(0, 6);
+
+const derivedBuildingBlocks = (exercise: Exercise): BuildingBlock[] => {
+  const labels = [
+    ...(exercise.vocabulary || []),
+    ...(exercise.idioms || []),
+    ...(exercise.requiredWords || []),
+    ...(exercise.missionGoals || []).flatMap(goal => goal.keywords || []),
+    ...(exercise.debateData?.requiredConnectors || []),
+  ];
+  const target = exercise.target?.trim();
+
+  if (!labels.length && target && !target.includes('...') && target.split(/\s+/).length <= 8) {
+    labels.push(target.replace(/[.!?]+$/, ''));
+  } else if (!labels.length && target) {
+    labels.push(...targetWords(target));
+  }
+
+  if (!labels.length && exercise.kind === 'conversation') {
+    const conversationalText = [exercise.prompt, exercise.simulatorResponse]
+      .filter((text): text is string => !!text && containsDutch(text))
+      .join(' ');
+    labels.push(...targetWords(conversationalText));
+  }
+
+  return [...new Set(labels.map(label => label.trim()).filter(Boolean))].map(label => ({
+    label,
+    matches: [label],
+  }));
+};
+
+const enrichInteractiveExercises = (chapter: Chapter): Chapter => ({
+  ...chapter,
+  stages: chapter.stages.map(stage => ({
+    ...stage,
+    exercises: stage.exercises.map((exercise) => {
+      if (!['personalise', 'conversation', 'debate'].includes(exercise.kind) || exercise.buildingBlocks?.length) {
+        return exercise;
+      }
+
+      const buildingBlocks = derivedBuildingBlocks(exercise);
+      return buildingBlocks.length ? { ...exercise, buildingBlocks } : exercise;
+    }),
+  })),
+});
+
 export const chapters: Chapter[] = [
   introductionChapter, storyChapter, coffeeChapter, directionsChapter, supermarketChapter, timeAndScheduleChapter, a1Capstone,
   bakeryChapter, doctorMission, talkingAboutDayChapter, transitChapter, housingChapter, pastStorytellingChapter, a2Capstone,
   opinionChapter, landlordMission, hotelMission, doubtChapter, connectionChapter, businessEmailChapter, debatingAgreementChapter, civicServicesChapter,
   workDiscussionMission, newsChapter, debatingWorkChapter, salaryNegotiationMission, formalityChapter, presentationChapter, newsSummaryChapter, futureSpeculationChapter, socialNuanceChapter, workplaceChapter, mediationChapter, argumentationChapter, synthesisChapter, morphingChapter, persuasionChapter, paraphrasingChapter, registerChapter, selfCorrectionChapter, circumlocutionChapter, nuanceChapter, collocationChapter, mirroringChapter, precisionChapter, inferenceChapter, understatementChapter, logicalFlowChapter, b2Capstone, erChapter, diplomacyChapter, formalStyleChapter, passiveVoiceChapter, hypotheticalChapter, reportedSpeechChapter, relativeClauseChapter, infinitiveChapter, doubleInfinitiveChapter, concessionChapter, participialChapter, correlativeChapter, conditionalChapter, causalityChapter, prefixVerbChapter, midfieldChapter, fixedPrepositionChapter, pronominalSplittingChapter, aspectualChapter, modalParticlesChapter, topicalisationChapter, maritimeChapter, footballCruyffChapter,
-];
+].map(enrichInteractiveExercises);
 
 export function getChapter(slug: string) {
   return chapters.find(chapter => chapter.slug === slug);

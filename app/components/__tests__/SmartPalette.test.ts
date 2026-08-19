@@ -63,6 +63,27 @@ describe('SmartPalette', () => {
     expect(wrapper.text()).not.toContain('separable-verbs');
   });
 
+  it('shows contextual building blocks instead of abstract grammar labels when provided', async () => {
+    const wrapper = await mountSuspended(SmartPalette, {
+      props: {
+        userText: 'Ik ben vanochtend opgestaan en heb ontbeten.',
+        targetGrammar: ['perfect-tense', 'separable-verbs'],
+        buildingBlocks: [
+          { label: 'vanochtend' },
+          { label: 'ik heb ... gedaan', matches: ['gedaan'] },
+          { label: 'opgestaan' },
+        ],
+      },
+    });
+
+    expect(wrapper.text()).toContain('vanochtend');
+    expect(wrapper.text()).toContain('ik heb ... gedaan');
+    expect(wrapper.text()).toContain('opgestaan');
+    expect(wrapper.text()).not.toContain('voltooide tijd');
+    expect(wrapper.text()).not.toContain('scheidbare werkwoorden');
+    expect(wrapper.text()).toContain('2 / 3 gebruikt');
+  });
+
   it('renders nothing when there are no targets', async () => {
     const wrapper = await mountSuspended(SmartPalette, {
       props: { userText: 'whatever' },

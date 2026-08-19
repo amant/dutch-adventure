@@ -32,6 +32,7 @@ const frontier = computed(() => getFrontierConcepts(3));
       :user-text="response || ''"
       :target-vocabulary="exercise.vocabulary"
       :target-grammar="exercise.grammar"
+      :building-blocks="exercise.buildingBlocks"
       :frontier-concepts="frontier"
     />
 

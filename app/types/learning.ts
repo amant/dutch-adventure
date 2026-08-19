@@ -52,6 +52,11 @@ export type StageKind = 'discover' | 'understand' | 'retrieve' | 'transform' | '
 
 export type ExerciseKind = 'info' | 'typed' | 'conversation' | 'listening' | 'reading' | 'transformation' | 'flexibility' | 'challenge' | 'speed-drill' | 'pragmatic-drill' | 'formality-drill' | 'mediation' | 'connector-drill' | 'recombination-drill' | 'induction' | 'correction-challenge' | 'circumlocution' | 'nuance-drill' | 'collocation-drill' | 'fluency-challenge' | 'mirroring' | 'precision-drill' | 'inference-challenge' | 'morphing-drill' | 'listening-cloze' | 'debate' | 'understatement-drill' | 'cohesion-drill' | 'summary-challenge' | 'er-drill' | 'reframing-drill' | 'pronominal-drill' | 'nominalisation-drill' | 'passive-drill' | 'reported-speech-drill' | 'relative-clause-drill' | 'infinitive-drill' | 'double-infinitive-drill' | 'concession-drill' | 'participial-drill' | 'correlative-drill' | 'conditional-drill' | 'causality-drill' | 'prefix-verb-drill' | 'midfield-drill' | 'fixed-preposition-drill' | 'pronominal-splitting-drill' | 'aspect-drill' | 'modal-particle-drill' | 'topicalisation-drill' | 'personalise';
 
+export interface BuildingBlock {
+  label: string;
+  matches?: string[];
+}
+
 export interface Exercise {
   id: string;
   kind: ExerciseKind;
@@ -74,6 +79,7 @@ export interface Exercise {
   skills: SkillDimension[];
   vocabulary?: string[];
   grammar?: string[];
+  buildingBlocks?: BuildingBlock[];
   idioms?: string[];
   placeholder?: string;
   // For listening ladder

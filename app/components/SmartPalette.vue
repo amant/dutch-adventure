@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { BuildingBlock } from '~/types/learning';
 
 const props = defineProps<{
   userText: string;
   targetVocabulary?: string[];
   targetGrammar?: string[];
+  buildingBlocks?: BuildingBlock[];
   frontierConcepts?: { key: string; kind: string }[];
 }>();
 
@@ -48,20 +50,30 @@ const grammarLabels: Record<string, string> = {
 
 const displayLabel = (label: string) => grammarLabels[label] || label;
 
-const isUsed = (concept: string) => {
+const isUsed = (concepts: string[]) => {
   const normalized = props.userText.toLowerCase();
-  return normalized.includes(concept.toLowerCase());
+  return concepts.some(concept => normalized.includes(concept.toLowerCase()));
 };
 
 const allTargets = computed(() => {
   const items: { label: string; kind: 'vocabulary' | 'grammar' | 'frontier'; isUsed: boolean }[] = [];
 
-  props.targetVocabulary?.forEach(v => items.push({ label: v, kind: 'vocabulary', isUsed: isUsed(v) }));
-  props.targetGrammar?.forEach(g => items.push({ label: displayLabel(g), kind: 'grammar', isUsed: isUsed(g) }));
+  if (props.buildingBlocks?.length) {
+    props.buildingBlocks.forEach((block) => {
+      items.push({
+        label: block.label,
+        kind: 'vocabulary',
+        isUsed: isUsed(block.matches || [block.label]),
+      });
+    });
+  } else {
+    props.targetVocabulary?.forEach(v => items.push({ label: v, kind: 'vocabulary', isUsed: isUsed([v]) }));
+    props.targetGrammar?.forEach(g => items.push({ label: displayLabel(g), kind: 'grammar', isUsed: isUsed([g]) }));
+  }
   props.frontierConcepts?.forEach((f) => {
     // Avoid duplicates if a frontier concept is already a target
     if (!items.some(i => i.label.toLowerCase() === f.key.toLowerCase())) {
-      items.push({ label: f.key, kind: 'frontier', isUsed: isUsed(f.key) });
+      items.push({ label: f.key, kind: 'frontier', isUsed: isUsed([f.key]) });
     }
   });
 
