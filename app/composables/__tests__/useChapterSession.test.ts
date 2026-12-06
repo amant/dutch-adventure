@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import type { Chapter } from '~/types/learning';
 import { useChapterSession } from '~/composables/useChapterSession';
 import { useLearnerMemory } from '~/composables/useLearnerMemory';
+import { useChapterCompletion } from '~/composables/useChapterCompletion';
 
 const makeChapter = (): Chapter => ({
   slug: 'test-chapter',
@@ -79,6 +80,12 @@ describe('useChapterSession', () => {
     const feedback = submit('Ik woon in Amsterdam!');
 
     expect(feedback?.outcome).toBe('correct');
+    expect(feedback?.evidence).toEqual({
+      skills: ['production'],
+      vocabulary: undefined,
+      grammar: undefined,
+      idioms: undefined,
+    });
     expect(state.value.attempts).toHaveLength(1);
     expect(lastAttempt.value?.exerciseId).toBe('ex-1');
     expect(lastAttempt.value?.answer).toBe('Ik woon in Amsterdam!');
@@ -128,5 +135,71 @@ describe('useChapterSession', () => {
     session.hydrate();
     expect(session.state.value.exerciseIndex).toBe(1);
     expect(session.state.value.attempts).toHaveLength(1);
+  });
+
+  it('keeps legacy saved feedback without inventing verification evidence', () => {
+    const chapter = makeChapter();
+    const session = useChapterSession(chapter);
+    localStorage.setItem('dutch-adventure-session-test-chapter', JSON.stringify({
+      chapterSlug: chapter.slug,
+      stageIndex: 0,
+      exerciseIndex: 0,
+      attempts: [{
+        exerciseId: 'ex-1',
+        answer: 'Ik woon in Amsterdam!',
+        feedback: { outcome: 'correct', message: 'Legacy result', skills: ['production'] },
+        createdAt: '2024-01-01T00:00:00.000Z',
+      }],
+      completed: false,
+      memory: { overall: { production: 99 }, vocabulary: {}, grammar: {}, idioms: {} },
+    }));
+    session.hydrated.value = false;
+
+    session.hydrate();
+
+    expect(session.state.value.attempts[0]!.feedback.evidence).toBeUndefined();
+    expect(session.state.value.attempts[0]!.feedback.outcome).toBe('correct');
+  });
+
+  it('upgrades a legacy position, follows moved exercises, and recovers removed ones without losing history', () => {
+    const chapter = makeChapter();
+    const session = useChapterSession(chapter);
+    session.submit('Ik woon in Amsterdam.');
+    const attempts = [...session.state.value.attempts];
+    const storageKey = 'dutch-adventure-session-test-chapter';
+    localStorage.setItem(storageKey, JSON.stringify({ chapterSlug: chapter.slug, stageIndex: 0, exerciseIndex: 1, attempts }));
+    session.hydrate();
+    expect(session.exercise.value?.id).toBe('ex-2');
+    expect(JSON.parse(localStorage.getItem(storageKey)!).exerciseId).toBe('ex-2');
+
+    chapter.stages[1]!.exercises.unshift(chapter.stages[0]!.exercises.pop()!);
+    chapter.stages.reverse();
+    session.hydrated.value = false;
+    session.hydrate();
+    expect(session.stage.value?.id).toBe('stage-2');
+    expect(session.exercise.value?.id).toBe('ex-2');
+
+    chapter.stages[0]!.exercises.shift();
+    session.hydrated.value = false;
+    session.hydrate();
+    expect(session.exercise.value?.id).toBe('ex-3');
+    expect(session.state.value.attempts).toEqual(JSON.parse(JSON.stringify(attempts)));
+
+    const completion = useChapterCompletion();
+    completion.hydrate();
+    session.advance();
+    session.advance();
+    expect(completion.isCompleted(chapter.slug)).toBe(true);
+    session.reset();
+    expect(completion.isCompleted(chapter.slug)).toBe(false);
+  });
+
+  it('leaves a completed save untouched even if its position no longer exists', () => {
+    const session = useChapterSession(makeChapter());
+    const stored = JSON.stringify({ ...session.state.value, completed: true, stageIndex: 99, exerciseId: 'removed' });
+    localStorage.setItem('dutch-adventure-session-test-chapter', stored);
+    session.hydrate();
+    expect(session.state.value.completed).toBe(true);
+    expect(localStorage.getItem('dutch-adventure-session-test-chapter')).toBe(stored);
   });
 });

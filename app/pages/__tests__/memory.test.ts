@@ -49,13 +49,15 @@ describe('memory page', () => {
     memory.value.vocabulary['overtuigen'] = mkState({
       usageHistory: [{ prompt: 'Ik wil je overtuigen.', snippet: 'Ik wil je overtuigen.', date: daysAgo(3), pragmaticScore: 70 }],
     });
-    const setItemSpy = vi.spyOn(sessionStorage, 'setItem');
+    sessionStorage.removeItem('custom-review-exercise');
 
     const wrapper = await mountSuspended(MemoryPage);
     await wrapper.find('.candidate-item').trigger('click');
 
-    expect(setItemSpy).toHaveBeenCalled();
+    expect(JSON.parse(sessionStorage.getItem('custom-review-exercise')!)).toMatchObject({
+      acceptedAnswers: ['Ik wil je overtuigen.'],
+    });
     expect(navigateMock).toHaveBeenCalledWith({ path: '/smart-review', query: { mode: 'custom' } });
-    setItemSpy.mockRestore();
+    sessionStorage.removeItem('custom-review-exercise');
   });
 });

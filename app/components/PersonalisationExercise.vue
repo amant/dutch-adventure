@@ -23,7 +23,7 @@ const frontier = computed(() => getFrontierConcepts(3));
       <div class="content">
         <h3>{{ exercise.prompt }}</h3>
         <p class="muted">
-          Try to use your own life and experiences in your answer.
+          {{ exercise.context || 'Try to use your own life and experiences in your answer.' }}
         </p>
       </div>
     </div>

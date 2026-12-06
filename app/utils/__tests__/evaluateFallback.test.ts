@@ -188,8 +188,8 @@ describe('evaluateFallback', () => {
         requiredWords: ['twee', 'wielen'],
       });
       const fb = evaluateFallback(makeInput(ex, 'ik gebruik twee wielen en een stuur samen'));
-      expect(fb.outcome).toBe('correct');
-      expect(fb.changeModifier).toBe(5);
+      expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
+      expect(fb.evidence).toBeUndefined();
     });
   });
 
@@ -219,7 +219,7 @@ describe('evaluateFallback', () => {
 
     it('accepts a complete flexible answer', () => {
       const fb = evaluateFallback(makeInput(ex(), 'ik rijden graag door de stad'));
-      expect(fb.outcome).toBe('correct');
+      expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
     });
   });
 
@@ -244,8 +244,7 @@ describe('evaluateFallback', () => {
 
     it('accepts a real-world challenge answer', () => {
       const fb = evaluateFallback(makeInput(ex(), 'ik sta vroeg op en drink koffie op het terras'));
-      expect(fb.outcome).toBe('correct');
-      expect(fb.changeModifier).toBe(10);
+      expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
     });
   });
 
@@ -270,19 +269,21 @@ describe('evaluateFallback', () => {
   });
 
   describe('personalise and conversation', () => {
-    it('accepts personal answers above the minimum length', () => {
-      const ex = makeExercise({ kind: 'personalise', vocabulary: ['wonen'], grammar: [] });
-      const fb = evaluateFallback(makeInput(ex, 'ik woon in een klein dorp'));
-      expect(fb.outcome).toBe('correct');
-      expect(fb.changeModifier).toBe(5);
+    it('consistently sends unrelated prose to self-check without credit', () => {
+      const ex = makeExercise({ kind: 'personalise', prompt: 'Where do you live?', target: 'Ik woon in Utrecht.', grammar: ['inversion'] });
+      const evaluate = () => evaluateFallback(makeInput(ex, 'De kat slaapt de hele dag.'));
+      const fb = evaluate();
+      expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true, target: ex.target });
+      expect(fb.evidence).toBeUndefined();
+      for (let i = 0; i < 10; i++) expect(evaluate()).toEqual(fb);
     });
   });
 
   it('accepts free-form typed answers when no expected answer exists', () => {
     const ex = makeExercise({ kind: 'typed' });
     const fb = evaluateFallback(makeInput(ex, 'dit klinkt goed'));
-    expect(fb.outcome).toBe('correct');
-    expect(fb.message).toContain('Keep practicing');
+    expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
+    expect(fb.message).toContain('not graded');
   });
 
   it('returns the generic retry for an unmatched answer', () => {

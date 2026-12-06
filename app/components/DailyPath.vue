@@ -22,8 +22,8 @@ const steps = computed(() => {
 
   // 2. Maintenance (Weak spots)
   const weak = [...Object.entries(memory.value.vocabulary), ...Object.entries(memory.value.grammar)]
-    .filter(([_, s]) => s.encounters > 0 && (s.successes / s.encounters < 0.7))
-    .sort((a, b) => (a[1].successes / a[1].encounters) - (b[1].successes / b[1].encounters))[0];
+    .filter(([_, s]) => s.encounters > 0 && ((s.verifiedSuccesses || 0) / s.encounters < 0.7))
+    .sort((a, b) => ((a[1].verifiedSuccesses || 0) / a[1].encounters) - ((b[1].verifiedSuccesses || 0) / b[1].encounters))[0];
 
   if (weak) {
     items.push({

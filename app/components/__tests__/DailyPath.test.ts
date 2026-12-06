@@ -8,8 +8,13 @@ type LearnerMemory = ReturnType<typeof useLearnerMemory>;
 
 /** Push a vocabulary concept into the frontier band: recognition > 60, production < 30. */
 function seedFrontierConcept(memory: LearnerMemory) {
-  for (let i = 0; i < 13; i++) {
-    memory.recordExposure('wonen');
+  for (let i = 0; i < 6; i++) {
+    memory.record(['recognition'], 'correct', ['wonen'], undefined, undefined, 0, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified recognition',
+      skills: ['recognition'],
+      evidence: { skills: ['recognition'], vocabulary: ['wonen'] },
+    });
   }
 }
 

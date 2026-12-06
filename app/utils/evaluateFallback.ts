@@ -15,9 +15,36 @@ export function evaluateFallback(input: EvaluationInput): Feedback {
   }
 
   const accepted = [target || '', ...(exercise.acceptedAnswers ?? [])].filter(Boolean).map(normalizeAnswer) as string[];
+  const selfCheck = (): Feedback => ({
+    ...base,
+    outcome: 'acceptable',
+    selfCheck: true,
+    target: target || exercise.acceptedAnswers?.[0] || exercise.correction,
+    message: 'Response recorded for self-check. The app has not graded its meaning.',
+    explanation: exercise.explanation || 'Read your answer alongside the prompt. Does it convey what you intended in this situation?',
+  });
 
-  if (accepted.includes(normalized)) {
-    return { ...base, outcome: 'correct', message: 'That sounds perfectly natural!' };
+  if (exercise.kind === 'personalise') {
+    return normalized ? selfCheck() : { ...base, outcome: 'retry', message: 'Write a response before continuing.' };
+  }
+
+  if (normalized && exercise.kind !== 'challenge' && accepted.includes(normalized)) {
+    return {
+      ...base,
+      outcome: 'correct',
+      message: exercise.answerCheck ? 'This matches one of the accepted answers.' : 'That sounds perfectly natural!',
+      evidence: {
+        skills: exercise.skills.filter(skill => skill !== 'speaking' && skill !== 'automaticity'),
+        vocabulary: exercise.vocabulary,
+        grammar: exercise.grammar,
+        idioms: exercise.idioms,
+      },
+    };
+  }
+
+  if (exercise.answerCheck) {
+    const nearMiss = Object.entries(exercise.answerCheck.nearMisses).find(([answer]) => normalizeAnswer(answer) === normalized);
+    return nearMiss ? { ...base, outcome: 'retry', message: nearMiss[1] } : selfCheck();
   }
 
   // Grammar Assistant: Inversion Check
@@ -251,20 +278,13 @@ export function evaluateFallback(input: EvaluationInput): Feedback {
         message: `You missed: ${missing.join(', ')}. Try to combine all target concepts!`,
       };
     }
-    if (normalized.length > 10) {
-      return {
-        ...base,
-        outcome: 'correct',
-        message: 'Excellent recombination! You effectively used multiple concepts in one thought.',
-        changeModifier: (base.changeModifier || 0) + 5,
-      };
-    }
+    if (normalized) return selfCheck();
   }
 
   // Flexibility Drill Evaluation
   if (exercise.kind === 'flexibility') {
     const hasForbidden = exercise.forbiddenWords?.some(w => normalized.includes(w.toLowerCase()));
-    const hasRequired = exercise.requiredWords?.every(w => normalized.includes(w.toLowerCase()));
+    const hasRequired = exercise.requiredWords?.every(w => normalized.includes(w.toLowerCase())) ?? true;
 
     if (hasForbidden) {
       const forbidden = exercise.forbiddenWords?.find(w => normalized.includes(w.toLowerCase()));
@@ -279,13 +299,13 @@ export function evaluateFallback(input: EvaluationInput): Feedback {
       return { ...base, outcome: 'retry', message: 'Try to write a complete sentence to show real flexibility.' };
     }
 
-    return { ...base, outcome: 'correct', message: 'Great job! You successfully used a different structure.' };
+    return selfCheck();
   }
 
   // Final Challenge Evaluation
   if (exercise.kind === 'challenge') {
     const words = normalized.split(' ').filter(Boolean);
-    const minLength = exercise.minimumLength || 0;
+    const minLength = exercise.minimumLength || 1;
 
     if (words.length < minLength) {
       return { ...base, outcome: 'retry', message: `Keep going! Try to write at least ${minLength} words.` };
@@ -295,12 +315,7 @@ export function evaluateFallback(input: EvaluationInput): Feedback {
       return { ...base, outcome: 'retry', message: 'Try to use your own words instead of just repeating the prompt.' };
     }
 
-    return {
-      ...base,
-      outcome: 'correct',
-      message: 'Excellent! You demonstrated real-world usage of these concepts.',
-      changeModifier: (base.changeModifier || 0) + 10,
-    };
+    return selfCheck();
   }
 
   // Pragmatic Drill Evaluation
@@ -313,28 +328,7 @@ export function evaluateFallback(input: EvaluationInput): Feedback {
     }
   }
 
-  // Heuristic for personalised answers / conversations
-  if (exercise.kind === 'personalise' || exercise.kind === 'conversation' || exercise.id.includes('personalise')) {
-    const missingGrammar = exercise.grammar?.find(g => !normalized.includes(g.toLowerCase()));
-    const missingVocab = exercise.vocabulary?.find(v => !normalized.includes(v.toLowerCase()));
-
-    if (normalized.length > 5) {
-      if (missingGrammar && Math.random() < 0.3) {
-        return { ...base, outcome: 'acceptable', message: `Good! But try to use '${missingGrammar}' to make it even better.` };
-      }
-      return {
-        ...base,
-        outcome: 'correct',
-        message: 'Excellent personalisation! You are using the language to talk about yourself.',
-        changeModifier: (base.changeModifier || 0) + 5,
-      };
-    }
-  }
-
-  // Free-form typed exercises (no expected answer): any substantive attempt counts
-  if (exercise.kind === 'typed' && accepted.length === 0 && normalized.length > 0) {
-    return { ...base, outcome: 'correct', message: 'That sounds good! Keep practicing.' };
-  }
+  if (normalized && (exercise.kind === 'conversation' || (exercise.kind === 'typed' && accepted.length === 0))) return selfCheck();
 
   return { ...base, outcome: 'retry', message: 'Not quite. Check the word order or spelling and try again.', correction: exercise.correction };
 }

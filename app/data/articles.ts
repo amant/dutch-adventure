@@ -198,7 +198,7 @@ export const articles: Article[] = [
       context: 'Noem de termijn (binnen hoeveel dagen) en welke documenten je moet meenemen.',
       summaryPoints: [
         { id: 'g1', label: 'Inschrijftermijn', keywords: ['vijf dagen', 'binnen vijf dagen', '5 dagen'] },
-        { id: 'g2', label: 'BRP inschrijving', keywords: ['inschrijven', 'BRP', 'Basisregistratie Personen'] },
+        { id: 'g2', label: 'BRP-inschrijving', keywords: ['inschrijven', 'BRP', 'Basisregistratie Personen'] },
         { id: 'g3', label: 'Benodigde documenten', keywords: ['legitimatiebewijs', 'huurovereenkomst', 'huurcontract', 'documenten'] },
       ],
       vocabulary: ['inschrijven', 'gemeente', 'verplicht', 'legitimatiebewijs', 'huurovereenkomst'],

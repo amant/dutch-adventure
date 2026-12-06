@@ -1,11 +1,13 @@
 import type { Attempt, Chapter, Feedback, PersistedSession } from '~/types/learning';
 import { evaluateResponse, type EvaluationContext } from '~/utils/evaluateResponse';
 import { useLearnerMemory } from '~/composables/useLearnerMemory';
+import { useChapterCompletion } from '~/composables/useChapterCompletion';
 
 const key = (slug: string) => `dutch-adventure-session-${slug}`;
+const firstStage = (chapter: Chapter) => chapter.stages.findIndex(stage => stage.exercises.length > 0);
 const fresh = (chapter: Chapter): PersistedSession => ({
   chapterSlug: chapter.slug,
-  stageIndex: 0,
+  stageIndex: Math.max(0, firstStage(chapter)),
   exerciseIndex: 0,
   attempts: [],
   completed: false,
@@ -27,6 +29,7 @@ export function useChapterSession(chapter: Chapter) {
   const response = ref('');
   const hydrated = useState(`chapter-session-hydrated-${chapter.slug}`, () => false);
   const learnerMemory = useLearnerMemory();
+  const completion = useChapterCompletion();
 
   const stage = computed(() => chapter.stages[state.value.stageIndex]);
   const exercise = computed(() => stage.value?.exercises[state.value.exerciseIndex]);
@@ -38,6 +41,8 @@ export function useChapterSession(chapter: Chapter) {
   });
 
   function persist() {
+    state.value.stageId = stage.value?.id;
+    state.value.exerciseId = exercise.value?.id;
     if (import.meta.client) {
       localStorage.setItem(key(chapter.slug), JSON.stringify(state.value));
     }
@@ -48,8 +53,27 @@ export function useChapterSession(chapter: Chapter) {
     try {
       const parsed = JSON.parse(localStorage.getItem(key(chapter.slug)) ?? '');
       if (parsed?.chapterSlug === chapter.slug && Array.isArray(parsed.attempts)) {
-        // Simple merge/sanitization for the session state
         state.value = { ...fresh(chapter), ...parsed };
+        if (!state.value.completed) {
+          const saved = state.value;
+          const stageById = chapter.stages.findIndex(candidate => candidate.id === saved.stageId);
+          const stageByExercise = chapter.stages.findIndex(candidate => candidate.exercises.some(item => item.id === saved.exerciseId));
+          const sameStageExercise = chapter.stages[stageById]?.exercises.findIndex(item => item.id === saved.exerciseId) ?? -1;
+          if (sameStageExercise >= 0) {
+            saved.stageIndex = stageById;
+            saved.exerciseIndex = sameStageExercise;
+          } else if (stageByExercise >= 0) {
+            saved.stageIndex = stageByExercise;
+            saved.exerciseIndex = chapter.stages[stageByExercise]!.exercises.findIndex(item => item.id === saved.exerciseId);
+          } else if (!saved.stageId && !saved.exerciseId && exercise.value) {
+            // Keep a valid index-only save from an older version.
+          } else {
+            saved.stageIndex = chapter.stages[stageById]?.exercises.length ? stageById : Math.max(0, firstStage(chapter));
+            saved.exerciseIndex = 0;
+          }
+          persist();
+        }
+        completion.setCompleted(chapter.slug, state.value.completed === true);
       }
     } catch { /* Corrupt sessions are discarded. */ }
     hydrated.value = true;
@@ -77,19 +101,23 @@ export function useChapterSession(chapter: Chapter) {
     return feedback;
   }
   function advance() {
+    if (state.value.completed) return;
+    const nextStage = chapter.stages.findIndex((candidate, index) => index > state.value.stageIndex && candidate.exercises.length > 0);
     if (stage.value && state.value.exerciseIndex < stage.value.exercises.length - 1) {
       state.value.exerciseIndex++;
-    } else if (state.value.stageIndex < chapter.stages.length - 1) {
-      state.value.stageIndex++;
+    } else if (nextStage >= 0) {
+      state.value.stageIndex = nextStage;
       state.value.exerciseIndex = 0;
     } else {
       state.value.completed = true;
+      completion.setCompleted(chapter.slug, true);
     }
     persist();
   }
   function reset() {
     state.value = fresh(chapter);
     response.value = '';
+    completion.setCompleted(chapter.slug, false);
     persist();
   }
   return { state, response, hydrated, stage, exercise, lastAttempt, hydrate, submit, advance, reset, memory: learnerMemory.memory };

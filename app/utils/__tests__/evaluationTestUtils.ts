@@ -8,14 +8,18 @@ import { normalizeAnswer } from '~/utils/evaluationHelpers';
  * evaluateResponse test suites so every new module test starts from the
  * same baseline.
  */
-export function makeExercise(overrides: Partial<Exercise> = {}): Exercise {
-  return {
+type ClozeExercise = Extract<Exercise, { kind: 'listening-cloze' }>;
+type ExerciseOverrides = Partial<Exclude<Exercise, ClozeExercise>>
+  | (Partial<ClozeExercise> & Pick<ClozeExercise, 'kind' | 'clozeData'>);
+
+export function makeExercise(overrides: ExerciseOverrides = {}): Exercise {
+  const defaults = {
     id: 'test-exercise',
-    kind: 'typed',
     prompt: 'Schrijf de zin in het Nederlands.',
-    skills: ['production'],
-    ...overrides,
+    skills: ['production'] as Exercise['skills'],
   };
+  if (overrides.kind === 'listening-cloze') return { ...defaults, ...overrides };
+  return { ...defaults, kind: 'typed', ...overrides };
 }
 
 /**

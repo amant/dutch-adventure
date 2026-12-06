@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { Exercise } from '~/types/learning';
 import { evaluateResponse } from '~/utils/evaluateResponse';
 
-function makeExercise(overrides: Partial<Exercise> = {}): Exercise {
+function makeExercise(overrides: Partial<Exclude<Exercise, { kind: 'listening-cloze' }>> = {}): Exercise {
   return {
     id: 'drill-test',
     kind: 'typed',
@@ -136,7 +136,7 @@ describe('evaluateResponse drill kinds', () => {
   });
 });
 
-it('summary-challenge: all points captured or retry with missing labels', () => {
+it('summary-challenge gives the same self-check regardless of keyword coverage', () => {
   const ex = makeExercise({
     kind: 'summary-challenge',
     summaryPoints: [
@@ -145,11 +145,13 @@ it('summary-challenge: all points captured or retry with missing labels', () => 
     ],
   });
 
-  expect(evaluateResponse(ex, 'het probleem heeft een duidelijke oorzaak').outcome).toBe('correct');
+  const full = evaluateResponse(ex, 'het probleem heeft een duidelijke oorzaak');
+  expect(full.selfCheck).toBe(true);
+  expect(full.evidence).toBeUndefined();
 
   const missing = evaluateResponse(ex, 'alleen het probleem');
-  expect(missing.outcome).toBe('retry');
-  expect(missing.message).toContain('de oorzaak');
+  expect(missing).toEqual(full);
+  expect(missing.explanation).toContain('de oorzaak');
 });
 
 it('er-drill: correct option or retry', () => {
@@ -471,7 +473,7 @@ it('recombination-drill: missing words, too short, and success', () => {
   expect(evaluateResponse(ex, 'hoewel kort').outcome).toBe('retry');
 
   const good = evaluateResponse(ex, 'hoewel het regende daardoor bleven we thuis vandaag');
-  expect(good.outcome).toBe('correct');
+  expect(good.selfCheck).toBe(true);
 });
 
 it('flexibility: forbidden word, missing required word, and success', () => {
@@ -485,7 +487,7 @@ it('flexibility: forbidden word, missing required word, and success', () => {
   expect(evaluateResponse(ex, 'vervoer').outcome).toBe('retry');
 
   const good = evaluateResponse(ex, 'mijn vervoer is een snelle optie voor de stad');
-  expect(good.outcome).toBe('correct');
+  expect(good.selfCheck).toBe(true);
 });
 
 it('challenge: too short, repeats prompt, and success', () => {
@@ -499,7 +501,7 @@ it('challenge: too short, repeats prompt, and success', () => {
   expect(evaluateResponse(ex, 'leg uit waarom en nog veel meer woorden hier').outcome).toBe('retry');
 
   const good = evaluateResponse(ex, 'omdat het belangrijk is om duidelijk te zijn');
-  expect(good.outcome).toBe('correct');
+  expect(good.selfCheck).toBe(true);
 });
 
 it('pragmatic-drill: best option, okay option, and unknown', () => {
@@ -523,7 +525,7 @@ it('personalise: uses the language to talk about yourself', () => {
     minimumLength: 5,
   });
 
-  expect(evaluateResponse(ex, 'ik woon in een klein dorp').outcome).toBe('correct');
+  expect(evaluateResponse(ex, 'ik woon in een klein dorp').selfCheck).toBe(true);
 });
 
 it('conversation: flags achieved mission goals', () => {
@@ -562,21 +564,21 @@ it('isSpeaking context boosts speaking skills', () => {
 });
 
 it('boosts pragmatic score and feedback for softeners and fillers', () => {
-  const fb = evaluateResponse(makeExercise(), 'ik wil graag even komen');
+  const fb = evaluateResponse(makeExercise({ target: 'ik wil graag even komen' }), 'ik wil graag even komen');
   expect(fb.outcome).toBe('correct');
   expect(fb.pragmaticScore).toBeGreaterThan(85);
   expect(fb.pragmaticFeedback).toContain('softeners');
 });
 
 it('lowers the pragmatic score for stiff phrasing', () => {
-  const fb = evaluateResponse(makeExercise(), 'ik wil koffie');
+  const fb = evaluateResponse(makeExercise({ target: 'ik wil koffie' }), 'ik wil koffie');
   expect(fb.outcome).toBe('correct');
   expect(fb.pragmaticScore).toBeLessThan(70);
   expect(fb.pragmaticFeedback).toContain('stiff');
 });
 
 it('adds coherence skill when logical connectors are used', () => {
-  const fb = evaluateResponse(makeExercise(), 'daarnaast is het ook belangrijk');
+  const fb = evaluateResponse(makeExercise({ target: 'daarnaast is het ook belangrijk' }), 'daarnaast is het ook belangrijk');
   expect(fb.skills).toContain('coherence');
   expect(fb.changeModifier).toBeGreaterThanOrEqual(2);
   expect(fb.pragmaticFeedback).toContain('connectors');

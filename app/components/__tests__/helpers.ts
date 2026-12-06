@@ -2,13 +2,13 @@ import type { Exercise, Feedback } from '~/types/learning';
 import { useLearnerMemory } from '~/composables/useLearnerMemory';
 
 /** Minimal valid Exercise shared by every drill. */
-export const baseExercise: Exercise = {
+export const baseExercise = {
   id: 'test-exercise',
   kind: 'typed',
   prompt: 'Say: ik woon in Amsterdam.',
   target: 'Ik woon in Amsterdam.',
   skills: ['production'],
-};
+} satisfies Exercise;
 
 export const correctFeedback: Feedback = {
   outcome: 'correct',

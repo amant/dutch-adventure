@@ -106,19 +106,17 @@ const handleChallengeSubmit = (response: string) => {
   const result = evaluateResponse(article.value.challenge, response);
   feedback.value = result;
 
-  if (result.outcome === 'correct' || result.outcome === 'acceptable') {
-    record(
-      result.skills,
-      result.outcome,
-      article.value.challenge.vocabulary,
-      article.value.challenge.grammar,
-      article.value.challenge.idioms,
-      result.changeModifier,
-      response,
-      article.value.challenge.prompt,
-      result,
-    );
-  }
+  record(
+    result.skills,
+    result.outcome,
+    article.value.challenge.vocabulary,
+    article.value.challenge.grammar,
+    article.value.challenge.idioms,
+    result.changeModifier,
+    response,
+    article.value.challenge.prompt,
+    result,
+  );
 };
 
 const handleSubmitChallenge = () => {
@@ -266,10 +264,10 @@ const handleNext = () => {
               v-model="currentResponse"
               :placeholder="article.challenge.placeholder || 'Your response...'"
               rows="4"
-              :disabled="feedback?.outcome === 'correct'"
+              :disabled="feedback?.outcome === 'correct' || feedback?.selfCheck"
             />
             <button
-              v-if="feedback?.outcome !== 'correct'"
+              v-if="feedback?.outcome !== 'correct' && !feedback?.selfCheck"
               class="button full-width"
               @click="handleSubmitChallenge"
             >
@@ -283,9 +281,14 @@ const handleNext = () => {
             :class="feedback.outcome"
           >
             <div class="outcome-header">
-              <span class="icon">{{ feedback.outcome === 'correct' ? '🎉' : '⚠️' }}</span>
+              <span v-if="feedback.selfCheck">Self-check:</span>
+              <span v-else class="icon">{{ feedback.outcome === 'correct' ? '🎉' : '⚠️' }}</span>
               {{ feedback.message }}
             </div>
+            <template v-if="feedback.selfCheck">
+              <p v-if="feedback.target"><b>Example:</b> {{ feedback.target }}</p>
+              <p v-if="feedback.explanation">{{ feedback.explanation }}</p>
+            </template>
 
             <div
               v-if="feedback.correction"
@@ -298,7 +301,7 @@ const handleNext = () => {
             </div>
 
             <div
-              v-if="feedback.outcome === 'correct'"
+              v-if="feedback.outcome === 'correct' || feedback.selfCheck"
               class="success-actions"
             >
               <button

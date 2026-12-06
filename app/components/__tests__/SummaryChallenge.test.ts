@@ -6,8 +6,10 @@ import type { Feedback } from '~/types/learning';
 
 const detailedFeedback: Feedback = {
   ...correctFeedback,
-  changeModifier: 4,
-  explanation: 'Sterke samenvatting!',
+  outcome: 'acceptable',
+  selfCheck: true,
+  message: 'Summary saved for self-check.',
+  explanation: 'Compare with the article.',
 };
 
 describe('SummaryChallenge', () => {
@@ -55,10 +57,10 @@ describe('SummaryChallenge', () => {
 
     expect(wrapper.find('textarea').attributes('disabled')).toBeDefined();
     expect(wrapper.findAll('button').some(b => b.text().includes('Submit Summary'))).toBe(false);
-    expect(wrapper.text()).toContain('correct');
-    expect(wrapper.text()).toContain('+4 mastery');
-    expect(wrapper.text()).toContain('That sounds perfectly natural!');
-    expect(wrapper.text()).toContain('Sterke samenvatting!');
+    expect(wrapper.text()).toContain('Self-check');
+    expect(wrapper.find('.score-badge').exists()).toBe(false);
+    expect(wrapper.text()).toContain('Summary saved for self-check.');
+    expect(wrapper.text()).toContain('Compare with the article.');
 
     await wrapper.findAll('button').find(b => b.text().includes('Continue Exploring'))!.trigger('click');
     expect(wrapper.emitted('next')).toHaveLength(1);

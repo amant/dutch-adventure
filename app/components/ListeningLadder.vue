@@ -30,7 +30,7 @@ const initCloze = () => {
 
 const clozeParts = computed<ClozePart[]>(() => {
   if (props.exercise.kind !== 'listening-cloze' || !props.exercise.clozeData) return [];
-  const parts = props.exercise.clozeData.textWithGaps.split(/(\[..\])/);
+  const parts = props.exercise.clozeData.textWithGaps.split(/(\[\.\.\])/);
   let gapIndex = 0;
   return parts.map((part) => {
     if (part === '[..]') {
@@ -380,16 +380,17 @@ const toggleTranscript = () => {
           Shadowing Mode
         </div>
         <p class="instruction">
-          Repeat the sentence clearly. We'll check your flow.
+          Repeat the sentence, then replay the reference to compare your pronunciation and rhythm.
         </p>
 
         <VoiceInput
           @result="(text: string) => { shadowingResult = text; emit('submit', { answer: text, isShadowing: true }) }"
         />
+        <p v-if="feedback?.isShadowing">{{ feedback.message }} {{ feedback.explanation }}</p>
       </div>
 
       <button
-        v-if="feedback && feedback.outcome !== 'retry' && !isShadowing"
+        v-if="feedback && feedback.outcome !== 'retry'"
         class="button"
         @click="emit('next')"
       >

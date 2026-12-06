@@ -109,7 +109,7 @@ const contextDictionary: Record<string, { target: string; prompt: string; explan
   'negatie-scope': { prompt: 'The manager is not sending the report to the client today.', target: 'De manager stuurt het rapport vandaag niet naar de klant.', explanation: '"Niet" follows definite objects and time, preceding prepositional phrases.' },
 };
 
-export function generateExercisesForConcept(key: string, type: 'vocabulary' | 'grammar', kind: ExerciseKind): Exercise {
+export function generateExercisesForConcept(key: string, type: 'vocabulary' | 'grammar', kind: Exclude<ExerciseKind, 'listening-cloze'>): Exercise {
   const info = contextDictionary[key] || {
     prompt: `Use the concept: ${key}`,
     target: `[Correct usage of ${key}]`,

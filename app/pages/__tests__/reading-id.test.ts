@@ -50,7 +50,8 @@ describe('reading article page', () => {
     expect(wrapper.find('.post-reading-challenge').exists()).toBe(true);
   });
 
-  it('submits the challenge answer and shows feedback', async () => {
+  it('lets the learner self-check the reading challenge and return to the article', async () => {
+    const { memory } = useLearnerMemory();
     const wrapper = await mountSuspended(ReadingArticlePage);
 
     await wrapper.findAll('button').find(b => b.text().includes('Finish Reading'))!.trigger('click');
@@ -58,7 +59,11 @@ describe('reading article page', () => {
     await wrapper.findAll('button').find(b => b.text() === 'Submit Answer')!.trigger('click');
 
     expect(wrapper.find('.feedback').exists()).toBe(true);
-    expect(wrapper.text()).toContain('🎉');
+    expect(wrapper.get('.feedback').text()).toContain('Self-check');
+    expect(wrapper.get('.feedback').text()).toContain('Example:');
+    expect(memory.value.overall.production).toBe(0);
+    await wrapper.findAll('button').find(b => b.text() === 'Back to reading')!.trigger('click');
+    expect(wrapper.find('.post-reading-challenge').exists()).toBe(false);
   });
 
   it('shows the not-found state for an unknown article id', async () => {

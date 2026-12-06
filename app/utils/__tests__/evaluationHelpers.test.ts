@@ -247,6 +247,17 @@ describe('checkCoherenceConnectors', () => {
 });
 
 describe('calculatePragmaticScore', () => {
+  it('does not turn a statement about maths ability into a wellbeing reply', () => {
+    const result = calculatePragmaticScore('ik ben goed in wiskunde', makeExercise({ prompt: 'Say what you are good at.' }));
+    expect(result).toEqual({ score: 70, feedback: '' });
+  });
+
+  it('suggests a wellbeing reply only when the prompt asks how the learner is doing', () => {
+    expect(calculatePragmaticScore('ik ben goed', makeExercise()).feedback).toBe('');
+    const exercise = makeExercise({ prompt: 'Hoe gaat het met je?' });
+    expect(calculatePragmaticScore('ik ben goed', exercise).feedback).toContain('het gaat goed met mij');
+    expect(calculatePragmaticScore('ik ben goed in wiskunde', exercise).feedback).toBe('');
+  });
   it('rewards softeners', () => {
     const result = calculatePragmaticScore('ik wil graag even komen', makeExercise());
     expect(result.score).toBeGreaterThan(70);

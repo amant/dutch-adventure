@@ -54,7 +54,7 @@ function handleSubmit() {
 
       <div class="goals-checklist">
         <div class="eyebrow small">
-          Required Key Points:
+          Points to self-check (keyword hints only):
         </div>
         <div class="points-grid">
           <div
@@ -63,7 +63,7 @@ function handleSubmit() {
             class="point-item"
             :class="{ 'is-captured': capturedPoints.find(p => p.id === point.id) }"
           >
-            <span class="check-icon">{{ capturedPoints.find(p => p.id === point.id) ? '✓' : '○' }}</span>
+            <span class="check-icon">{{ capturedPoints.find(p => p.id === point.id) ? 'Keyword found:' : '○' }}</span>
             <span class="point-label">{{ point.label }}</span>
           </div>
         </div>
@@ -121,13 +121,13 @@ function handleSubmit() {
         :class="feedback.outcome"
       >
         <div class="outcome-header">
-          <span class="outcome-badge">{{ feedback.outcome }}</span>
-          <span class="score-badge">+{{ feedback.changeModifier }} mastery</span>
+          <span class="outcome-badge">{{ feedback.selfCheck ? 'Self-check' : feedback.outcome }}</span>
         </div>
 
         <p class="feedback-message">
           {{ feedback.message }}
         </p>
+        <p v-if="feedback.target"><b>Model summary:</b> {{ feedback.target }}</p>
 
         <div
           v-if="feedback.teacherCorrection"

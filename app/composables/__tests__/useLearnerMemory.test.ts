@@ -14,7 +14,10 @@ const emptyState: ConceptState = {
   coherence: 0,
   idiomatic: 0,
   encounters: 1,
+  practices: 1,
   successes: 1,
+  verifiedSuccesses: 0,
+  verifiedRecalls: 0,
 };
 
 describe('useLearnerMemory', () => {
@@ -36,7 +39,16 @@ describe('useLearnerMemory', () => {
 
   it('record updates overall skills and creates concepts', () => {
     const { memory, record } = useLearnerMemory();
-    record(['production', 'grammar'], 'correct', ['wonen'], ['omdat-clause']);
+    record(['production', 'grammar'], 'correct', ['wonen'], ['omdat-clause'], undefined, 0, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['production', 'grammar'],
+      evidence: {
+        skills: ['production', 'grammar'],
+        vocabulary: ['wonen'],
+        grammar: ['omdat-clause'],
+      },
+    });
 
     expect(memory.value.overall.production).toBe(12);
     expect(memory.value.overall.grammar).toBe(12);
@@ -45,6 +57,7 @@ describe('useLearnerMemory', () => {
     expect(concept).toBeDefined();
     expect(concept!.production).toBe(12);
     expect(concept!.encounters).toBe(1);
+    expect(concept!.practices).toBe(1);
     expect(concept!.successes).toBe(1);
     expect(concept!.lastEncountered).toBeDefined();
 
@@ -53,24 +66,40 @@ describe('useLearnerMemory', () => {
 
   it('record applies the changeModifier and enforces a minimum change', () => {
     const { memory, record } = useLearnerMemory();
-    record(['production'], 'correct', ['wonen'], undefined, undefined, 5);
+    record(['production'], 'correct', ['wonen'], undefined, undefined, 5, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['production'],
+      evidence: { skills: ['production'], vocabulary: ['wonen'] },
+    });
     expect(memory.value.overall.production).toBe(17);
 
     record(['production'], 'retry', ['wonen'], undefined, undefined, -100);
-    expect(memory.value.overall.production).toBe(18);
+    expect(memory.value.overall.production).toBe(17);
   });
 
   it('record caps skill scores at 100', () => {
     const { memory, record } = useLearnerMemory();
-    record(['production'], 'correct', ['wonen'], undefined, undefined, 100);
+    record(['production'], 'correct', ['wonen'], undefined, undefined, 100, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['production'],
+      evidence: { skills: ['production'], vocabulary: ['wonen'] },
+    });
     expect(memory.value.overall.production).toBe(100);
     expect(memory.value.vocabulary['wonen']!.production).toBe(100);
   });
 
   it('record stores usage history for correct answers without duplicates', () => {
     const { memory, record } = useLearnerMemory();
-    record(['production'], 'correct', ['wonen'], undefined, undefined, 0, 'Ik woon in Amsterdam', 'Waar woon je?');
-    record(['production'], 'correct', ['wonen'], undefined, undefined, 0, 'Ik woon in Amsterdam', 'Waar woon je?');
+    const feedback = {
+      outcome: 'correct' as const,
+      message: 'Verified answer',
+      skills: ['production' as const],
+      evidence: { skills: ['production' as const], vocabulary: ['wonen'] },
+    };
+    record(['production'], 'correct', ['wonen'], undefined, undefined, 0, 'Ik woon in Amsterdam', 'Waar woon je?', feedback);
+    record(['production'], 'correct', ['wonen'], undefined, undefined, 0, 'Ik woon in Amsterdam', 'Waar woon je?', feedback);
 
     expect(memory.value.vocabulary['wonen']!.usageHistory).toHaveLength(1);
     expect(memory.value.vocabulary['wonen']!.usageHistory![0]).toMatchObject({
@@ -81,7 +110,12 @@ describe('useLearnerMemory', () => {
 
   it('record tracks response times', () => {
     const { memory, record } = useLearnerMemory();
-    record(['production'], 'correct', ['wonen'], undefined, undefined, 0, undefined, undefined, undefined, 1.5);
+    record(['production'], 'correct', ['wonen'], undefined, undefined, 0, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['production'],
+      evidence: { skills: ['production'], vocabulary: ['wonen'] },
+    }, 1.5);
     expect(memory.value.vocabulary['wonen']!.responseTimes).toEqual([1.5]);
   });
 
@@ -110,22 +144,74 @@ describe('useLearnerMemory', () => {
     expect(memory.value.recentRedlines).toEqual([]);
   });
 
-  it('recordExposure creates a concept and boosts recognition', () => {
+  it('does not award mastery for repeated failures, then credits only verified items', () => {
+    const { memory, record } = useLearnerMemory();
+    for (let attempt = 0; attempt < 41; attempt++) {
+      record(['production'], 'retry', ['wonen']);
+    }
+
+    expect(memory.value.vocabulary['wonen']!.encounters).toBe(41);
+    expect(memory.value.vocabulary['wonen']!.practices).toBe(41);
+    expect(memory.value.vocabulary['wonen']!.successes).toBe(0);
+    expect(memory.value.vocabulary['wonen']!.production).toBe(0);
+    expect(memory.value.overall.production).toBe(0);
+
+    record(['production'], 'correct', ['wonen', 'fietsen'], undefined, undefined, 0, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['production'],
+      evidence: { skills: ['production'], vocabulary: ['wonen'] },
+    });
+
+    expect(memory.value.vocabulary['wonen']!.successes).toBe(1);
+    expect(memory.value.vocabulary['wonen']!.verifiedSuccesses).toBe(1);
+    expect(memory.value.vocabulary['wonen']!.production).toBe(12);
+    expect(memory.value.vocabulary['fietsen']!.successes).toBe(0);
+    expect(memory.value.vocabulary['fietsen']!.verifiedSuccesses).toBe(0);
+    expect(memory.value.vocabulary['fietsen']!.production).toBe(0);
+  });
+
+  it('does not infer verified recall from an old aggregate score', () => {
+    const { memory, hydrate, hydrated } = useLearnerMemory();
+    localStorage.setItem('dutch-adventure-memory', JSON.stringify({
+      overall: { production: 99 },
+      vocabulary: { wonen: { production: 99, encounters: 41, successes: 0 } },
+    }));
+    hydrated.value = false;
+
+    hydrate();
+
+    expect(memory.value.overall.production).toBe(99);
+    expect(memory.value.vocabulary.wonen!.production).toBe(99);
+    expect(memory.value.vocabulary.wonen!.successes).toBe(0);
+    expect(memory.value.vocabulary.wonen!.verifiedSuccesses).toBe(0);
+    expect(memory.value.vocabulary.wonen!.verifiedRecalls).toBe(0);
+    expect(useLearnerMemory().getWordState('wonen')).not.toBe('mastered');
+  });
+
+  it('recordExposure creates an encounter without claiming recognition or recall', () => {
     const { memory, recordExposure } = useLearnerMemory();
     recordExposure('fiets');
 
     const concept = memory.value.vocabulary['fiets'];
     expect(concept).toBeDefined();
     expect(concept!.encounters).toBe(1);
-    expect(concept!.successes).toBe(1);
-    expect(concept!.recognition).toBe(5);
-    expect(concept!.meaning).toBe(5);
+    expect(concept!.practices).toBe(0);
+    expect(concept!.successes).toBe(0);
+    expect(concept!.verifiedRecalls).toBe(0);
+    expect(concept!.recognition).toBe(0);
+    expect(concept!.meaning).toBe(0);
     expect(concept!.lastEncountered).toBeDefined();
   });
 
   it('getWeakConcepts returns the weakest concepts first', () => {
     const { record, getWeakConcepts } = useLearnerMemory();
-    record(['production'], 'correct', ['sterk'], undefined, undefined, 100);
+    record(['production'], 'correct', ['sterk'], undefined, undefined, 100, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['production'],
+      evidence: { skills: ['production'], vocabulary: ['sterk'] },
+    });
     record(['production'], 'retry', ['zwak']);
 
     const result = getWeakConcepts();
@@ -135,7 +221,12 @@ describe('useLearnerMemory', () => {
   it('getFrontierConcepts returns high-recognition / low-production concepts', () => {
     const { recordExposure, record, getFrontierConcepts } = useLearnerMemory();
     recordExposure('zon');
-    record(['recognition'], 'correct', ['zon'], undefined, undefined, 60);
+    record(['recognition'], 'correct', ['zon'], undefined, undefined, 60, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['recognition'],
+      evidence: { skills: ['recognition'], vocabulary: ['zon'] },
+    });
 
     const frontier = getFrontierConcepts();
     expect(frontier).toHaveLength(1);
@@ -149,13 +240,28 @@ describe('useLearnerMemory', () => {
 
     expect(getWordState('onbekend')).toBe('new');
 
-    record(['production'], 'correct', ['meester'], undefined, undefined, 100);
+    record(['production'], 'correct', ['meester'], undefined, undefined, 100, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['production'],
+      evidence: { skills: ['production'], vocabulary: ['meester'] },
+    });
     expect(getWordState('meester')).toBe('mastered');
 
-    record(['recognition'], 'correct', ['grens'], undefined, undefined, 60);
+    record(['recognition'], 'correct', ['grens'], undefined, undefined, 60, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['recognition'],
+      evidence: { skills: ['recognition'], vocabulary: ['grens'] },
+    });
     expect(getWordState('grens')).toBe('frontier');
 
-    record(['recognition'], 'correct', ['bekend'], undefined, undefined, 30);
+    record(['recognition'], 'correct', ['bekend'], undefined, undefined, 30, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['recognition'],
+      evidence: { skills: ['recognition'], vocabulary: ['bekend'] },
+    });
     expect(getWordState('bekend')).toBe('recognized');
   });
 
@@ -190,7 +296,12 @@ describe('useLearnerMemory', () => {
   it('caps response times at 10 and usage history at 5 entries', () => {
     const { memory, record } = useLearnerMemory();
     for (let i = 0; i < 11; i++) {
-      record(['production'], 'correct', ['wonen'], undefined, undefined, 0, `Ik woon ${i}`, 'Waar woon je?', undefined, 0.5);
+      record(['production'], 'correct', ['wonen'], undefined, undefined, 0, `Ik woon ${i}`, 'Waar woon je?', {
+        outcome: 'correct',
+        message: 'Verified answer',
+        skills: ['production'],
+        evidence: { skills: ['production'], vocabulary: ['wonen'] },
+      }, 0.5);
     }
 
     expect(memory.value.vocabulary['wonen']!.responseTimes).toHaveLength(10);
@@ -229,8 +340,18 @@ describe('useLearnerMemory', () => {
 
   it('getFrontierConcepts includes grammar concepts and sorts by passive strength', () => {
     const { record, getFrontierConcepts } = useLearnerMemory();
-    record(['recognition'], 'correct', ['wonen'], undefined, undefined, 60);
-    record(['recognition'], 'correct', undefined, ['omdat-clause'], undefined, 60);
+    record(['recognition'], 'correct', ['wonen'], undefined, undefined, 60, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['recognition'],
+      evidence: { skills: ['recognition'], vocabulary: ['wonen'] },
+    });
+    record(['recognition'], 'correct', undefined, ['omdat-clause'], undefined, 60, undefined, undefined, {
+      outcome: 'correct',
+      message: 'Verified answer',
+      skills: ['recognition'],
+      evidence: { skills: ['recognition'], grammar: ['omdat-clause'] },
+    });
 
     const frontier = getFrontierConcepts();
     expect(frontier.some(f => f.kind === 'vocabulary')).toBe(true);

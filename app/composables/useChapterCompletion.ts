@@ -13,12 +13,14 @@ export function useChapterCompletion() {
   function hydrate() {
     if (hydrated.value || !import.meta.client) return;
     try {
-      const next: Record<string, boolean> = {};
+      const next: Record<string, boolean> = { ...completed.value };
       chapters.forEach((chapter) => {
         const raw = localStorage.getItem(sessionKey(chapter.slug));
         if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed?.completed === true) next[chapter.slug] = true;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed?.completed === true) next[chapter.slug] = true;
+        } catch { /* Ignore only the corrupt chapter. */ }
       });
       completed.value = next;
     } catch { /* Corrupt sessions are discarded. */ }
@@ -29,10 +31,15 @@ export function useChapterCompletion() {
     return !!completed.value[slug];
   }
 
+  function setCompleted(slug: string, value: boolean) {
+    if (value) completed.value[slug] = true;
+    else delete completed.value[slug];
+  }
+
   function reset() {
     completed.value = {};
     hydrated.value = false;
   }
 
-  return { completed, hydrated, hydrate, isCompleted, reset };
+  return { completed, hydrated, hydrate, isCompleted, setCompleted, reset };
 }

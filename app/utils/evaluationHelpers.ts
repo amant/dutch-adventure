@@ -1124,13 +1124,13 @@ export function checkMidfieldOrderError(
   },
 ): GrammarCheckResult {
   // 1. Check: "niet een" instead of "geen"
-  if (/\bniet\s+een\b/i.test(normalized)) {
+  if (/\bniet\s+een\b/i.test(normalized) && !/\bmaar\b/.test(normalized)) {
     return {
       found: true,
-      message: 'In Dutch, do not use "niet een" to negate an indefinite noun. Use "geen" instead (e.g. "geen fout", "geen rapport").',
+      message: 'If you mean “no” or “not any”, use "geen" (e.g. "geen fout", "geen rapport").',
       miniLesson: {
         title: 'Negation: Geen vs Niet Een',
-        content: 'Dutch always negates indefinite nouns (nouns preceded by "een" or plural nouns with no article) using "geen", never "niet een".',
+        content: 'Use "geen" for ordinary negation: "Ik bestelde geen koffie." To contrast options, you can use "niet … maar …": "Ik bestelde niet één kop koffie, maar een hele kan."',
         example: {
           wrong: 'Hij heeft gisteren niet een e-mail gestuurd.',
           right: 'Hij heeft gisteren geen e-mail gestuurd.',
@@ -2472,11 +2472,15 @@ export function calculatePragmaticScore(normalized: string, exercise: Exercise):
     feedback = feedback ? feedback + ' Also, your use of particles is very natural.' : 'Great use of Dutch particles! This is very native-like.';
   }
 
+  const wellbeingPrompt = /^(?:hoe gaat het(?: met (?:je|jou|u))?|how are you)\s*\?/i.test(exercise.prompt.trim());
+  if (wellbeingPrompt && normalized === 'ik ben goed') {
+    return { score: 50, feedback: 'To say how you are doing, try “het gaat goed met mij”.' };
+  }
+
   // 3. Stiff phrasing (Direct translation from English)
   const stiffPhrases: { stiff: string; better: string; softenedBy?: string[] }[] = [
     { stiff: 'ik wil', better: 'ik zou graag ... willen', softenedBy: ['graag', 'even', 'misschien', 'wel', 'eens', 'hoor', 'nou'] },
     { stiff: 'kan ik hebben', better: 'mag ik' },
-    { stiff: 'ik ben goed', better: 'het gaat goed met mij' },
   ];
 
   for (const p of stiffPhrases) {

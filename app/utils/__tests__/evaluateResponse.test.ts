@@ -86,15 +86,15 @@ describe('evaluateResponse pipeline', () => {
     expect(fb.changeModifier).toBe(4);
   });
 
-  it('flags shadowing as correct when closely matched', () => {
+  it('reports a matching transcript without judging speech', () => {
     const fb = evaluateResponse(
       makeExercise({ target: 'Ik woon in Amsterdam.' }),
       'Ik woon in Amsterdam.',
       { isShadowing: true },
     );
-    expect(fb.outcome).toBe('correct');
-    expect(fb.isShadowing).toBe(true);
-    expect(fb.skills).toEqual(expect.arrayContaining(['speaking', 'automaticity']));
+    expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true, isShadowing: true });
+    expect(fb.evidence).toBeUndefined();
+    expect(fb.pragmaticScore).toBeUndefined();
   });
 
   it('flags shadowing as acceptable when partially matched', () => {
@@ -106,13 +106,14 @@ describe('evaluateResponse pipeline', () => {
     expect(fb.outcome).toBe('acceptable');
   });
 
-  it('flags shadowing as retry when poorly matched', () => {
+  it('lets a learner self-check a transcript mismatch', () => {
     const fb = evaluateResponse(
       makeExercise({ target: 'Ik woon in Amsterdam.' }),
       'blauw',
       { isShadowing: true },
     );
-    expect(fb.outcome).toBe('retry');
+    expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
+    expect(fb.message).toContain('transcript differs');
   });
 
   it('evaluates listening cloze answers', () => {
@@ -170,32 +171,33 @@ describe('evaluateResponse pipeline', () => {
     expect(fb.message).toContain('Mixing formal');
   });
 
-  it('accepts personalise answers above minimum length', () => {
+  it('records personal answers without a grade', () => {
     const fb = evaluateResponse(
       makeExercise({ kind: 'personalise', vocabulary: [], grammar: [] }),
       'ik ben moe vandaag',
     );
-    expect(fb.outcome).toBe('correct');
+    expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
+    expect(fb.evidence).toBeUndefined();
   });
 });
 
 describe('evaluateResponse post-processing', () => {
   describe('pragmatic analysis', () => {
     it('adds a pragmatic score and feedback for softeners', () => {
-      const fb = evaluateResponse(makeExercise(), 'ik wil graag even komen');
+      const fb = evaluateResponse(makeExercise({ target: 'ik wil graag even komen' }), 'ik wil graag even komen');
       expect(fb.outcome).toBe('correct');
       expect(fb.pragmaticScore).toBe(90);
       expect(fb.pragmaticFeedback).toContain('softeners');
     });
 
     it('adds the pragmatic skill when the score is above 70', () => {
-      const fb = evaluateResponse(makeExercise(), 'ik wil graag even komen');
+      const fb = evaluateResponse(makeExercise({ target: 'ik wil graag even komen' }), 'ik wil graag even komen');
       expect(fb.pragmaticScore!).toBeGreaterThan(70);
       expect(fb.skills).toContain('pragmatic');
     });
 
     it('lowers the pragmatic score for stiff phrasing', () => {
-      const fb = evaluateResponse(makeExercise(), 'ik wil koffie');
+      const fb = evaluateResponse(makeExercise({ target: 'ik wil koffie' }), 'ik wil koffie');
       expect(fb.outcome).toBe('correct');
       expect(fb.pragmaticScore).toBe(50);
       expect(fb.pragmaticFeedback).toContain('stiff');
@@ -212,14 +214,14 @@ describe('evaluateResponse post-processing', () => {
 
   describe('coherence analysis', () => {
     it('adds the coherence skill, modifier, and feedback for connectors', () => {
-      const fb = evaluateResponse(makeExercise(), 'daarnaast is het ook belangrijk');
+      const fb = evaluateResponse(makeExercise({ target: 'daarnaast is het ook belangrijk' }), 'daarnaast is het ook belangrijk');
       expect(fb.skills).toContain('coherence');
       expect(fb.changeModifier).toBe(4); // 2 connectors * 2
       expect(fb.pragmaticFeedback).toContain('connectors');
     });
 
     it('appends connector feedback to an existing pragmatic feedback', () => {
-      const fb = evaluateResponse(makeExercise(), 'ik wil graag even daarnaast komen');
+      const fb = evaluateResponse(makeExercise({ target: 'ik wil graag even daarnaast komen' }), 'ik wil graag even daarnaast komen');
       expect(fb.pragmaticFeedback).toContain('softeners');
       expect(fb.pragmaticFeedback).toContain('connectors');
       expect(fb.skills).toContain('coherence');

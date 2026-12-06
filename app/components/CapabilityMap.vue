@@ -17,20 +17,25 @@ const getCapabilityStatus = (chapter: typeof chapters[0]): CapabilityStatus => {
   const grammar = chapter.stages.flatMap(s => s.exercises.flatMap(e => e.grammar || []));
 
   const scores: number[] = [];
+  const verifiedProduction: boolean[] = [];
   vocab.forEach((v) => {
     if (memory.value.vocabulary[v]) {
-      scores.push((memory.value.vocabulary[v].production + memory.value.vocabulary[v].automaticity) / 2);
+      const state = memory.value.vocabulary[v];
+      scores.push((state.production + state.automaticity) / 2);
+      verifiedProduction.push((state.verifiedProduction ?? 0) > 80);
     }
   });
   grammar.forEach((g) => {
     if (memory.value.grammar[g]) {
-      scores.push((memory.value.grammar[g].production + memory.value.grammar[g].automaticity) / 2);
+      const state = memory.value.grammar[g];
+      scores.push((state.production + state.automaticity) / 2);
+      verifiedProduction.push((state.verifiedProduction ?? 0) > 80);
     }
   });
 
   const avg = scores.length > 0 ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
 
-  if (avg > 80) return 'mastered';
+  if (verifiedProduction.length > 0 && verifiedProduction.length === vocab.length + grammar.length && verifiedProduction.every(Boolean)) return 'mastered';
   if (isCompleted(chapter.slug)) return 'completed';
   if (avg > 20) return 'in-progress';
   return 'not-started';

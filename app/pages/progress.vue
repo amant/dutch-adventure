@@ -8,8 +8,8 @@ onMounted(hydrate);
 
 const readingStats = computed(() => {
   const allVocab = Object.values(memory.value.vocabulary);
-  const mastered = allVocab.filter(v => v.production > 80).length;
-  const recognized = allVocab.filter(v => v.recognition > 50 && v.production <= 80).length;
+  const mastered = allVocab.filter(v => (v.verifiedProduction ?? 0) > 80).length;
+  const recognized = allVocab.filter(v => v.recognition > 50 && (v.verifiedProduction ?? 0) <= 80).length;
   const totalEncountered = allVocab.length;
 
   // Calculate avg coverage across articles
@@ -102,7 +102,7 @@ const canDoItems = computed(() => {
 
 const recentGains = computed(() => {
   const items = [...Object.entries(memory.value.vocabulary), ...Object.entries(memory.value.grammar)]
-    .filter(([_, state]) => state.encounters > 3 && state.successes / state.encounters > 0.8)
+    .filter(([_, state]) => state.practices > 3 && state.verifiedSuccesses / state.practices > 0.8)
     .sort((a, b) => new Date(b[1].lastEncountered || 0).getTime() - new Date(a[1].lastEncountered || 0).getTime())
     .slice(0, 3)
     .map(([key, state]) => ({
@@ -361,12 +361,12 @@ const retrievalTrend = computed(() => {
             <span class="value">{{ Object.keys(memory.vocabulary).length }}</span>
           </div>
           <div class="stat">
-            <span class="label">Mastered in Context</span>
-            <span class="value">{{ Object.values(memory.vocabulary).filter(v => v.recognition > 70).length }}</span>
+            <span class="label">Words Practised</span>
+            <span class="value">{{ Object.values(memory.vocabulary).filter(v => v.practices > 0).length }}</span>
           </div>
           <div class="stat">
-            <span class="label">Reading Accuracy</span>
-            <span class="value">{{ Math.round((Object.values(memory.vocabulary).reduce((acc, v) => acc + (v.successes / (v.encounters || 1)), 0) / (Object.keys(memory.vocabulary).length || 1)) * 100) }}%</span>
+            <span class="label">Words Recalled Successfully</span>
+            <span class="value">{{ Object.values(memory.vocabulary).filter(v => v.verifiedRecalls > 0).length }}</span>
           </div>
         </div>
       </div>

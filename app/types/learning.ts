@@ -18,7 +18,11 @@ export interface ConceptState {
   interaction?: number;
   analysis?: number;
   encounters: number;
+  practices: number;
   successes: number;
+  verifiedSuccesses: number;
+  verifiedRecalls: number;
+  verifiedProduction?: number;
   lastEncountered?: string;
   usageHistory?: { prompt: string; snippet: string; date: string; pragmaticScore?: number }[];
   redlineHistory?: { userAnswer: string; naturalCorrection: string; date: string }[];
@@ -57,18 +61,13 @@ export interface BuildingBlock {
   matches?: string[];
 }
 
-export interface Exercise {
+interface ExerciseFields {
   id: string;
-  kind: ExerciseKind;
   prompt: string;
   context?: string;
   target?: string;
   acceptedAnswers?: string[];
-  // For cloze
-  clozeData?: {
-    textWithGaps: string; // e.g. "Ik [..] naar huis [..] het regent."
-    answers: string[];
-  };
+  answerCheck?: { nearMisses: Record<string, string> };
   // For debate
   debateData?: {
     phases: { id: string; label: string; prompt: string }[];
@@ -349,6 +348,16 @@ export interface Exercise {
   };
 }
 
+export interface ListeningClozeData {
+  textWithGaps: string;
+  answers: [string, ...string[]];
+}
+
+export type Exercise = ExerciseFields & (
+  | { kind: 'listening-cloze'; clozeData: ListeningClozeData }
+  | { kind: Exclude<ExerciseKind, 'listening-cloze'>; clozeData?: never }
+);
+
 export interface ChapterStage {
   id: string;
   title: string;
@@ -371,6 +380,13 @@ export interface Chapter {
 }
 
 export type FeedbackOutcome = 'correct' | 'acceptable' | 'retry';
+
+export interface FeedbackEvidence {
+  skills: SkillDimension[];
+  vocabulary?: string[];
+  grammar?: string[];
+  idioms?: string[];
+}
 
 export interface Feedback {
   outcome: FeedbackOutcome;
@@ -403,6 +419,8 @@ export interface Feedback {
   achievedGoalIds?: string[];
   requiredRegister?: 'formal' | 'informal';
   mediationPointsAchieved?: string[];
+  evidence?: FeedbackEvidence;
+  selfCheck?: boolean;
 }
 
 export interface Attempt {
@@ -414,6 +432,8 @@ export interface Attempt {
 
 export interface PersistedSession {
   chapterSlug: string;
+  stageId?: string;
+  exerciseId?: string;
   stageIndex: number;
   exerciseIndex: number;
   attempts: Attempt[];

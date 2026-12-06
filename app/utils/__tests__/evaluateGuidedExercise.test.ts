@@ -93,17 +93,22 @@ describe('evaluateGuidedExercise', () => {
       expect(fb.outcome).toBe('retry');
       expect(fb.message).toContain('You missed 1 word');
     });
+
+    it.each([[], ['zon'], ['zon', 'regent', 'extra'], ['zon', '']].map(answers => ({ answers })))('rejects incomplete or extra gap answers: $answers', ({ answers }) => {
+      const fb = evaluateGuidedExercise(makeInput(ex(), '', { clozeAnswers: answers }))!;
+      expect(fb.outcome).toBe('retry');
+      expect(fb.evidence).toBeUndefined();
+    });
   });
 
   describe('shadowing', () => {
     const ex = () => makeExercise({ target: 'Ik woon in Amsterdam.' });
 
-    it('accepts closely matched shadowing and adds speaking/automaticity', () => {
+    it('reports a transcript match without grading speaking or automaticity', () => {
       const fb = evaluateGuidedExercise(makeInput(ex(), 'Ik woon in Amsterdam.', { isShadowing: true }))!;
-      expect(fb.outcome).toBe('correct');
-      expect(fb.isShadowing).toBe(true);
-      expect(fb.skills).toEqual(expect.arrayContaining(['speaking', 'automaticity']));
-      expect(fb.changeModifier).toBe(8);
+      expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true, isShadowing: true });
+      expect(fb.message).toContain('transcript matches');
+      expect(fb.evidence).toBeUndefined();
     });
 
     it('accepts partially matched shadowing', () => {
@@ -112,9 +117,10 @@ describe('evaluateGuidedExercise', () => {
       expect(fb.isShadowing).toBe(true);
     });
 
-    it('rejects poorly matched shadowing', () => {
+    it('reports a mismatch without judging rhythm', () => {
       const fb = evaluateGuidedExercise(makeInput(ex(), 'blauw', { isShadowing: true }))!;
-      expect(fb.outcome).toBe('retry');
+      expect(fb.outcome).toBe('acceptable');
+      expect(fb.message).toContain('transcript differs');
       expect(fb.isShadowing).toBe(true);
     });
   });
@@ -282,15 +288,16 @@ describe('evaluateGuidedExercise', () => {
       ],
     });
 
-    it('accepts when all points are captured', () => {
-      const fb = evaluateGuidedExercise(makeInput(ex(), 'het probleem heeft een duidelijke oorzaak'))!;
-      expect(fb.outcome).toBe('correct');
+    it('does not credit contradictory prose containing every keyword', () => {
+      const fb = evaluateGuidedExercise(makeInput(ex(), 'Er is geen probleem en er is geen oorzaak.'))!;
+      expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
+      expect(fb.evidence).toBeUndefined();
     });
 
-    it('lists the missing points', () => {
+    it('lists points to compare without claiming a keyword absence is a missing idea', () => {
       const fb = evaluateGuidedExercise(makeInput(ex(), 'alleen het probleem'))!;
-      expect(fb.outcome).toBe('retry');
-      expect(fb.message).toContain('de oorzaak');
+      expect(fb.outcome).toBe('acceptable');
+      expect(fb.explanation).toContain('de oorzaak');
     });
   });
 });

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { Exercise } from '~/types/learning';
 import { evaluateResponse } from '~/utils/evaluateResponse';
 
-function makeExercise(overrides: Partial<Exercise> = {}): Exercise {
+function makeExercise(overrides: Partial<Exclude<Exercise, { kind: 'listening-cloze' }>> = {}): Exercise {
   return {
     id: 'grammar-test',
     kind: 'typed',

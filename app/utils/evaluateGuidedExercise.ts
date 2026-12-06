@@ -1,10 +1,26 @@
 import type { Feedback } from '~/types/learning';
 import type { EvaluationInput } from './evaluateExercise';
 import * as helpers from './evaluationHelpers';
+import { isValidListeningCloze } from './listeningCloze';
 
 export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undefined {
   const { exercise, normalized, context, target, base } = input;
-  const { normalizeAnswer, calculateSimilarity } = helpers;
+  const { normalizeAnswer } = helpers;
+
+  if (context?.isShadowing) {
+    const reference = exercise.transcript || target;
+    const matches = !!normalized && normalized === normalizeAnswer(reference || '');
+    return {
+      ...base,
+      outcome: 'acceptable',
+      selfCheck: true,
+      isShadowing: true,
+      target: reference,
+      message: matches ? 'The transcript matches the reference.' : normalized
+        ? 'The transcript differs from the reference.' : 'No words were captured in the transcript.',
+      explanation: 'This compares words, not pronunciation or rhythm. Replay the reference and listen for stress, pace, and pauses.',
+    };
+  }
 
   if (exercise.kind === 'induction' && exercise.inductionData) {
     const selectedOption = exercise.inductionData.options.find(
@@ -16,6 +32,7 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
         ...base,
         outcome: 'correct',
         message: 'Correct! You identified the pattern.',
+        evidence: { skills: base.skills.filter(skill => skill !== 'production' && skill !== 'speaking' && skill !== 'automaticity'), grammar: exercise.grammar },
         changeModifier: (base.changeModifier || 0) + 3,
       };
     }
@@ -41,6 +58,7 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
           ...base,
           outcome: 'correct',
           message: isFinalStep ? 'Final morph complete! You successfully evolved the sentence.' : 'Step correct! Now for the next change.',
+          evidence: isFinalStep ? { skills: base.skills.filter(skill => skill !== 'speaking' && skill !== 'automaticity') } : undefined,
           changeModifier: (base.changeModifier || 0) + 2,
         };
       } else {
@@ -55,23 +73,24 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
   }
 
   // Listening Cloze Evaluation
-  if (exercise.kind === 'listening-cloze' && exercise.clozeData) {
+  if (exercise.kind === 'listening-cloze') {
+    if (!isValidListeningCloze(exercise.clozeData)) {
+      return { ...base, outcome: 'retry', message: 'This exercise is missing valid gap answers.' };
+    }
     const userAnswers = context?.clozeAnswers || [];
     const correctAnswers = exercise.clozeData.answers;
 
-    const mistakes: number[] = [];
-    userAnswers.forEach((ans, idx) => {
-      const expected = correctAnswers[idx] || '';
-      if (normalizeAnswer(ans || '') !== normalizeAnswer(expected)) {
-        mistakes.push(idx);
-      }
-    });
+    if (userAnswers.length !== correctAnswers.length) {
+      return { ...base, outcome: 'retry', message: 'Enter one answer for each gap.' };
+    }
+    const mistakes = correctAnswers.filter((expected, idx) => normalizeAnswer(userAnswers[idx] ?? '') !== normalizeAnswer(expected));
 
     if (mistakes.length === 0) {
       return {
         ...base,
         outcome: 'correct',
-        message: 'Excellent transcription! You caught every word.',
+        message: 'All gap answers match.',
+        evidence: { skills: base.skills.filter(skill => skill === 'listening' || skill === 'spelling') },
         changeModifier: (base.changeModifier || 0) + 2,
       };
     } else {
@@ -84,39 +103,6 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
     }
   }
 
-  // Shadowing check
-  if (context?.isShadowing) {
-    const targetText = normalizeAnswer(exercise.transcript || exercise.target || '');
-    const score = calculateSimilarity(normalized, targetText);
-
-    if (score > 0.85) {
-      return {
-        ...base,
-        outcome: 'correct',
-        message: 'Excellent flow! You matched the native pace and rhythm perfectly.',
-        isShadowing: true,
-        natural: exercise.transcript || exercise.target,
-        skills: [...base.skills, 'speaking', 'automaticity'],
-        changeModifier: (base.changeModifier || 0) + 8,
-      };
-    } else if (score > 0.6) {
-      return {
-        ...base,
-        outcome: 'acceptable',
-        message: 'Good attempt, but your rhythm was a bit off. Try to mimic the speaker more closely.',
-        isShadowing: true,
-        skills: [...base.skills, 'speaking', 'automaticity'],
-        changeModifier: (base.changeModifier || 0) + 2,
-      };
-    } else {
-      return {
-        ...base,
-        outcome: 'retry',
-        message: 'That was a bit stumbling. Listen to the audio again and try to repeat it in one smooth breath.',
-        isShadowing: true,
-      };
-    }
-  }
 
   // Mediation check
   if (exercise.kind === 'mediation' && exercise.mediationPoints) {
@@ -234,11 +220,12 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
 
   // Collocation Drill Evaluation
   if (exercise.kind === 'collocation-drill') {
-    if (exercise.target && normalized === exercise.target.toLowerCase()) {
+    if (exercise.target && normalized === normalizeAnswer(exercise.target)) {
       return {
         ...base,
         outcome: 'correct',
         message: 'Exactly! That\'s the most natural pairing.',
+        evidence: { skills: base.skills.filter(skill => skill !== 'speaking' && skill !== 'automaticity'), vocabulary: exercise.vocabulary },
         changeModifier: (base.changeModifier || 0) + 2,
       };
     } else if (exercise.forbiddenWords?.some(w => normalized.includes(w.toLowerCase()))) {
@@ -284,11 +271,12 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
   // Cohesion Drill Evaluation
   if (exercise.kind === 'cohesion-drill') {
     const targetText = normalizeAnswer(exercise.target || '');
-    if (normalized === targetText) {
+    if (targetText && normalized === targetText) {
       return {
         ...base,
         outcome: 'correct',
         message: 'Excellent! You reordered the sentences into a logical, coherent paragraph.',
+        evidence: { skills: base.skills.filter(skill => skill === 'coherence' || skill === 'analysis') },
         changeModifier: (base.changeModifier || 0) + 4,
       };
     } else {
@@ -302,28 +290,16 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
   }
 
   // Summary Challenge Evaluation
-  if (exercise.kind === 'summary-challenge' && exercise.summaryPoints) {
-    const captured = exercise.summaryPoints.filter(point =>
-      point.keywords.some(k => normalized.includes(k.toLowerCase())),
-    );
-
-    const missing = exercise.summaryPoints.filter(p => !captured.find(cp => cp.id === p.id));
-
-    if (missing.length === 0) {
-      return {
-        ...base,
-        outcome: 'correct',
-        message: 'Great summary! You captured all the essential information from the article.',
-        changeModifier: (base.changeModifier || 0) + 5,
-      };
-    } else {
-      return {
-        ...base,
-        outcome: 'retry',
-        message: `You're missing some key information: ${missing.map(m => m.label).join(', ')}.`,
-        explanation: missing[0] ? `Try to incorporate more details about: ${missing[0].label}.` : undefined,
-      };
-    }
+  if (exercise.kind === 'summary-challenge') {
+    if (!normalized) return { ...base, outcome: 'retry', message: 'Write a summary before continuing.' };
+    const labels = exercise.summaryPoints?.map(point => point.label).join('; ');
+    return {
+      ...base,
+      outcome: 'acceptable',
+      selfCheck: true,
+      message: 'Summary saved for self-check. This app cannot verify what your summary means.',
+      explanation: `Check that each statement agrees with the article and that you used your own words.${labels ? ` Compare these points: ${labels}.` : ''}`,
+    };
   }
 
   return undefined;

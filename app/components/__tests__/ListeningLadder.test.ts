@@ -31,12 +31,25 @@ const dialogueExercise: Exercise = {
   transcript: 'A: Goedemorgen.\nB: Hallo!',
 };
 
+const typedComprehensionExercise: Exercise = {
+  ...listeningLadderExercise,
+  kind: 'listening',
+  listeningQuestion: undefined,
+  listeningOptions: undefined,
+  placeholder: 'What did the speaker say?',
+};
+
 const speakMock = vi.fn();
 const cancelMock = vi.fn();
 let lastUtterance: any;
 
 describe('ListeningLadder', () => {
   beforeEach(() => {
+    vi.stubGlobal('localStorage', {
+      getItem: vi.fn(),
+      setItem: vi.fn(),
+      removeItem: vi.fn(),
+    });
     resetLearnerMemory();
     lastUtterance = undefined;
     speakMock.mockClear();
@@ -125,6 +138,20 @@ describe('ListeningLadder', () => {
 
     expect(wrapper.emitted('submit')).toHaveLength(1);
     expect(wrapper.emitted('submit')![0]).toEqual([{ answer: 'de student' }]);
+  });
+
+  it('submits typed listening comprehension through the response model', async () => {
+    const wrapper = await mountSuspended(ListeningLadder, {
+      props: { exercise: typedComprehensionExercise, modelValue: '' },
+    });
+    const answer = 'Ik ben de docent.';
+
+    await wrapper.find('textarea').setValue(answer);
+    await wrapper.find('form').trigger('submit');
+
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([answer]);
+    expect(wrapper.emitted('submit')).toHaveLength(1);
+    expect(wrapper.emitted('submit')![0]).toEqual([]);
   });
 
   it('toggles the transcript and shows word hints', async () => {

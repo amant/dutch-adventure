@@ -13,7 +13,10 @@ export const mkState = (overrides: Partial<ConceptState> = {}): ConceptState => 
   coherence: 0,
   idiomatic: 0,
   encounters: 1,
+  practices: 0,
   successes: 1,
+  verifiedSuccesses: 0,
+  verifiedRecalls: 0,
   ...overrides,
 });
 

@@ -17,6 +17,7 @@ export interface EvaluationContext {
 export function evaluateResponse(exercise: Exercise, answer: string, context?: EvaluationContext): Feedback {
   const normalized = normalizeAnswer(answer);
   const feedback = evaluateExercise(exercise, normalized, context);
+  if (feedback.selfCheck || exercise.answerCheck) return feedback;
 
   // Add Pragmatic Analysis for correct/acceptable answers
   if (feedback.outcome !== 'retry') {

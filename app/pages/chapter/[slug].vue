@@ -8,6 +8,11 @@ const chapter = getChapter(String(route.params.slug));
 if (!chapter) throw createError({ statusCode: 404, statusMessage: 'Chapter not found' });
 const session = useChapterSession(chapter);
 const feedback = ref<ReturnType<typeof session.submit>>();
+const submittedAnswer = computed(() => {
+  const attempt = session.lastAttempt.value;
+  return attempt && attempt.exerciseId === session.exercise.value?.id && attempt.feedback === feedback.value
+    ? attempt.answer : '';
+});
 
 const relatedArticle = computed(() => articles.find(a => a.id === chapter.relatedArticleSlug));
 
@@ -773,8 +778,9 @@ function retry() {
         class="feedback"
         :class="feedback.outcome"
       >
-        <strong>{{ feedback.outcome === 'retry' ? 'Try once more' : feedback.outcome === 'acceptable' ? 'That works' : 'Correct' }}</strong>
+        <strong>{{ feedback.selfCheck ? 'Self-check' : feedback.outcome === 'retry' ? 'Try once more' : feedback.outcome === 'acceptable' ? 'That works' : 'Correct' }}</strong>
         <p>{{ feedback.message }}</p>
+        <p v-if="feedback.selfCheck && submittedAnswer"><b>Your answer:</b> {{ submittedAnswer }}</p>
         <p v-if="feedback.target">
           <b>Useful answer:</b> {{ feedback.target }}
         </p>
@@ -819,7 +825,7 @@ function retry() {
           </div>
           <h3>A more natural way to say it:</h3>
           <TeacherRedline
-            :original="session.response.value"
+            :original="submittedAnswer"
             :corrected="feedback.teacherCorrection.natural"
           />
           <p class="muted">

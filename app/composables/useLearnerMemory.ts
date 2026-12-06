@@ -1,4 +1,4 @@
-import type { LearnerMemory, SkillDimension, ConceptState } from '~/types/learning';
+import type { LearnerMemory, SkillDimension, ConceptState, Feedback } from '~/types/learning';
 
 const storageKey = 'dutch-adventure-memory';
 
@@ -20,7 +20,10 @@ const emptyConcept = (): ConceptState => ({
   interaction: 0,
   analysis: 0,
   encounters: 0,
+  practices: 0,
   successes: 0,
+  verifiedSuccesses: 0,
+  verifiedRecalls: 0,
 });
 
 const emptyMemory = (): LearnerMemory => ({
@@ -67,9 +70,22 @@ export function useLearnerMemory() {
             }
           }
         }
-        if (parsed.vocabulary) fresh.vocabulary = parsed.vocabulary;
-        if (parsed.grammar) fresh.grammar = parsed.grammar;
-        if (parsed.idioms) fresh.idioms = parsed.idioms;
+        const normalizeConcepts = (concepts: unknown): Record<string, ConceptState> => {
+          if (!concepts || typeof concepts !== 'object') return {};
+          return Object.fromEntries(Object.entries(concepts as Record<string, Partial<ConceptState>>).map(([key, concept]) => [
+            key,
+            {
+              ...emptyConcept(),
+              ...concept,
+              practices: typeof concept.practices === 'number' ? concept.practices : 0,
+              verifiedSuccesses: typeof concept.verifiedSuccesses === 'number' ? concept.verifiedSuccesses : 0,
+              verifiedRecalls: typeof concept.verifiedRecalls === 'number' ? concept.verifiedRecalls : 0,
+            },
+          ]));
+        };
+        if (parsed.vocabulary) fresh.vocabulary = normalizeConcepts(parsed.vocabulary);
+        if (parsed.grammar) fresh.grammar = normalizeConcepts(parsed.grammar);
+        if (parsed.idioms) fresh.idioms = normalizeConcepts(parsed.idioms);
         if (parsed.recentRedlines) fresh.recentRedlines = parsed.recentRedlines;
         memory.value = fresh;
       }
@@ -86,11 +102,16 @@ export function useLearnerMemory() {
     changeModifier: number = 0,
     snippet?: string,
     prompt?: string,
-    feedback?: any,
+    feedback?: Partial<Feedback>,
     responseTime?: number,
   ) {
-    let change = outcome === 'correct' ? 12 : outcome === 'acceptable' ? 8 : 2;
-    change = Math.max(1, change + changeModifier);
+    const evidence = outcome === 'retry' ? undefined : feedback?.evidence;
+    const verifiedSkills = (evidence?.skills ?? []).filter(skill => skills.includes(skill));
+    const verifiedVocabulary = verifiedSkills.length ? evidence?.vocabulary ?? [] : [];
+    const verifiedGrammar = verifiedSkills.length ? evidence?.grammar ?? [] : [];
+    const verifiedIdioms = verifiedSkills.length ? evidence?.idioms ?? [] : [];
+    const baseChange = outcome === 'correct' ? 12 : 8;
+    const change = verifiedSkills.length > 0 ? Math.max(1, baseChange + changeModifier) : 0;
     const next = JSON.parse(JSON.stringify(memory.value)) as LearnerMemory;
 
     // Update redlines if needed
@@ -127,15 +148,16 @@ export function useLearnerMemory() {
     }
 
     // Update overall
-    for (const skill of skills) {
+    for (const skill of verifiedSkills) {
       next.overall[skill] = Math.min(100, (next.overall[skill] || 0) + change);
     }
 
     // Update concepts
-    const updateConcept = (key: string, dict: Record<string, ConceptState>) => {
+    const updateConcept = (key: string, dict: Record<string, ConceptState>, isVerified: boolean) => {
       if (!dict[key]) dict[key] = emptyConcept();
 
       dict[key].encounters++;
+      dict[key].practices = (dict[key].practices || 0) + 1;
       dict[key].lastEncountered = new Date().toISOString();
 
       if (responseTime !== undefined) {
@@ -144,7 +166,7 @@ export function useLearnerMemory() {
         if (dict[key].responseTimes!.length > 10) dict[key].responseTimes!.pop();
       }
 
-      if (snippet && (outcome === 'correct' || outcome === 'acceptable')) {
+      if (snippet && isVerified) {
         if (!dict[key].usageHistory) dict[key].usageHistory = [];
         if (!dict[key].usageHistory!.some(u => u.snippet === snippet)) {
           dict[key].usageHistory!.unshift({
@@ -157,40 +179,39 @@ export function useLearnerMemory() {
         }
       }
 
-      if (outcome === 'correct' || outcome === 'acceptable') {
+      if (isVerified) {
         dict[key].successes++;
+        dict[key].verifiedSuccesses = (dict[key].verifiedSuccesses || 0) + 1;
+        if (verifiedSkills.includes('production')) {
+          dict[key].verifiedRecalls = (dict[key].verifiedRecalls || 0) + 1;
+          dict[key].verifiedProduction = Math.min(100, (dict[key].verifiedProduction ?? 0) + change);
+        }
       }
 
-      for (const skill of skills) {
-        const currentVal = dict[key][skill];
-        if (typeof currentVal === 'number') {
-          dict[key][skill] = Math.min(100, currentVal + change);
+      if (isVerified) {
+        for (const skill of verifiedSkills) {
+          const currentVal = dict[key][skill];
+          if (typeof currentVal === 'number') {
+            dict[key][skill] = Math.min(100, currentVal + change);
+          }
         }
       }
     };
 
-    if (vocabulary) vocabulary.forEach(v => updateConcept(v, next.vocabulary));
-    if (grammar) grammar.forEach(g => updateConcept(g, next.grammar));
-    if (idioms) idioms.forEach(i => updateConcept(i, next.idioms));
+    if (vocabulary) vocabulary.forEach(v => updateConcept(v, next.vocabulary, verifiedVocabulary.includes(v)));
+    if (grammar) grammar.forEach(g => updateConcept(g, next.grammar, verifiedGrammar.includes(g)));
+    if (idioms) idioms.forEach(i => updateConcept(i, next.idioms, verifiedIdioms.includes(i)));
 
     memory.value = next;
     if (import.meta.client) localStorage.setItem(storageKey, JSON.stringify(next));
   }
 
-  function recordExposure(word: string, skills: SkillDimension[] = ['recognition', 'meaning']) {
+  function recordExposure(word: string) {
     const next = JSON.parse(JSON.stringify(memory.value)) as LearnerMemory;
     if (!next.vocabulary[word]) next.vocabulary[word] = emptyConcept();
 
     next.vocabulary[word].encounters++;
-    next.vocabulary[word].successes++; // Exposure counts as success for recognition
     next.vocabulary[word].lastEncountered = new Date().toISOString();
-
-    for (const skill of skills) {
-      const currentVal = next.vocabulary[word][skill];
-      if (typeof currentVal === 'number') {
-        next.vocabulary[word][skill] = Math.min(100, currentVal + 5);
-      }
-    }
     memory.value = next;
     if (import.meta.client) localStorage.setItem(storageKey, JSON.stringify(next));
   }
@@ -205,7 +226,7 @@ export function useLearnerMemory() {
       .map(([key, state]) => ({
         key,
         score: (state.production + state.automaticity) / 2,
-        ratio: state.encounters > 0 ? state.successes / state.encounters : 1,
+        ratio: state.encounters > 0 ? (state.verifiedSuccesses || 0) / state.encounters : 1,
       }))
       .sort((a, b) => a.score - b.score || a.ratio - b.ratio)
       .slice(0, limit)
@@ -215,7 +236,7 @@ export function useLearnerMemory() {
       .map(([key, state]) => ({
         key,
         score: (state.production + state.automaticity) / 2,
-        ratio: state.encounters > 0 ? state.successes / state.encounters : 1,
+        ratio: state.encounters > 0 ? (state.verifiedSuccesses || 0) / state.encounters : 1,
       }))
       .sort((a, b) => a.score - b.score || a.ratio - b.ratio)
       .slice(0, Math.ceil(limit / 2))
@@ -229,7 +250,7 @@ export function useLearnerMemory() {
       .filter(([_, state]) => state.recognition > 60 && state.production < 30)
       .map(([key, state]) => ({
         key,
-        kind: 'vocabulary',
+        kind: 'vocabulary' as const,
         passive: state.recognition,
         active: state.production,
       }));
@@ -238,7 +259,7 @@ export function useLearnerMemory() {
       .filter(([_, state]) => state.recognition > 60 && state.production < 30)
       .map(([key, state]) => ({
         key,
-        kind: 'grammar',
+        kind: 'grammar' as const,
         passive: state.recognition,
         active: state.production,
       }));
@@ -251,7 +272,7 @@ export function useLearnerMemory() {
   function getWordState(word: string) {
     const state = memory.value.vocabulary[word.toLowerCase().replace(/[.,!?;:()]/g, '').trim()];
     if (!state) return 'new';
-    if (state.production > 80) return 'mastered';
+    if ((state.verifiedProduction ?? 0) > 80) return 'mastered';
     if (state.recognition > 60 && state.production < 30) return 'frontier';
     if (state.recognition > 40) return 'recognized';
     return 'new';

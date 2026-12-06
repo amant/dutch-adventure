@@ -59,7 +59,7 @@ export const idioms: Idiom[] = [
   {
     phrase: 'Het ijs breken',
     literal: 'To break the ice',
-    meaning: 'To break the ice in a social situation.',
+    meaning: 'To help people feel at ease and start talking when a social encounter feels awkward.',
     example: 'Hij vertelde een grapje om het ijs te breken.',
     level: 'B1',
     category: 'social',

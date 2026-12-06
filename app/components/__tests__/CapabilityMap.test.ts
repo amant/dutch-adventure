@@ -63,7 +63,7 @@ describe('CapabilityMap', () => {
     expect(item!.classes()).toContain('completed');
   });
 
-  it('prefers mastered over completed once the chapter is fully mastered', async () => {
+  it('prefers mastered only once every item has verified production, regardless of legacy scores', async () => {
     const { memory } = useLearnerMemory();
     const completion = useChapterCompletion();
     const chapter = chapters[0]!;
@@ -74,12 +74,18 @@ describe('CapabilityMap', () => {
     vocab.forEach((v) => {
       memory.value.vocabulary[v] = { production: 90, automaticity: 90 } as ConceptState;
     });
+    const grammar = chapter.stages.flatMap(s => s.exercises.flatMap(e => e.grammar || []));
+    grammar.forEach(g => { memory.value.grammar[g] = { production: 90, automaticity: 90 } as ConceptState; });
 
     const wrapper = await mountSuspended(CapabilityMap);
+    const item = () => wrapper.findAll('.capability-item').find(i => i.text().includes(chapter.title))!;
 
-    const item = wrapper.findAll('.capability-item').find(i => i.text().includes(chapter.title));
-    expect(item).toBeTruthy();
-    expect(item!.classes()).toContain('mastered');
-    expect(item!.classes()).not.toContain('completed');
+    expect(item().classes()).toContain('completed');
+    expect(item().classes()).not.toContain('mastered');
+    vocab.forEach(v => { memory.value.vocabulary[v]!.verifiedProduction = 90; });
+    grammar.forEach(g => { memory.value.grammar[g]!.verifiedProduction = 90; });
+    await wrapper.vm.$nextTick();
+    expect(item().classes()).toContain('mastered');
+    expect(item().classes()).not.toContain('completed');
   });
 });

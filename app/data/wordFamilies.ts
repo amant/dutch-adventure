@@ -32,10 +32,19 @@ export const wordFamilies: WordFamily[] = [
     root: 'besluit',
     members: [
       { word: 'besluit', role: 'noun' },
-      { word: 'beslissen', role: 'verb' },
+      { word: 'besluiten', role: 'verb' },
       { word: 'besluitvorming', role: 'noun' },
     ],
     synonyms: ['keuze', 'beslissing'],
+  },
+  {
+    id: 'beslissing',
+    root: 'beslissing',
+    members: [
+      { word: 'beslissing', role: 'noun' },
+      { word: 'beslissen', role: 'verb' },
+    ],
+    synonyms: ['besluit'],
   },
   {
     id: 'gevolg',

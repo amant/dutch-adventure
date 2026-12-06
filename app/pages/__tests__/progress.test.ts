@@ -17,8 +17,8 @@ describe('progress page', () => {
 
   it('reflects seeded mastery in the reading stats', async () => {
     const { memory } = useLearnerMemory();
-    memory.value.vocabulary['fiets'] = mkState({ recognition: 90, meaning: 80, production: 85, automaticity: 70 });
-    memory.value.vocabulary['wonen'] = mkState({ recognition: 60, production: 40 });
+    memory.value.vocabulary['fiets'] = mkState({ recognition: 90, meaning: 80, production: 85, automaticity: 70, verifiedProduction: 85 });
+    memory.value.vocabulary['wonen'] = mkState({ recognition: 60, production: 99 });
 
     const wrapper = await mountSuspended(ProgressPage);
 
@@ -45,7 +45,7 @@ describe('progress page', () => {
 
   it('lists recent gains for concepts with strong success ratios', async () => {
     const { memory } = useLearnerMemory();
-    memory.value.vocabulary['fiets'] = mkState({ encounters: 5, successes: 5, production: 60, automaticity: 50, lastEncountered: new Date().toISOString() });
+    memory.value.vocabulary['fiets'] = mkState({ encounters: 5, practices: 5, verifiedSuccesses: 5, production: 60, automaticity: 50, lastEncountered: new Date().toISOString() });
 
     const wrapper = await mountSuspended(ProgressPage);
 
