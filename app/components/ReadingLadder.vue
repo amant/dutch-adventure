@@ -96,8 +96,15 @@ const showHint = (token: any) => {
       </p>
     </div>
 
+    <div v-if="exercise.readingQuestion && exercise.readingOptions" class="mission-status">
+      <p>{{ exercise.readingQuestion }}</p>
+      <button v-for="option in exercise.readingOptions" :key="option.text"
+        class="button secondary" :disabled="!!feedback" @click="emit('submit', option.text)">
+        {{ option.text }}
+      </button>
+    </div>
     <div
-      v-if="!feedback"
+      v-else-if="!feedback"
       class="mission-status"
     >
       <p class="muted">

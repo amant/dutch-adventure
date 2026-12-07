@@ -217,3 +217,81 @@ describe('chapter building blocks', () => {
     expect(collisions).toEqual([]);
   });
 });
+
+describe('course audit acceptance cases', () => {
+  const exercises = chapters.flatMap(chapter => chapter.stages.flatMap(stage => stage.exercises));
+  const exercise = (id: string) => exercises.find(item => item.id === id)!;
+
+  it.each([
+    ['work-2', 'Drie dagen', 'Twee dagen per week', 'fewer'],
+    ['news-sum-1', 'De huur kan stijgen.', 'De energierekening gaat omlaag.', 'cooperative'],
+  ])('checks transcript meaning in %s', (id, answer, miss, hint) => {
+    const item = exercise(id);
+    expect(item.listeningOptions).toBeUndefined();
+    expect(evaluateResponse(item, answer).evidence?.skills).toEqual(['listening', 'meaning']);
+    expect(evaluateResponse(item, answer, { usedTranscript: true }).evidence).toBeUndefined();
+    const wrong = evaluateResponse(item, miss);
+    expect(wrong.outcome).toBe('retry');
+    expect(wrong.message).toContain(hint);
+    expect(wrong.evidence).toBeUndefined();
+    expect(evaluateResponse(item, 'Anders gezegd...').selfCheck).toBe(true);
+  });
+
+  it.each([
+    ['a1-cap-order', 'Ik wil geen croissants.'],
+    ['a2-cap-1', 'Ik ging niet met de trein, mijn verhuizing liep niet goed, ik werk niet, ik bel de huisarts niet, ik vraag naar de huur niet.'],
+    ['b2-cap-1', 'Ik heb geen ervaring.'],
+    ['work-mission-1', 'Het project is volgende week niet klaar.'],
+  ])('withholds goal and mastery credit in %s', (id, answer) => {
+    const feedback = evaluateResponse(exercise(id), answer);
+    expect(feedback.achievedGoalIds ?? []).toEqual([]);
+    expect(feedback.evidence).toBeUndefined();
+  });
+
+  it('recognises a checked alternative for proposing a timeline', () => {
+    const result = evaluateResponse(exercise('work-mission-1'), 'We ronden het project volgende week af.');
+    expect(result.achievedGoalIds).toEqual(['solution']);
+    expect(result.evidence).toBeUndefined();
+  });
+
+  it.each(['A1', 'A2', 'B1', 'B2'])('has multiple comprehension contexts at %s', level => {
+    const contexts = chapters.filter(chapter => chapter.level === level && chapter.stages.some(stage =>
+      stage.exercises.some(item => item.kind === 'listening' && item.transcript &&
+        (item.listeningOptions?.some(option => option.isCorrect) || item.answerCheck)),
+    ));
+    expect(contexts.length).toBeGreaterThan(1);
+  });
+
+  it.each([
+    ['news-decision', 'besluit', 'voorstel'],
+    ['coll-decision-process', 'besluitvorming', 'besluit'],
+  ])('retrieves a specific member of the besluit family in %s', (id, answer, miss) => {
+    expect(evaluateResponse(exercise(id), answer).evidence?.vocabulary).toContain(answer);
+    expect(evaluateResponse(exercise(id), miss).outcome).toBe('retry');
+  });
+});
+
+describe('NT2 editorial review examples', () => {
+  const exercises = chapters.flatMap(chapter => chapter.stages.flatMap(stage => stage.exercises));
+  it.each([
+    ['intro-listen-1', 'Kok.', 'Tom is verpleegkundige.'],
+    ['intro-2', 'Daar woon ik ook.', 'Ik werk in Utrecht.'],
+    ['work-2', 'Drie dagen in de week.', 'Drie dagen per maand.'],
+    ['news-sum-1', 'Ze zijn bang voor een huurverhoging.', 'De bewoners hopen dat de huur omhooggaat.'],
+    ['under-2', 'Je presentatie was niet verkeerd.', 'De presentatie viel tegen.'],
+    ['under-3', 'Het eten was best lekker.', 'Het eten was slecht.'],
+    ['mar-6', 'Er zijn kapers op de kust, dus we moeten het roer omgooien.', 'We hoeven het roer niet om te gooien want er zijn geen kapers op de kust.'],
+    ['cruyff-6', 'Ieder nadeel heeft zijn voordeel.', 'Elk nadeel heb zijn voordeel.'],
+    ['story-detail', 'Thomas gaat naar Amsterdam en koopt een kaartje voor de trein.', 'Hij gaat naar Amsterdam en koopt een broodje.'],
+    ['dir-3', 'Pardon, weet u waar het centraal station is?', 'Pardon, waar is het busstation?'],
+    ['sup-4', 'Mag ik een pak melk en een brood?', 'Een fles melk en een brood, graag.'],
+    ['doc-4', 'Omdat ik buikpijn heb, wil ik graag een afspraak maken.', 'Ik wil graag een afspraak maken omdat ik geen buikpijn heb.'],
+  ])('grades the reviewed alternative and explains the specific miss for %s', (id, variant, miss) => {
+    const exercise = exercises.find(item => item.id === id)!;
+    expect(evaluateResponse(exercise, variant).outcome).toBe('correct');
+    const retry = evaluateResponse(exercise, miss);
+    expect(retry.outcome).toBe('retry');
+    expect(retry.message).toBe(exercise.answerCheck!.nearMisses[miss]);
+    expect(retry.evidence).toBeUndefined();
+  });
+});

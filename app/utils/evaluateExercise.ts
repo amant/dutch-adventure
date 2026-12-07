@@ -5,6 +5,7 @@ import { evaluateFallback } from './evaluateFallback';
 import { evaluateGrammarDrills } from './evaluateGrammarDrills';
 import { evaluateGuidedExercise } from './evaluateGuidedExercise';
 import { evaluateSyntaxDrills } from './evaluateSyntaxDrills';
+import { normalizeAnswer } from './evaluationHelpers';
 import { speedDrillDuration } from './speedDrill';
 
 export interface EvaluationInput {
@@ -53,7 +54,7 @@ export function evaluateExercise(exercise: Exercise, normalized: string, context
   const achievedGoalIds: string[] = [];
   if (exercise.missionGoals) {
     exercise.missionGoals.forEach((goal) => {
-      if (goal.keywords?.some(k => normalized.includes(k.toLowerCase()))) {
+      if (goal.acceptedAnswers?.some(answer => normalizeAnswer(answer) === normalized)) {
         achievedGoalIds.push(goal.id);
         if (goal.setRegister) {
           base.requiredRegister = goal.setRegister;

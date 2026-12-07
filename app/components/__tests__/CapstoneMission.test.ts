@@ -19,7 +19,7 @@ describe('CapstoneMission', () => {
     expect(wrapper.text()).toContain('Level Capstone');
     expect(wrapper.text()).toContain('Mission Goals');
     expect(wrapper.text()).toContain('Stel een vraag');
-    expect(wrapper.text()).toContain('0% Success');
+    expect(wrapper.text()).toContain('0% of checked goals matched');
   });
 
   it('binds the defineModel response to the simulator textarea', async () => {
@@ -68,7 +68,7 @@ describe('CapstoneMission', () => {
     expect(wrapper.emitted('next')![0]).toEqual([]);
   });
 
-  it('shows the completion state and emits next when claiming the certificate', async () => {
+  it('shows the completion state and emits next when continuing', async () => {
     const wrapper = await mountSuspended(CapstoneMission, {
       props: { exercise: capstoneExercise, feedback: allGoalsFeedback },
     });
@@ -76,10 +76,10 @@ describe('CapstoneMission', () => {
     wrapper.findComponent(MissionSimulator).vm.$emit('next');
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.text()).toContain('Capability Mastered!');
+    expect(wrapper.text()).toContain('Conversation complete');
     expect(wrapper.text()).toContain('1/1');
 
-    await wrapper.findAll('button').find(b => b.text().includes('Claim Certificate'))!.trigger('click');
+    await wrapper.findAll('button').find(b => b.text().includes('Continue'))!.trigger('click');
     expect(wrapper.emitted('next')).toHaveLength(1);
   });
 });

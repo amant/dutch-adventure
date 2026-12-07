@@ -745,12 +745,12 @@ export function checkCausalityError(normalized: string, relationType?: string): 
     if (normalized.includes('omdat') || normalized.includes(' want ')) {
       return {
         found: true,
-        message: 'In formal and B2 Dutch, use "doordat" for involuntary causes, physical facts, or external events (not "omdat" or "want", which express human motivations or conscious reasons).',
+        message: 'This exercise asks you to practise doordat. Omdat can also introduce a cause.',
         miniLesson: {
           title: 'Doordat vs Omdat (Oorzaak vs Reden)',
-          content: 'Use "doordat" when something happens due to an external cause or natural force without human choice. Use "omdat" when a person makes a conscious decision based on a reason.',
+          content: 'Doordat introduces a cause. Omdat can introduce either a cause or a reason for a decision.',
           example: {
-            wrong: 'Het treinverkeer lag stil omdat de bliksem was ingeslagen.',
+            wrong: 'Het treinverkeer lag stil doordat sloeg de bliksem in.',
             right: 'Het treinverkeer lag stil doordat de bliksem was ingeslagen.',
           },
         },
@@ -763,10 +763,10 @@ export function checkCausalityError(normalized: string, relationType?: string): 
     if (normalized.includes('doordat')) {
       return {
         found: true,
-        message: 'Use "aangezien" (or "omdat") for conscious motivations and established premises, not "doordat" (which is reserved for involuntary physical causes).',
+        message: 'Use aangezien to present the stated premise in this formal explanation.',
         miniLesson: {
           title: 'Aangezien (Reden) vs Doordat (Oorzaak)',
-          content: 'Use "aangezien" for reasoned decisions and formal justifications ("since/as"). "Doordat" is reserved for physical or involuntary causes.',
+          content: 'Use "aangezien" for reasoned decisions and formal justifications ("since/as"). Doordat introduces a cause.',
           example: {
             wrong: 'Doordat we willen besparen, sluiten we de vestiging.',
             right: 'Aangezien we willen besparen, sluiten we de vestiging.',
@@ -781,10 +781,10 @@ export function checkCausalityError(normalized: string, relationType?: string): 
     if (normalized.includes('dankzij') || normalized.includes('te danken aan')) {
       return {
         found: true,
-        message: 'In Dutch, "dankzij" and "te danken aan" are strictly used for positive or fortunate outcomes. For negative causes or faults, use "te wijten aan" (due to / to blame on) or "door/wegens".',
+        message: 'This report blames a fault for the delay. Use te wijten aan to express that assessment.',
         miniLesson: {
           title: 'Te Wijten Aan vs Dankzij / Te Danken Aan',
-          content: 'Use "te wijten aan" when blaming a negative outcome or fault. Use "dankzij" or "te danken aan" exclusively for positive achievements and fortunate circumstances.',
+          content: 'Use "te wijten aan" when blaming a negative outcome or fault. Dankzij and te danken aan usually express appreciation.',
           example: {
             wrong: 'De vertraging was te danken aan een computerstoring.',
             right: 'De vertraging was te wijten aan een computerstoring.',
@@ -943,10 +943,10 @@ export function checkFixedPrepositionRegimeError(
         if (usedWrong.length > 0) {
           return {
             found: true,
-            message: `Preposition error: '${fixedPrepositionData.governingHead}' strictly takes the fixed preposition '${fixedPrepositionData.fixedPreposition}', not '${usedWrong.join('/')}'.`,
+            message: `Preposition error: '${fixedPrepositionData.governingHead}' uses '${fixedPrepositionData.fixedPreposition}' in the construction practised here.`,
             miniLesson: {
               title: `Vast Voorzetsel: ${fixedPrepositionData.governingHead} + ${fixedPrepositionData.fixedPreposition}`,
-              content: `In Dutch, "${fixedPrepositionData.governingHead}" governs the preposition "${fixedPrepositionData.fixedPreposition}". Avoid direct translation or language-transfer from English/German.`,
+              content: `In Dutch, "${fixedPrepositionData.governingHead}" is paired with "${fixedPrepositionData.fixedPreposition}" for the meaning in this exercise.`,
               example: {
                 wrong: `${fixedPrepositionData.governingHead} ${usedWrong[0]} ...`,
                 right: `${fixedPrepositionData.governingHead} ${primaryPrep} ...`,
@@ -962,12 +962,12 @@ export function checkFixedPrepositionRegimeError(
   const rules = [
     {
       headRegex: /\b(twijfel|twijfelt|twijfelen|getwijfeld)\b/i,
-      wrongRegex: /\b(twijfel|twijfelt|twijfelen|getwijfeld)\b(?![^\.\,\;]*\baan\b)[^\.\,\;]*\b(over|in)\b/i,
+      wrongRegex: /\b(twijfel|twijfelt|twijfelen)\s+(?:(?:nog|sterk|erg|wel|soms)\s+)*in\s+(?:zijn|haar|hun|uw|jouw|je|mijn|onze|jullie)\s+(?:eerlijkheid|oprechtheid|integriteit)\b/i,
       correctPrep: 'aan',
       headName: 'twijfelen',
-      wrongExample: 'Ik twijfel over zijn eerlijkheid.',
+      wrongExample: 'Ik twijfel in zijn eerlijkheid.',
       rightExample: 'Ik twijfel aan zijn eerlijkheid.',
-      explanation: 'When expressing doubt about facts, reliability, or truth, Dutch strictly uses "twijfelen aan". ("Twijfelen over" is only used colloquially when hesitating between two choices).',
+      explanation: 'Use twijfelen aan for doubt about reliability. Twijfelen over een keuze describes uncertainty about a decision.',
     },
     {
       headRegex: /\brekening\s+houd/i,

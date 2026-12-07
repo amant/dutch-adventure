@@ -64,6 +64,7 @@ export interface BuildingBlock {
 interface ExerciseFields {
   id: string;
   prompt: string;
+  independent?: boolean;
   context?: string;
   target?: string;
   acceptedAnswers?: string[];
@@ -91,6 +92,8 @@ interface ExerciseFields {
   simulatorResponse?: string;
   // For reading ladder
   readingContent?: string;
+  readingQuestion?: string;
+  readingOptions?: { text: string; isCorrect: boolean }[];
   wordHints?: Record<string, { meaning: string; category?: string }>;
   // For timed drills
   automaticitySeconds?: number;
@@ -117,7 +120,7 @@ interface ExerciseFields {
   // For formality switcher
   formalityLevels?: { level: 'casual' | 'neutral' | 'formal'; target: string; prompt?: string }[];
   // For missions
-  missionGoals?: { id: string; label: string; achieved?: boolean; keywords?: string[]; setRegister?: 'formal' | 'informal' }[];
+  missionGoals?: { id: string; label: string; achieved?: boolean; keywords?: string[]; acceptedAnswers?: string[]; setRegister?: 'formal' | 'informal' }[];
   // For register control
   requiredRegister?: 'formal' | 'informal';
   // For mediation
@@ -376,6 +379,8 @@ export interface Chapter {
   estimatedMinutes: number;
   stages: ChapterStage[];
   relatedArticleSlug?: string;
+  reviewOf?: string;
+  route?: 'core' | 'extension';
   isCapstone?: boolean;
 }
 
@@ -423,7 +428,11 @@ export interface Feedback {
   selfCheck?: boolean;
 }
 
+export type PracticeRating = 'Independent' | 'With support' | 'Try again';
+export type PracticeCriterion = 'understanding' | 'purpose' | 'clarity' | 'interaction';
+
 export interface Attempt {
+  reflection?: Partial<Record<PracticeCriterion, PracticeRating>>;
   exerciseId: string;
   answer: string;
   feedback: Feedback;
@@ -438,5 +447,6 @@ export interface PersistedSession {
   exerciseIndex: number;
   attempts: Attempt[];
   completed: boolean;
+  completedAt?: string;
   memory: LearnerMemory;
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { inferenceOptions } from '~/utils/inferenceOptions';
 import type { Exercise, Feedback } from '~/types/learning';
 
 const props = defineProps<{
@@ -10,13 +11,11 @@ const props = defineProps<{
 const emit = defineEmits(['submit', 'next']);
 const selectedIndex = ref<number | null>(null);
 
-// For inference challenges, we use options stored in context as JSON or pipe-separated
-const options = computed(() => {
-  if (!props.exercise.context) return [];
-  return props.exercise.context.split('|').map((opt) => {
-    const [text, isCorrect] = opt.split(':');
-    return { text, isCorrect: isCorrect === 'true' };
-  });
+const options = computed(() => inferenceOptions(props.exercise));
+const scenario = computed(() => props.exercise.inferenceData?.scenario);
+const passage = computed(() => {
+  const { context, inferenceData } = props.exercise;
+  return inferenceData && context && !scenario.value?.includes(context) ? context : undefined;
 });
 
 function handleSelect(index: number) {
@@ -43,12 +42,11 @@ function handleSelect(index: number) {
 
       <div class="scenario-box">
         <p class="instruction">
-          Read or listen to the Dutch statement. What is the speaker <strong>actually</strong> implying?
+          {{ exercise.inferenceData?.premise || exercise.prompt }}
         </p>
-        <div class="prompt-card card">
-          <p class="prompt-text">
-            "{{ exercise.prompt }}"
-          </p>
+        <div v-if="scenario || passage" class="prompt-card card">
+          <p v-if="scenario" class="prompt-text">{{ scenario }}</p>
+          <p v-if="passage" class="prompt-text">{{ passage }}</p>
         </div>
       </div>
 
@@ -85,13 +83,14 @@ function handleSelect(index: number) {
           {{ feedback.message }}
         </p>
 
-        <div class="explanation mt-4">
+        <div v-if="exercise.explanation" class="explanation mt-4">
           <p class="muted">
             <strong>Teacher's Note:</strong> {{ exercise.explanation }}
           </p>
         </div>
 
         <button
+          v-if="feedback.outcome !== 'retry'"
           class="button primary mt-6"
           @click="$emit('next')"
         >

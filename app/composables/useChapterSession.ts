@@ -1,4 +1,4 @@
-import type { Attempt, Chapter, Feedback, PersistedSession } from '~/types/learning';
+import type { Attempt, Chapter, Feedback, PersistedSession, PracticeCriterion, PracticeRating } from '~/types/learning';
 import { evaluateResponse, type EvaluationContext } from '~/utils/evaluateResponse';
 import { useLearnerMemory } from '~/composables/useLearnerMemory';
 import { useChapterCompletion } from '~/composables/useChapterCompletion';
@@ -100,6 +100,12 @@ export function useChapterSession(chapter: Chapter) {
     response.value = '';
     return feedback;
   }
+  function reflect(criterion: PracticeCriterion, rating: PracticeRating) {
+    const attempt = lastAttempt.value;
+    if (!attempt || attempt.exerciseId !== exercise.value?.id) return;
+    attempt.reflection = { ...attempt.reflection, [criterion]: rating };
+    persist();
+  }
   function advance() {
     if (state.value.completed) return;
     const nextStage = chapter.stages.findIndex((candidate, index) => index > state.value.stageIndex && candidate.exercises.length > 0);
@@ -110,6 +116,7 @@ export function useChapterSession(chapter: Chapter) {
       state.value.exerciseIndex = 0;
     } else {
       state.value.completed = true;
+      state.value.completedAt = new Date().toISOString();
       completion.setCompleted(chapter.slug, true);
     }
     persist();
@@ -120,5 +127,5 @@ export function useChapterSession(chapter: Chapter) {
     completion.setCompleted(chapter.slug, false);
     persist();
   }
-  return { state, response, hydrated, stage, exercise, lastAttempt, hydrate, submit, advance, reset, memory: learnerMemory.memory };
+  return { state, response, hydrated, stage, exercise, lastAttempt, hydrate, submit, reflect, advance, reset, memory: learnerMemory.memory };
 }

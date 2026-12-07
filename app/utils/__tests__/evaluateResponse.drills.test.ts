@@ -48,10 +48,11 @@ describe('evaluateResponse drill kinds', () => {
 
     const partial = evaluateResponse(ex, 'het probleem is groot');
     expect(partial.outcome).toBe('acceptable');
-    expect(partial.mediationPointsAchieved).toEqual(['p1']);
+    expect(partial.selfCheck).toBe(true);
+    expect(partial.evidence).toBeUndefined();
 
     const none = evaluateResponse(ex, 'niets over het onderwerp');
-    expect(none.outcome).toBe('retry');
+    expect(none.selfCheck).toBe(true);
   });
 
   it('correction-challenge: all fixes correct or some remaining', () => {
@@ -114,16 +115,17 @@ describe('evaluateResponse drill kinds', () => {
     expect(evaluateResponse(ex, 'volledig ander antwoord').outcome).toBe('retry');
   });
 
-  it('understatement-drill: direct praise, understatement, and neutral', () => {
-    const ex = makeExercise({ kind: 'understatement-drill' });
-
-    expect(evaluateResponse(ex, 'dat is geweldig').outcome).toBe('retry');
-    const under = evaluateResponse(ex, 'dat valt wel mee');
-    expect(under.outcome).toBe('correct');
-    expect(under.pragmaticScore).toBe(90);
-
-    const neutral = evaluateResponse(ex, 'ik zie het wel');
-    expect(neutral.outcome).not.toBe('correct');
+  it('checks understatement in the context of the requested compliment', () => {
+    const ex = makeExercise({
+      kind: 'understatement-drill', target: 'De film was niet slecht.',
+      answerCheck: { nearMisses: { 'De film was slecht.': 'That criticises the film.' } },
+    });
+    expect(evaluateResponse(ex, '').outcome).toBe('retry');
+    expect(evaluateResponse(ex, 'De film was slecht.').message).toContain('criticises');
+    expect(evaluateResponse(ex, 'De film was niet slecht.').outcome).toBe('correct');
+    const unrelated = evaluateResponse(ex, 'Mijn fiets was niet slecht.');
+    expect(unrelated.selfCheck).toBe(true);
+    expect(unrelated.evidence).toBeUndefined();
   });
 
   it('cohesion-drill: exact paragraph or retry', () => {
@@ -528,7 +530,7 @@ it('personalise: uses the language to talk about yourself', () => {
   expect(evaluateResponse(ex, 'ik woon in een klein dorp').selfCheck).toBe(true);
 });
 
-it('conversation: flags achieved mission goals', () => {
+it('conversation: mentioning keywords cannot satisfy a mission goal', () => {
   const ex = makeExercise({
     kind: 'conversation',
     missionGoals: [
@@ -538,8 +540,8 @@ it('conversation: flags achieved mission goals', () => {
   });
 
   const fb = evaluateResponse(ex, 'ik wil je overtuigen met een oplossing');
-  expect(fb.achievedGoalIds).toEqual(['g1', 'g2']);
-  expect(fb.requiredRegister).toBe('informal');
+  expect(fb.achievedGoalIds).toEqual([]);
+  expect(fb.requiredRegister).toBeUndefined();
 });
 
 it('empty typed answers and info/reading kinds shortcut evaluation', () => {

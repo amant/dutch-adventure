@@ -191,9 +191,15 @@ describe('evaluateResponse generic grammar checks', () => {
   });
 
   it('flags twijfelen with the wrong fixed preposition', () => {
-    const fb = evaluateResponse(makeExercise(), 'ik twijfel over zijn eerlijkheid');
+    const fb = evaluateResponse(makeExercise(), 'ik twijfel in zijn eerlijkheid');
     expect(fb.outcome).toBe('acceptable');
     expect(fb.message).toContain('twijfelen');
+  });
+
+  it('lets learners self-check when twijfelen over expresses an undecided choice', () => {
+    const fb = evaluateResponse(makeExercise(), 'Ik twijfel over een verhuizing in mei.');
+    expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
+    expect(fb.miniLesson).toBeUndefined();
   });
 
   it('flags rekening houden with the wrong preposition', () => {

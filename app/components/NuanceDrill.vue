@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, nextTick } from 'vue';
 import type { Exercise } from '~/types/learning';
-import PragmaticIndicator from './PragmaticIndicator.vue';
 
 const props = defineProps<{
   exercise: Exercise;
@@ -14,27 +13,25 @@ const emit = defineEmits<{
 const userText = ref('');
 const particles = ['even', 'hoor', 'maar', 'toch', 'nou', 'eens', 'misschien', 'eigenlijk'];
 
-const injectParticle = (p: string) => {
-  if (!userText.value) {
-    userText.value = props.exercise.context || '';
-  }
-  // Simple injection logic: try to put it after the first verb or at the end
-  userText.value = userText.value.trim() + ' ' + p;
-};
+const editor = ref<HTMLTextAreaElement>();
+async function injectParticle(particle: string) {
+  const field = editor.value;
+  if (!field) return;
+  const before = userText.value.slice(0, field.selectionStart);
+  const after = userText.value.slice(field.selectionEnd);
+  const spacer = before && /[\p{L}\p{N}]$/u.test(before) ? ' ' : '';
+  const insertion = spacer + particle;
+  userText.value = before + insertion + (/^[\p{L}\p{N}]/u.test(after) ? ' ' : '') + after;
+  await nextTick();
+  field.focus();
+  const end = before.length + insertion.length;
+  field.setSelectionRange(end, end);
+}
 
 const submit = () => {
   emit('submit', userText.value);
 };
 
-// Simple heuristic for naturalness preview
-const naturalnessScore = computed(() => {
-  const text = userText.value.toLowerCase();
-  let score = 40;
-  particles.forEach((p) => {
-    if (text.includes(p)) score += 15;
-  });
-  return Math.min(score, 100);
-});
 </script>
 
 <template>
@@ -44,16 +41,16 @@ const naturalnessScore = computed(() => {
         ✨
       </div>
       <div class="header-text">
-        <h4>The Naturalness Injector</h4>
+        <h4>Choose a tone</h4>
         <p class="muted">
-          This sentence is technically correct, but sounds a bit "stiff". Add modal particles or softeners to make it sound like a native speaker.
+          {{ exercise.prompt }}
         </p>
       </div>
     </div>
 
     <div class="base-sentence">
       <div class="label">
-        Stiff Version
+        Starting sentence
       </div>
       <div class="stiff-text">
         "{{ exercise.context || exercise.prompt }}"
@@ -78,18 +75,16 @@ const naturalnessScore = computed(() => {
 
     <div class="editor-section">
       <div class="label">
-        Your Natural Version
+        Your reply
       </div>
       <textarea
+        ref="editor"
         v-model="userText"
         class="editor"
         placeholder="Edit the sentence to make it flow..."
         rows="3"
       />
 
-      <div class="pragmatic-preview">
-        <PragmaticIndicator :score="naturalnessScore" />
-      </div>
     </div>
 
     <div class="actions">
@@ -211,11 +206,6 @@ const naturalnessScore = computed(() => {
 .editor:focus {
   outline: none;
   border-color: #176b5b;
-}
-
-.pragmatic-preview {
-  display: flex;
-  justify-content: center;
 }
 
 .full-width {

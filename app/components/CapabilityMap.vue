@@ -79,9 +79,11 @@ const chaptersByLevel = computed(() => {
         </div>
 
         <div class="capabilities-list">
+          <template v-for="(chapter, index) in chaptersByLevel[level]" :key="chapter.slug">
+            <h3 v-if="chapter.route && chapter.route !== chaptersByLevel[level]?.[index - 1]?.route">
+              {{ chapter.route === 'core' ? 'Core route' : 'Optional workshops' }}
+            </h3>
           <NuxtLink
-            v-for="chapter in chaptersByLevel[level]"
-            :key="chapter.slug"
             :to="`/chapter/${chapter.slug}`"
             class="capability-item"
             :class="[getCapabilityStatus(chapter), { 'is-capstone': chapter.isCapstone }]"
@@ -94,6 +96,7 @@ const chaptersByLevel = computed(() => {
               title="Capstone Mission"
             >🏆</span>
           </NuxtLink>
+          </template>
         </div>
       </div>
     </div>

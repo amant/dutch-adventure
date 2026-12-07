@@ -23,8 +23,8 @@ describe('reading article page', () => {
   it('renders the article title, source and interactable words', async () => {
     const wrapper = await mountSuspended(ReadingArticlePage);
 
-    expect(wrapper.text()).toContain('Het weer in Nederland');
-    expect(wrapper.text()).toContain('Eenvoudig Nederlands');
+    expect(wrapper.text()).toContain('Naar het park');
+    expect(wrapper.text()).toContain('Dutch Adventure · oefentekst');
     expect(wrapper.findAll('.word').length).toBeGreaterThan(0);
   });
 
@@ -46,7 +46,7 @@ describe('reading article page', () => {
     await wrapper.findAll('button').find(b => b.text().includes('Finish Reading'))!.trigger('click');
 
     expect(wrapper.text()).toContain('Finished!');
-    expect(wrapper.text()).toContain('Hoe is het weer vandaag bij jou?');
+    expect(wrapper.text()).toContain('Wanneer wil je naar het park? Nodig een vriend uit.');
     expect(wrapper.find('.post-reading-challenge').exists()).toBe(true);
   });
 

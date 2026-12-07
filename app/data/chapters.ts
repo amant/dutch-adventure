@@ -1,3 +1,7 @@
+import { parallelPractice } from './parallelPractice';
+import { a1Capstone, a2Capstone, b1Capstone, b2Capstone, civicCapstone } from './capstones';
+export { a1Capstone, a2Capstone, b1Capstone, b2Capstone, civicCapstone } from './capstones';
+import { check, listen, reply, scene } from './communicativeTasks';
 import type { BuildingBlock, Chapter, Exercise } from '~/types/learning';
 
 export const introductionChapter: Chapter = {
@@ -7,7 +11,7 @@ export const introductionChapter: Chapter = {
   capability: 'Give basic personal details like your name, where you live, and what you do.',
   description: 'Learn the most common way to start a Dutch conversation.',
   estimatedMinutes: 8,
-  relatedArticleSlug: 'a1-weer',
+  relatedArticleSlug: 'a1-collegas',
   stages: [
     {
       id: 'discover', title: 'Discover', kind: 'discover',
@@ -45,9 +49,10 @@ export const introductionChapter: Chapter = {
         transcript: 'A: Goedemorgen, ik ben Eva. Ik woon in Haarlem en ik ben verpleegkundige.\nB: Hoi Eva, ik ben Tom. Ik woon in Delft. Ik ben kok. Ik werk in een restaurant.',
         placeholder: 'What is Tom’s job? Type your answer in Dutch.',
         target: 'Tom is kok.',
-        acceptedAnswers: ['Hij is kok.', 'Hij werkt als kok.'],
+        acceptedAnswers: ['Kok.', 'Tom werkt als kok.', 'Hij is kok.', 'Hij werkt als kok.'],
         answerCheck: {
           nearMisses: {
+            'Tom is verpleegkundige.': 'Eva is the nurse. Listen to Tom introduce himself after her.',
             'Eva is verpleegkundige.': 'That is Eva’s job. Listen for Tom’s job.',
             'Tom woont in Delft.': 'That tells you where Tom lives. Listen for what he does for work.',
           },
@@ -62,9 +67,10 @@ export const introductionChapter: Chapter = {
       exercises: [{
         id: 'intro-2', kind: 'typed', prompt: 'Your new colleague says, “Ik woon in Utrecht.” Say that you live there too.',
         target: 'Ik woon in Utrecht.',
-        acceptedAnswers: ['Ik woon in de stad Utrecht.', 'In Utrecht woon ik.'],
+        acceptedAnswers: ['Ik woon ook in Utrecht.', 'Daar woon ik ook.', 'Ik ook.', 'Ik woon in de stad Utrecht.', 'In Utrecht woon ik.'],
         answerCheck: {
           nearMisses: {
+            'Ik werk in Utrecht.': 'That tells your colleague where you work. Say where you live.',
             'Ik woon in Amsterdam.': 'The place in the prompt is Utrecht. Keep that city in your answer.',
           },
         },
@@ -92,6 +98,25 @@ export const introductionChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "At the reception desk",
+      listen(
+        "intro-spell",
+        "Goedenavond, mijn achternaam is Van Dijk. Ik spel mijn voornaam: E, V, A.",
+        "Welke voornaam vul je in?",
+        ["Evi", "Eva", "Ava"],
+        1,
+        "Listen to the three letters.",
+      ),
+      reply(
+        "intro-form",
+        "Vul het kaartje voor de taalcursus in.",
+        "Schrijf je voornaam, woonplaats en wat je doet. Je mag gegevens bedenken.",
+        "Voornaam: Sam. Woonplaats: Delft. Ik studeer.",
+        "Can the receptionist read all three details?",
+        "writing",
+      ),
+    ),
     {
       id: 'personalise', title: 'Personalise', kind: 'personalise',
       intro: 'Now introduce yourself to someone new.',
@@ -150,7 +175,7 @@ export const opinionChapter: Chapter = {
       intro: 'Listen to Noor and Sam. Identify Noor’s preference and the reason she gives.',
       exercises: [{
         id: 'opinion-listen-1', kind: 'listening', prompt: 'Listen to Noor and Sam discuss where they prefer to work.',
-        transcript: 'A: Hoi Noor, ik ben Sam. Werk je liever thuis of op kantoor?\nB: Ik werk liever thuis. Ik hoef dan niet te reizen en kan me beter concentreren.\nA: Ik werk liever op kantoor. Ik kan daar snel met mijn collega’s overleggen.',
+        transcript: 'A: Hoi Noor, werk je liever thuis of op kantoor?\nB: Ik werk liever thuis. Ik hoef dan niet te reizen en kan me beter concentreren.\nA: Ik werk liever op kantoor. Ik kan daar snel met mijn collega’s overleggen.',
         placeholder: 'What does Noor prefer, and why? Answer in Dutch.',
         target: 'Noor werkt liever thuis omdat ze minder hoeft te reizen en zich beter kan concentreren.',
         acceptedAnswers: [
@@ -270,6 +295,16 @@ export const opinionChapter: Chapter = {
         placeholder: 'Answer in Dutch...',
       }],
     },
+    scene(
+      "field-practice", "At the sports club",
+      reply(
+        "opinion-club",
+        "Een teamgenoot wil vroeger trainen zodat de zaal goedkoper is.",
+        "Reply to that reason. Offer a time that also works for members who work late.",
+        "Ik snap dat het goedkoper is, maar om vijf uur werk ik nog. Kunnen we op zaterdag eerder beginnen?",
+        "Does your response address the cost and offer a workable time?",
+      ),
+    ),
   ],
 };
 
@@ -296,7 +331,7 @@ export const doctorMission: Chapter = {
       intro: 'To ask for an appointment, use "Ik wil graag een afspraak maken."',
       exercises: [{
         id: 'doc-2', kind: 'info', prompt: 'The request',
-        context: 'A: Goedemorgen, dokter Smit.\nB: Goedemorgen, ik wil graag een afspraak maken, omdat ik pijn in mijn buik heb.',
+        context: 'A: Huisartsenpraktijk Smit, met de assistente. Goedemorgen.\nB: Goedemorgen, ik wil graag een afspraak maken, omdat ik pijn in mijn buik heb.',
         skills: ['recognition', 'meaning'],
         vocabulary: ['afspraak', 'maken'],
         grammar: ['omdat-clause'],
@@ -319,7 +354,8 @@ export const doctorMission: Chapter = {
       exercises: [{
         id: 'doc-4', kind: 'typed', prompt: 'Translate: I would like to make an appointment because I have a stomach ache.',
         target: 'Ik wil graag een afspraak maken omdat ik buikpijn heb.',
-        acceptedAnswers: ['Ik wil graag een afspraak maken, omdat ik buikpijn heb.'],
+        acceptedAnswers: ['Ik wil graag een afspraak maken, omdat ik buikpijn heb.', 'Omdat ik buikpijn heb, wil ik graag een afspraak maken.'],
+        answerCheck: { nearMisses: { 'Ik wil graag een afspraak maken omdat ik geen buikpijn heb.': 'The receptionist needs to hear that you have stomach pain.' } },
         explanation: 'Put the verb "heb" at the end of the omdat-clause.',
         skills: ['production', 'automaticity', 'spelling'],
         vocabulary: ['afspraak', 'buikpijn'],
@@ -331,18 +367,49 @@ export const doctorMission: Chapter = {
       intro: 'The receptionist asks: "Wat is er aan de hand?" (What is the matter?).',
       exercises: [{
         id: 'doc-5', kind: 'typed', prompt: 'Explain your problem and ask for an appointment.',
-        target: 'Ik heb last van mijn rug, ik wil graag een afspraak maken.',
-        missionGoals: [
-          { id: 'explain', label: 'Explain the problem', keywords: ['last', 'pijn', 'heb'] },
-          { id: 'request', label: 'Ask for appointment', keywords: ['afspraak', 'maken', 'wil'] },
-        ],
-        explanation: 'State your problem and clearly ask for the appointment.',
+        target: 'Ik heb last van mijn rug. Kan ik een afspraak maken?',
+        acceptedAnswers: ['Ik heb keelpijn. Kan ik een afspraak maken?', 'Ik heb hoofdpijn. Kan ik langskomen?', 'Kan ik een afspraak maken? Ik heb buikpijn.'],
+        answerCheck: { nearMisses: { 'Ik heb keelpijn.': 'You explained the symptom. Now ask for an appointment.', 'Kan ik een afspraak maken?': 'Add what is bothering you so the assistant knows why you are calling.' } },
+        explanation: 'Did you explain a symptom and ask to be seen? Any symptom fits this call.',
         skills: ['production', 'speaking', 'automaticity'],
         vocabulary: ['last hebben van', 'afspraak'],
         grammar: ['word-order'],
         placeholder: 'Ik heb last van...',
       }],
     },
+    scene(
+      "field-practice", "Agree a time by telephone",
+      listen(
+        "doc-time",
+        "A: Huisartsenpraktijk De Brug, met Fatima. Sinds wanneer hebt u keelpijn?\nB: Sinds gisteren.\nA: Vanmorgen zit het spreekuur vol. Kunt u vanmiddag om kwart over drie?",
+        "Welke tijd biedt de assistente aan?",
+        ["Vandaag om 15.15", "Morgen om 15.15", "Vandaag om 15.45"],
+        0,
+        "The assistant offers a time this afternoon.",
+      ),
+      reply(
+        "doc-counter",
+        "Je kunt pas na vier uur. Reageer op het aanbod.",
+        "Tell the assistant when the symptom began and ask for a later time.",
+        "Ik heb er sinds gisteren last van. Kan het ook na vieren?",
+        "Did the assistant hear when it started and when you can come?",
+      ),
+      listen(
+        "doc-new-slot",
+        "Na vier uur kan het vandaag niet meer. Morgenochtend is er nog een plek om kwart voor negen.",
+        "Welke nieuwe tijd hoor je?",
+        ["Vandaag 16.45", "Morgen 09.15", "Morgen 08.45"],
+        2,
+        "Kwart voor negen is fifteen minutes before nine.",
+      ),
+      reply(
+        "doc-confirm",
+        "Herhaal de nieuwe afspraak voor je ophangt.",
+        "Confirm the new day and time in your own words.",
+        "Dus morgen om kwart voor negen. Dank u wel!",
+        "Check the day and the time against the last offer.",
+      ),
+    ),
   ],
 };
 
@@ -368,14 +435,15 @@ export const workDiscussionMission: Chapter = {
       id: 'listening', title: 'Listen to the Boss', kind: 'understand',
       intro: 'Your manager is explaining the new office policy.',
       exercises: [{
-        id: 'work-2', kind: 'listening', prompt: 'What is the manager saying?',
-        listeningQuestion: 'How many days per week should employees come to the office?',
-        listeningOptions: [
-          { text: 'Two days', isCorrect: false },
-          { text: 'Three days', isCorrect: true },
-          { text: 'Four days', isCorrect: false },
-          { text: 'Five days', isCorrect: false },
-        ],
+        id: 'work-2', kind: 'listening', prompt: 'Hoe vaak wil de manager iedereen op kantoor zien?',
+        placeholder: 'Geef het aantal dagen per week.',
+        target: 'Drie dagen per week.',
+        acceptedAnswers: ['Drie', '3', 'Drie dagen', '3 dagen per week', 'Drie dagen in de week.', 'Drie keer per week.', 'De manager wil iedereen drie dagen per week op kantoor zien.'],
+        answerCheck: { nearMisses: {
+          'Drie dagen per maand.': 'You heard the right number. Listen again for the period it applies to.',
+          'Twee dagen': 'Listen again for the number of office days the manager requests.',
+          'Twee dagen per week': 'Two days is fewer than the manager requests.',
+        } },
         transcript: 'We willen dat iedereen weer drie dagen per week naar kantoor komt, voor de teamgeest.',
         translation: 'We want everyone to come back to the office three days a week, for the team spirit.',
         skills: ['listening', 'meaning'],
@@ -388,6 +456,8 @@ export const workDiscussionMission: Chapter = {
       exercises: [{
         id: 'work-3', kind: 'typed', prompt: 'Translate: I understand your point, but I don\'t agree with it.',
         target: 'Ik begrijp je punt, maar ik ben het er niet mee eens.',
+        acceptedAnswers: ['Ik snap je punt, maar ik ben het daar niet mee eens.', 'Ik begrijp wat je bedoelt, maar ik ben het er niet mee eens.'],
+        answerCheck: { nearMisses: { 'Ik begrijp je punt en ik ben het ermee eens.': 'You agreed with your colleague. Acknowledge the point and then express disagreement.' } },
         explanation: 'Use "ben het er niet mee eens" for "don\'t agree with it".',
         skills: ['production', 'automaticity'],
         vocabulary: ['eens zijn'],
@@ -404,6 +474,24 @@ export const workDiscussionMission: Chapter = {
         grammar: ['word-order'],
       }],
     },
+    scene(
+      "field-practice", "Hear the reason behind the policy",
+      listen(
+        "work-constraint",
+        "A: Drie vaste dagen lijken me handig voor de planning.\nB: Als iedereen dezelfde dagen komt, hebben we te weinig bureaus. Kunnen teams hun eigen dagen kiezen?",
+        "Welk probleem moet een tegenvoorstel oplossen?",
+        ["Er zijn te weinig werkdagen.", "Het kantoor heeft op dezelfde dagen te weinig plekken.", "Niemand wil met het team afspreken."],
+        1,
+        "The objection concerns capacity on shared days.",
+      ),
+      reply(
+        "work-compromise",
+        "Doe een voorstel aan beide collega’s.",
+        "Keep the planning predictable and avoid a shortage of desks.",
+        "Laten we per team twee vaste dagen kiezen en de derde dag verdelen. Zo weet iedereen waar hij aan toe is.",
+        "Did your proposal deal with both concerns?",
+      ),
+    ),
   ],
 };
 
@@ -414,6 +502,7 @@ export const storyChapter: Chapter = {
   capability: 'Understand simple stories about daily activities and locations.',
   description: 'Read a short story about a trip to Amsterdam.',
   estimatedMinutes: 8,
+  relatedArticleSlug: 'a1-weer',
   stages: [
     {
       id: 'story', title: 'The Story', kind: 'understand',
@@ -434,6 +523,28 @@ export const storyChapter: Chapter = {
         vocabulary: ['trein', 'kaartje', 'broodje'],
       }],
     },
+    scene(
+      "field-practice", "Plan another day out",
+      check(
+        "story-detail",
+        "Waar gaat Thomas heen en wat koopt hij voor de reis?",
+        "Hij gaat naar Amsterdam en koopt een treinkaartje.",
+        ["Amsterdam, een kaartje voor de trein.", "Een treinkaartje naar Amsterdam.", "Thomas gaat naar Amsterdam en koopt een kaartje voor de trein."],
+        {
+          "Hij gaat naar Utrecht.": "Read the first sentence again for the city.",
+          "Hij gaat naar Amsterdam en koopt een broodje.": "He eats a sandwich in the city. What does he buy for the journey?",
+        },
+        "Find the destination and the ticket in the story.",
+        ["reading", "meaning"],
+      ),
+      reply(
+        "story-trip",
+        "Dagkaart: Leiden of Delft. Waar wil je morgen heen?",
+        "Choose a different city and invite a friend for a drink.",
+        "Zullen we morgen naar Delft gaan en daar koffie drinken?",
+        "Did your friend hear a destination and an invitation?",
+      ),
+    ),
   ],
 };
 
@@ -442,24 +553,31 @@ export const newsChapter: Chapter = {
   level: 'B2',
   title: 'Reading the news',
   capability: 'Understand authentic Dutch news articles and identify key terminology.',
-  description: 'Practice reading real-world Dutch news snippets with interactive vocabulary support.',
+  description: 'Read a short practice news report and explain a housing proposal to a housemate.',
   estimatedMinutes: 10,
   stages: [
     {
-      id: 'reading', title: 'Authentic Article', kind: 'understand',
+      id: 'reading', title: 'A practice news report', kind: 'understand',
       intro: 'Read this snippet about a new government proposal. Click on highlighted words if you need help.',
       exercises: [{
         id: 'news-1', kind: 'reading', prompt: 'Read the article snippet',
-        readingContent: 'De regering heeft gisteren een nieuw voorstel ingediend om de woningmarkt te hervormen. Volgens de minister is dit een noodzakelijke stap om de krapte op de markt aan te pakken.',
+        readingContent: 'De regering heeft gisteren een nieuw voorstel ingediend om de woningmarkt te hervormen. Volgens de minister is dit een noodzakelijke stap om de krapte op de markt aan te pakken. Het parlement moet nog besluiten of het instemt. Het definitieve besluit volgt in mei.',
         wordHints: {
           'regering': { meaning: 'government', category: 'noun' },
           'voorstel': { meaning: 'proposal', category: 'noun' },
           'ingediend': { meaning: 'submitted', category: 'verb' },
           'hervormen': { meaning: 'to reform', category: 'verb' },
           'noodzakelijke': { meaning: 'necessary', category: 'adjective' },
+          'besluiten': { meaning: 'to decide', category: 'verb' },
+          'besluit': { meaning: 'decision', category: 'noun' },
           'krapte': { meaning: 'shortage', category: 'noun' },
           'aan te pakken': { meaning: 'to tackle / to address', category: 'verb phrase' },
         },
+        readingQuestion: 'Welke stap moet nog worden gezet?',
+        readingOptions: [
+          { text: 'Het parlement moet nog een besluit nemen.', isCorrect: true },
+          { text: 'De minister moet het voorstel nog indienen.', isCorrect: false },
+        ],
         skills: ['recognition', 'meaning'],
         vocabulary: ['regering', 'voorstel', 'ingediend', 'hervormen'],
       }],
@@ -475,6 +593,22 @@ export const newsChapter: Chapter = {
         automaticitySeconds: 10,
       }],
     },
+    scene(
+      "field-practice", "Attribute the news",
+      {
+        ...check('news-decision', 'Vul het zelfstandig naamwoord in: Het parlement neemt in mei een definitief ___.', 'besluit', [],
+          { 'voorstel': 'A proposal has already been submitted. Supply the word for the decision itself.', 'besluiten': 'After een definitief you need the singular noun.' },
+          'Besluiten is the action. Het besluit is its result.'),
+        vocabulary: ['besluit'],
+      },
+      reply(
+        "news-brief",
+        "Wie wil wat veranderen?",
+        "Read the housing snippet again. Tell a housemate who made the proposal, what the minister expects and which information you would still want.",
+        "De regering heeft een voorstel voor de woningmarkt ingediend. Ik wil weten hoe het voor huurders uitpakt voordat ik een oordeel geef.",
+        "Did you name the source and distinguish a proposal from an adopted policy?",
+      ),
+    ),
   ],
 };
 
@@ -501,7 +635,9 @@ export const hotelMission: Chapter = {
       intro: 'Tell the receptionist that you are not satisfied with the room.',
       exercises: [{
         id: 'hotel-2', kind: 'typed', prompt: 'Translate: I am not satisfied with my room because it is dirty.',
-        target: 'Ik ben niet tevreden over mijn kamer omdat het vies is.',
+        target: 'Ik ben niet tevreden over mijn kamer omdat die vies is.',
+        acceptedAnswers: ['Ik ben niet tevreden over mijn kamer omdat de kamer vies is.', 'Ik ben ontevreden over mijn kamer omdat die vuil is.', 'Ik ben niet tevreden over mijn kamer. Het is er vies.'],
+        answerCheck: { nearMisses: { 'Ik ben tevreden over mijn kamer omdat die vies is.': 'You said you are satisfied. Use niet tevreden or ontevreden.' } },
         explanation: 'Use "niet tevreden over" for "not satisfied with".',
         skills: ['production', 'meaning'],
         vocabulary: ['tevreden', 'vies'],
@@ -523,11 +659,11 @@ export const hotelMission: Chapter = {
       id: 'mission', title: 'The Negotiation', kind: 'personalise',
       intro: 'The receptionist says: "Het spijt me, maar we zitten helemaal vol. Wat wilt u dat ik doe?"',
       exercises: [{
-        id: 'hotel-4', kind: 'conversation', prompt: 'Wat is de oplossing volgens jou?',
+        id: 'hotel-4', kind: 'conversation', prompt: 'Welke oplossing zou voor u werken?',
         simulatorResponse: 'Ik kan u een gratis ontbijt aanbieden voor het ongemak. Is dat voldoende?',
         missionGoals: [
           { id: 'complain', label: 'Describe dissatisfaction', keywords: ['tevreden', 'vies', 'niet'] },
-          { id: 'solution', label: 'Propose a solution', keywords: ['korting', 'andere', 'ontbijt', 'schoonmaken'] },
+          { id: 'solution', label: 'Propose a solution', acceptedAnswers: ['Kan iemand de kamer schoonmaken?', 'Ik wil graag een andere kamer.'], keywords: ['korting', 'andere', 'ontbijt', 'schoonmaken'] },
         ],
         explanation: 'Propose a solution like a discount or cleaning the room immediately.',
         skills: ['speaking', 'production', 'automaticity'],
@@ -535,6 +671,24 @@ export const hotelMission: Chapter = {
         vocabulary: ['oplossing', 'korting'],
       }],
     },
+    scene(
+      "field-practice", "Decide whether the offer works",
+      listen(
+        "hotel-offer",
+        "We hebben geen andere kamer vrij. Ik kan u wel een gratis ontbijt aanbieden. De schoonmaker kan pas na vijf uur komen.",
+        "Welk probleem is om vier uur nog niet opgelost?",
+        ["De kamer is nog vies.", "Het ontbijt is te duur.", "De sleutel is zoek."],
+        0,
+        "An offer of breakfast does not clean the room.",
+      ),
+      reply(
+        "hotel-counter",
+        "De kamer is nog vies. Wat wilt u dat de receptie doet?",
+        "Respond to the offer and negotiate a remedy you could accept.",
+        "Dank u, maar met ontbijt is mijn kamer nog niet schoon. Kunt u regelen dat iemand om vijf uur komt?",
+        "Did you acknowledge the offer and say what would resolve the complaint?",
+      ),
+    ),
   ],
 };
 
@@ -600,6 +754,24 @@ export const talkingAboutDayChapter: Chapter = {
         ],
       }],
     },
+    scene(
+      "field-practice", "An unusual morning",
+      listen(
+        "day-change",
+        "Normaal fiets ik naar mijn werk. Vandaag was mijn band lek, dus ben ik met de bus gegaan.",
+        "Waarom nam de spreker vandaag de bus?",
+        ["Het regende.", "De fiets had een lekke band.", "De bus was sneller."],
+        1,
+        "Notice the difference between normaal and vandaag.",
+      ),
+      reply(
+        "day-followup",
+        "Praat verder met je collega over vanmorgen.",
+        "Ask one relevant follow-up and share a change in your own routine.",
+        "Was je nog op tijd? Normaal loop ik, maar vandaag ben ik ook met de bus gekomen.",
+        "Does your question follow from what happened?",
+      ),
+    ),
   ],
 };
 
@@ -658,6 +830,16 @@ export const debatingWorkChapter: Chapter = {
         placeholder: 'Geachte directie, volgens mij...',
       }],
     },
+    scene(
+      "field-practice", "Adapt the argument",
+      reply(
+        "debate-cost",
+        "Een collega zegt dat nieuwe medewerkers thuis moeilijk om hulp kunnen vragen.",
+        "Acknowledge that specific objection and adapt your earlier recommendation.",
+        "Dat herken ik. Zullen we nieuwe collega’s de eerste weken op vaste dagen samen laten werken? Daarna kunnen ze zelf kiezen.",
+        "What changed in your proposal after hearing the objection?",
+      ),
+    ),
   ],
 };
 
@@ -685,6 +867,8 @@ export const bakeryChapter: Chapter = {
       exercises: [{
         id: 'bakery-2', kind: 'typed', prompt: 'May I have two currant buns?',
         target: 'Mag ik twee krentenbollen?',
+        acceptedAnswers: ['Twee krentenbollen, graag.', 'Mag ik twee krentenbollen, alstublieft?'],
+        answerCheck: { nearMisses: { 'Mag ik twee krentenbroden?': 'You ordered two loaves. Ask for the two individual buns.' } },
         skills: ['production', 'automaticity'],
         vocabulary: ['krentenbollen'],
         automaticitySeconds: 20,
@@ -694,13 +878,31 @@ export const bakeryChapter: Chapter = {
       id: 'mission', title: 'The Busy Bakery', kind: 'personalise',
       intro: 'The baker is busy and wants to move to the next customer.',
       exercises: [{
-        id: 'bakery-3', kind: 'conversation', prompt: 'Goedemiddag, wat wilt u hebben? We hebben haast vandaag!',
+        id: 'bakery-3', kind: 'conversation', prompt: 'Wie is er aan de beurt? Zegt u het maar!',
         aiPersonality: { isDifficult: true, style: 'impatient', pushbackProbability: 0.8 },
         skills: ['speaking', 'production', 'automaticity'],
         vocabulary: ['haast'],
         grammar: ['word-order'],
       }],
     },
+    scene(
+      "field-practice", "Choose a loaf",
+      listen(
+        "bakery-ingredients",
+        "A: Zitten er noten in dit brood?\nB: In het bruine brood zitten walnoten. Het witte brood is zonder noten.",
+        "In welk brood zitten volgens de bakker geen noten?",
+        ["Het bruine", "Het witte", "Allebei"],
+        1,
+        "Listen to what the baker says about each loaf.",
+      ),
+      reply(
+        "bakery-choice",
+        "Het witte brood is op. Er zijn ook broodjes.",
+        "Ask whether the rolls contain nuts before deciding what to buy.",
+        "Zitten er noten in deze broodjes?",
+        "Did you check the ingredients of the available item?",
+      ),
+    ),
   ],
 };
 
@@ -733,7 +935,7 @@ export const landlordMission: Chapter = {
         id: 'landlord-2', kind: 'conversation', prompt: 'Hallo? Met De Vries. Waarom belt u mij op dit tijdstip?',
         simulatorResponse: 'Tjonge, dat is vervelend. Maar ik kan pas volgende week iemand sturen.',
         missionGoals: [
-          { id: 'problem', label: 'Explain the heating failure', keywords: ['verwarming', 'koud', 'werkt', 'doet'] },
+          { id: 'problem', label: 'Explain the heating failure', acceptedAnswers: ['De verwarming doet het niet.', 'Mijn verwarming werkt niet.', 'De radiator blijft koud.'], keywords: ['verwarming', 'koud', 'werkt', 'doet'] },
           { id: 'urgency', label: 'Stress the urgency', keywords: ['vandaag', 'snel', 'weekend', 'nu'] },
         ],
         aiPersonality: { isDifficult: true, style: 'colloquial', pushbackProbability: 0.6 },
@@ -744,11 +946,13 @@ export const landlordMission: Chapter = {
     },
     {
       id: 'final', title: 'Confirmation', kind: 'review',
-      intro: 'Write a short text confirming the appointment.',
-      exercises: [{
-        id: 'landlord-3', kind: 'challenge', prompt: 'Write a message to the landlord confirming he will send a plumber tomorrow.',
+      intro: 'De Vries heeft teruggebeld. Bevestig de afspraak die je zo hoort.',
+      exercises: [
+        listen('landlord-agreement', 'A: Vrijdag ben ik niet thuis. Kan het maandag?\nB: Ja, de loodgieter komt maandag om half tien.', 'Wanneer komt de loodgieter?', ['Vrijdag om tien uur', 'Maandag om half tien', 'Maandag om half elf'], 1, 'Luister naar de laatste afspraak.'),
+        {
+        id: 'landlord-3', kind: 'challenge', prompt: 'Schrijf de huisbaas een bericht. Bevestig de afgesproken dag en tijd voor de loodgieter.',
         minimumLength: 15,
-        correction: 'Bedankt voor het gesprek. Ik wacht morgen op de loodgieter voor de verwarming.',
+        target: 'Dank u wel voor het regelen. Ik ben maandag om half tien thuis voor de loodgieter.',
         skills: ['production', 'writing'],
         vocabulary: ['loodgieter', 'afspraak'],
       }],
@@ -815,6 +1019,24 @@ export const coffeeChapter: Chapter = {
         skills: ['production'],
       }],
     },
+    scene(
+      "field-practice", "Hear the price",
+      listen(
+        "coffee-listen-price",
+        "A: Een koffie en een broodje, graag. Wat kost dat samen?\nB: De koffie kost drie euro. Samen is het dertien euro.",
+        "Hoeveel betaal je in totaal?",
+        ["€ 3", "€ 30", "€ 13"],
+        2,
+        "Listen for the total after samen.",
+      ),
+      reply(
+        "coffee-repeat",
+        "Je hebt het bedrag niet goed verstaan.",
+        "Ask the server to say it again.",
+        "Kunt u dat nog een keer zeggen?",
+        "Would the server know you need a repetition?",
+      ),
+    ),
     {
       id: 'transfer', title: 'Change Your Order', kind: 'personalise',
       intro: 'The café is out of coffee. Adapt your order, then check it against an example.',
@@ -859,7 +1081,9 @@ export const salaryNegotiationMission: Chapter = {
       intro: 'Rephrase your request to be more speculative.',
       exercises: [{
         id: 'salary-2', kind: 'flexibility', prompt: 'Rewrite: "I want more money" using "zou" and "kunnen".',
-        target: 'Zou het mogelijk kunnen zijn om over mijn salaris te praten?',
+        target: 'Zou ik met u over mijn salaris kunnen praten?',
+        acceptedAnswers: ['Zouden we over een salarisverhoging kunnen praten?', 'Zou u mijn salaris kunnen verhogen?'],
+        answerCheck: { nearMisses: { 'Zou ik minder kunnen gaan werken?': 'This asks for fewer hours. Keep the request about pay.' } },
         requiredWords: ['zou', 'kunnen'],
         forbiddenWords: ['wil', 'geld'],
         skills: ['production', 'automaticity'],
@@ -878,6 +1102,17 @@ export const salaryNegotiationMission: Chapter = {
         grammar: ['hoewel', 'omdat-clause'],
       }],
     },
+    scene(
+      "field-practice", "Confirm the offer",
+      reply(
+        "salary-deal",
+        "De werkgever biedt opleidingstijd in plaats van extra salaris en wil na drie maanden opnieuw praten.",
+        "Write back accepting or countering the offer. Specify what must happen at the review.",
+        "Met twee opleidingsuren per week kan ik akkoord gaan. Zullen we over drie maanden mijn nieuwe taken en het salaris samen bespreken?",
+        "Are the terms, timing and open question clear?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -891,7 +1126,7 @@ export const formalityChapter: Chapter = {
   stages: [
     {
       id: 'discover', title: 'Context Rules', kind: 'discover',
-      intro: 'Formal (U) is for strangers, elders, and professional hierarchy. Informal (Je) is for friends, family, and peers.',
+      intro: 'At a first meeting you can open with u. Listen to how the other person addresses you. “Zeg maar je” is an invitation to switch.',
       exercises: [{
         id: 'formal-1', kind: 'info', prompt: 'Formal vs Informal',
         context: 'Formal: Hoe gaat het met u?\nInformal: Hoe gaat het met je?',
@@ -934,13 +1169,24 @@ export const formalityChapter: Chapter = {
       id: 'mission', title: 'The Interview', kind: 'personalise',
       intro: 'You are at a job interview. Answer the recruiter politely.',
       exercises: [{
-        id: 'formal-5', kind: 'conversation', prompt: 'Goedenacht. Bedankt voor uw komst. Kunt u iets over uzelf vertellen?',
+        id: 'formal-5', kind: 'conversation', prompt: 'Goedemorgen. Bedankt voor uw komst. Kunt u iets over uzelf vertellen?',
         simulatorResponse: 'Interessant. En waarom wilt u bij ons bedrijf werken?',
         aiPersonality: { isDifficult: true, style: 'polite', pushbackProbability: 0.8 },
         skills: ['speaking', 'production', 'automaticity'],
         grammar: ['formal-v-informal'],
       }],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "formal-neighbour",
+        "Een collega wordt je buur. Schrijf hetzelfde verzoek aan hem en aan de beheerder die je nog nooit hebt ontmoet.",
+        "Ask to borrow a key and choose an opening and closing for each relationship.",
+        "Hoi Bas, kan ik je sleutel even lenen? / Goedemiddag, mag ik de reservesleutel bij u ophalen?",
+        "Can each recipient tell what you want and how to respond?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -997,6 +1243,24 @@ export const presentationChapter: Chapter = {
         vocabulary: ['project', 'doel', 'resultaat'],
       }],
     },
+    scene(
+      "field-practice", "Field a question",
+      listen(
+        "pres-question",
+        "Dank voor de presentatie. U zegt dat de proef geslaagd is. Hebt u ook mensen gesproken die halverwege zijn gestopt, of alleen de deelnemers die tot het einde bleven?",
+        "Waar twijfelt de luisteraar aan?",
+        ["De lengte van de presentatie", "De startdatum", "De representativiteit van de reacties"],
+        2,
+        "The listener asks whose views were counted.",
+      ),
+      reply(
+        "pres-answer",
+        "Je hebt alleen de deelnemers gesproken die bleven. Beantwoord de vraag.",
+        "Acknowledge the limitation and suggest a way to find out more.",
+        "U hebt een punt. We weten nog niet waarom anderen zijn gestopt. Ik wil hen apart spreken voordat we de proef uitbreiden.",
+        "Did you answer the question without claiming evidence you lack?",
+      ),
+    ),
   ],
 };
 
@@ -1007,22 +1271,24 @@ export const newsSummaryChapter: Chapter = {
   capability: 'Summarise information from a complex news source and express a position.',
   description: 'Practice taking an article and explaining it to someone else while using advanced connectors.',
   estimatedMinutes: 15,
+  relatedArticleSlug: 'b2-duurzaamheid',
   stages: [
     {
       id: 'listen', title: 'Multiple Speaker Discussion', kind: 'understand',
-      intro: 'Listen to two people discussing the latest news. Pay attention to how they disagree politely.',
+      intro: 'Listen for what the residents and the energy cooperative expect the proposal to change.',
       exercises: [{
-        id: 'news-sum-1', kind: 'listening', prompt: 'Listen to the debate.',
-        listeningQuestion: 'What are critics claiming about the proposal?',
-        listeningOptions: [
-          { text: 'It is not ambitious enough', isCorrect: false },
-          { text: 'The costs are too high', isCorrect: true },
-          { text: 'It is too focused on climate', isCorrect: false },
-          { text: 'It will take too long', isCorrect: false },
-        ],
-        transcript: 'A: Heb je het voorstel van de regering over duurzame energie gelezen?\nB: Ja, hoewel het ambitieus klinkt, beweren critici dat de kosten te hoog zijn.\nA: Dat klopt, maar voorstanders wijzen op de noodzaak van klimaatactie.\nB: Aan de andere kant moeten we ook denken aan de burgers met een laag inkomen.',
-        skills: ['listening', 'recognition'],
-        vocabulary: ['voorstel', 'duurzaam', 'hoewel', 'beweren', 'kosten', 'echter'],
+        id: 'news-sum-1', kind: 'listening', prompt: 'Welke zorg heeft de bewonersgroep over het energievoorstel?',
+        placeholder: 'Waar zijn de bewoners bang voor?',
+        target: 'De bewoners zijn bang dat hun huur omhooggaat.',
+        acceptedAnswers: ['Ze zijn bang voor een huurverhoging.', 'De huur kan stijgen.', 'Huurders moeten misschien meer huur betalen.', 'Ze vrezen een hogere huur.', 'De verbouwing kan leiden tot hogere huren.'],
+        answerCheck: { nearMisses: {
+          'De bewoners hopen dat de huur omhooggaat.': 'The residents fear a rent increase. Hopen means they want it to happen.',
+          'De energierekening gaat omlaag.': 'That is the benefit the energy cooperative expects. Listen for the residents’ concern.',
+          'De overstap duurt te lang.': 'The residents talk about who pays for the renovations. Listen again for the effect on tenants.',
+        } },
+        transcript: 'A: Wat vindt de bewonersgroep van het energievoorstel van de commissie?\nB: Ze willen ook sneller overstappen op duurzame energie, maar ze vrezen dat de huur omhooggaat door de verbouwing.\nA: En de energiecoöperatie?\nB: Die verwacht juist dat de energierekening op termijn daalt.',
+        skills: ['listening', 'meaning'],
+        vocabulary: ['voorstel', 'bewonersgroep', 'huur', 'verbouwing', 'energierekening'],
         grammar: ['subordinate clauses'],
       }],
     },
@@ -1038,6 +1304,17 @@ export const newsSummaryChapter: Chapter = {
         skills: ['production', 'writing'],
       }],
     },
+    scene(
+      "field-practice", "Brief a different audience",
+      reply(
+        "news-source-brief",
+        "Een buur vraagt of het energievoorstel al vaststaat.",
+        "Use the discussion and the related article to explain what the residents fear and what the energy cooperative expects.",
+        "Het is nog een voorstel. De bewoners vrezen dat de huur stijgt door de verbouwing. De energiecoöperatie verwacht dat de energierekening op termijn daalt.",
+        "Could your neighbour tell what is proposed, what is disputed and whose view is whose?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -1054,7 +1331,7 @@ export const doubtChapter: Chapter = {
       intro: 'Dutch uses words like "waarschijnlijk" and "misschien" to express doubt.',
       exercises: [{
         id: 'doubt-1', kind: 'info', prompt: 'Certainty Levels',
-        context: 'Zeker (100%): Ik weet het zeker.\nWaarschijnlijk (80%): Het zal waarschijnlijk regenen.\nMisschien (50%): Misschien gaan we naar buiten.',
+        context: 'Zeker: Ik weet het zeker.\nWaarschijnlijk: Het zal waarschijnlijk regenen.\nMisschien: Misschien gaan we naar buiten.',
         skills: ['recognition', 'meaning'],
         vocabulary: ['zeker', 'waarschijnlijk', 'misschien'],
       }],
@@ -1090,6 +1367,24 @@ export const doubtChapter: Chapter = {
         target: 'Volgend weekend ga ik waarschijnlijk naar Amsterdam, maar misschien blijf ik thuis.',
       }],
     },
+    scene(
+      "field-practice", "Make weekend plans",
+      listen(
+        "doubt-settled",
+        "De kaartjes voor zaterdag zijn al gekocht. We gaan met de trein, denk ik, maar dat moeten we nog met Noor bespreken.",
+        "Wat staat al vast?",
+        ["Hoe ze reizen", "Dat Noor meegaat", "Dat ze kaartjes hebben"],
+        2,
+        "Al gekocht signals a settled fact.",
+      ),
+      reply(
+        "doubt-followup",
+        "Vraag Noor of de reisplannen kloppen.",
+        "Tell her which part is decided and which part still needs confirmation.",
+        "De kaartjes hebben we al. Gaan we inderdaad met de trein?",
+        "Can Noor distinguish the decision from the open question?",
+      ),
+    ),
   ],
 };
 
@@ -1106,7 +1401,7 @@ export const futureSpeculationChapter: Chapter = {
       intro: 'Use "zullen" for future probability and "zou" for hypothetical scenarios.',
       exercises: [{
         id: 'spec-1', kind: 'info', prompt: 'Speculating with Modal Verbs',
-        context: 'Zullen (Future): Het zal morgen wel regenen. (It will probably rain tomorrow.)\nZou (Hypothetical): Wat zou je doen als je rijk was? (What would you do if you were rich?)',
+        context: 'Zullen (prediction): Het zal morgen wel regenen. (It will probably rain tomorrow.)\nZou (Hypothetical): Wat zou je doen als je rijk was? (What would you do if you were rich?)',
         skills: ['recognition', 'meaning'],
         vocabulary: ['zullen', 'zou', 'waarschijnlijk', 'hypothetisch'],
       }],
@@ -1138,7 +1433,8 @@ export const futureSpeculationChapter: Chapter = {
         {
           id: 'spec-4', kind: 'transformation', prompt: 'Ik heb een vraag.',
           context: 'Make it more polite using "zou".',
-          target: 'Ik zou een vraag willen hebben',
+          target: 'Ik zou graag een vraag willen stellen.',
+          answerCheck: { nearMisses: { 'Ik zou een vraag willen hebben.': 'Hebben means to have. Use stellen to ask the question.' } },
           acceptedAnswers: ['Ik zou een vraag willen stellen', 'Zou ik een vraag mogen stellen'],
           skills: ['production', 'grammar'],
           grammar: ['conditional'],
@@ -1162,6 +1458,16 @@ export const futureSpeculationChapter: Chapter = {
         simulatorResponse: 'Interessant. Maar denk je echt dat we zo snel zullen groeien?',
       }],
     },
+    scene(
+      "field-practice", "Forecast a change",
+      reply(
+        "spec-risk",
+        "Er komen mogelijk minder bussen na acht uur. De vervoerder heeft nog geen besluit genomen.",
+        "Explain the possible consequence to a neighbour and say what is still uncertain.",
+        "Als er minder bussen rijden, moet je misschien langer wachten. Er is nog niets besloten.",
+        "Can your listener distinguish the forecast from the decision?",
+      ),
+    ),
   ],
 };
 
@@ -1259,6 +1565,17 @@ export const socialNuanceChapter: Chapter = {
         simulatorResponse: 'Geen probleem! Wil je dan misschien wat fris?',
       }],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "sn-guest",
+        "De gastheer biedt nog een drankje aan. Je moet zo naar huis.",
+        "Decline in a way that feels appropriate to this host.",
+        "Dank je, ik sla even over. Ik moet zo naar huis.",
+        "Did you make the refusal clear while acknowledging the offer?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -1300,7 +1617,7 @@ export const workplaceChapter: Chapter = {
           id: 'work-flex-1',
           kind: 'flexibility',
           prompt: 'Say the same thing, but start with "Vanwege een probleem..." (Because of a problem...)',
-          target: 'Vanwege een probleem hebben we een kleine vertraging opgelopen bij de software.',
+          target: 'Vanwege een probleem hebben we bij de ontwikkeling van de software wat vertraging opgelopen.',
           requiredWords: ['vanwege', 'opgelopen'],
           forbiddenWords: ['helaas'],
           skills: ['grammar', 'flexibility'],
@@ -1320,10 +1637,20 @@ export const workplaceChapter: Chapter = {
         skills: ['speaking', 'interaction'],
         missionGoals: [
           { id: 'apology', label: 'Explain the situation professionally', keywords: ['helaas', 'vertraging', 'probleem'] },
-          { id: 'solution', label: 'Propose a timeline', keywords: ['volgende week', 'klaar', 'afgerond'] },
+          { id: 'solution', label: 'Propose a timeline', acceptedAnswers: ['Volgende week is het project klaar.', 'We ronden het project volgende week af.'], keywords: ['volgende week', 'klaar', 'afgerond'] },
         ],
       }],
     },
+    scene(
+      "field-practice", "Answer the client",
+      reply(
+        "delay-update",
+        "De test is mislukt. De levering schuift van dinsdag naar vrijdag. Een klant heeft de software donderdag nodig.",
+        "Explain the conflict and offer a practical interim solution.",
+        "Vrijdag kunnen we de volledige versie leveren. Voor donderdag kan ik een werkende testversie aanbieden. Is dat voor uw demonstratie voldoende?",
+        "Did you explain the remaining risk and check whether the solution helps?",
+      ),
+    ),
   ],
 };
 
@@ -1364,10 +1691,13 @@ export const mediationChapter: Chapter = {
           kind: 'mediation',
           prompt: 'Explain the roadworks to your neighbor in natural Dutch.',
           mediationSource: {
-            title: 'Official Notification: Roadworks',
+            title: 'Bericht aan bewoners van de Kerkstraat',
             language: 'nl',
-            content: 'Kerkstraat closed from Aug 21 to Aug 25 for major maintenance. No traffic allowed. Park elsewhere.',
+            content: 'Van maandag 21 tot en met vrijdag 25 augustus is de Kerkstraat afgesloten voor alle verkeer. Parkeer uw auto tijdens de werkzaamheden in een andere straat.',
           },
+          target: 'Van 21 tot en met 25 augustus is de Kerkstraat dicht. Zet je auto die week in een andere straat.',
+          explanation: 'Check the dates, the closure and where your neighbour can leave the car. Different wording can carry the same advice.',
+          answerCheck: { nearMisses: { 'Van 21 tot en met 25 augustus is de straat niet afgesloten. U kunt hier gewoon parkeren.': 'The street is closed. Your neighbour needs to park elsewhere.' } },
           mediationPoints: [
             { id: 'start', label: 'When it starts (Aug 21)', keywords: ['21', 'maandag', 'augustus'] },
             { id: 'end', label: 'When it ends (Aug 25)', keywords: ['25', 'vrijdag'] },
@@ -1398,6 +1728,24 @@ export const mediationChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Help a visitor who arrives later",
+      listen(
+        "med-visitor",
+        "Ik kom vrijdagavond met de auto bij je eten. Kan ik dan gewoon voor jullie deur in de Kerkstraat parkeren?",
+        "Wat wil je bezoek weten?",
+        ["Of parkeren voor de deur op vrijdagavond mogelijk is.", "Of de straat vrijdagmorgen opengaat.", "Of er vrijdagavond nog mensen komen eten."],
+        0,
+        "Your visitor asks if they can park at your door. Use the dates in the letter when you reply.",
+      ),
+      reply(
+        "med-visitor-reply",
+        "Leg het in je eigen woorden uit aan je bezoek.",
+        "Give a practical alternative and check that the visitor knows where to go.",
+        "Vrijdag is de Kerkstraat nog dicht. Zet je auto in de zijstraat, dan loop ik even met je mee.",
+        "Can your visitor decide where to park on Friday?",
+      ),
+    ),
   ],
 };
 
@@ -1430,8 +1778,8 @@ export const argumentationChapter: Chapter = {
         {
           id: 'arg-2',
           kind: 'connector-drill',
-          prompt: 'Thuiswerken bespaart veel reistijd. ___ is het soms lastig om de grens tussen werk en privé te bewaken.',
-          context: 'Working from home saves travel time. [On the other hand] it is sometimes hard to guard the boundary between work and private life.',
+          prompt: 'Thuis bespaar je reistijd. Op kantoor ___ is het vaak makkelijker om werk en privé gescheiden te houden.',
+          context: 'Compare working at home with working at the office. Insert a connector that signals the contrast.',
           target: 'Daarentegen',
           connectorOptions: [
             { text: 'Daarentegen', isCorrect: true },
@@ -1440,13 +1788,13 @@ export const argumentationChapter: Chapter = {
             { text: 'Immers', isCorrect: false },
           ],
           skills: ['production', 'coherence'],
-          explanation: '"Daarentegen" introduces a contrasting point, which fits perfectly here.',
+          explanation: '"Daarentegen" follows "op kantoor" here and contrasts that setting with working at home.',
         },
         {
           id: 'arg-3',
           kind: 'connector-drill',
-          prompt: 'Het nieuwe project heeft veel potentie. ___ hebben we meer budget nodig om het succesvol af te ronden.',
-          context: 'The new project has a lot of potential. [Therefore] we need more budget to finish it successfully.',
+          prompt: 'De materiaalkosten vallen hoger uit dan begroot. ___ hebben we meer budget nodig om het project af te ronden.',
+          context: 'The materials cost more than we budgeted. [Therefore] we need more budget to finish it successfully.',
           target: 'Derhalve',
           connectorOptions: [
             { text: 'Derhalve', isCorrect: true },
@@ -1474,6 +1822,17 @@ export const argumentationChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Choose a register for the argument",
+      reply(
+        "argument-ballot",
+        "De club heeft geen geld voor een nieuwe kleedkamer. Roep op tot een stemming.",
+        "Give a reason and a consequence in a short message to teammates. Use the register you would actually use.",
+        "De offerte valt hoger uit dan verwacht, dus we moeten kiezen. Zullen we stemmen over uitstel of een kleinere verbouwing?",
+        "Can teammates see why a decision is needed?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -1507,10 +1866,12 @@ export const synthesisChapter: Chapter = {
           id: 'syn-2',
           kind: 'recombination-drill',
           prompt: 'Explain that you went to the office although you were sick.',
-          context: 'Use: "Hoewel" and "Ben gegaan".',
-          requiredWords: ['Hoewel', 'ben gegaan'],
+          context: 'Use: "hoewel" and the perfect tense of "gaan".',
+          requiredWords: ['hoewel', 'ben', 'gegaan'],
+          target: 'Hoewel ik ziek was, ben ik toch naar kantoor gegaan.',
+          acceptedAnswers: ['Ik ben naar kantoor gegaan hoewel ik ziek was.', 'Hoewel ik ziek was, ben ik naar kantoor gegaan.'],
+          answerCheck: { nearMisses: { 'Hoewel ik ziek was, ben ik niet naar kantoor gegaan.': 'You said you stayed away. Keep the contrast: you went despite being ill.' } },
           skills: ['production', 'automaticity', 'coherence'],
-          correction: 'Hoewel ik ziek was, ben ik toch naar kantoor gegaan.',
           explanation: 'Remember that "hoewel" triggers the verb-at-the-end order, and "ben gegaan" is the correct past tense for motion.',
         },
         {
@@ -1540,6 +1901,17 @@ export const synthesisChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "syn-brief",
+        "Het team heeft haast. De test duurt twee dagen en er zijn nog twee fouten gevonden.",
+        "Combine the facts in an update. Keep the findings distinct from your recommendation.",
+        "De test duurt nog twee dagen en er zijn twee fouten gevonden. Hoewel de deadline nadert, stel ik voor de uitslag af te wachten.",
+        "Can readers separate observations from your advice?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -1619,6 +1991,17 @@ export const paraphrasingChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "para-customer",
+        "De installateur zegt: “De levering is afhankelijk van de beschikbaarheid van onderdelen.”",
+        "Explain this to someone who wants to know when the repair will happen.",
+        "We kunnen pas een datum afspreken als we weten wanneer de onderdelen er zijn.",
+        "Did you preserve the uncertainty about the date?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -1640,7 +2023,7 @@ export const registerChapter: Chapter = {
           id: 'register-info-1',
           kind: 'info',
           prompt: 'Casual vs Formal',
-          context: 'Casual: "Hoi, kun je me even helpen?"\nFormal: "Goedendag, zou u mij wellicht kunnen assisteren?"',
+          context: 'Casual: "Hoi, kun je me even helpen?"\nFormal: "Goedemiddag, zou u mij even kunnen helpen?"',
           skills: ['recognition', 'meaning'],
         },
       ],
@@ -1656,6 +2039,8 @@ export const registerChapter: Chapter = {
           kind: 'typed',
           prompt: 'Use "Met de deur in huis vallen" to say you\'ll get straight to the point.',
           target: 'Ik zal meteen met de deur in huis vallen.',
+          acceptedAnswers: ['Laat ik meteen met de deur in huis vallen.', 'Ik zal maar met de deur in huis vallen.'],
+          answerCheck: { nearMisses: { 'Ik val van de trap.': 'That describes a physical fall. Use the expression for getting straight to the point.' } },
           skills: ['production', 'idiomatic'],
           idioms: ['Met de deur in huis vallen'],
         },
@@ -1715,12 +2100,23 @@ export const registerChapter: Chapter = {
           aiPersonality: { style: 'helpful', isDifficult: false },
           simulatorResponse: 'Goedemorgen! Met mij gaat het prima hoor. Maar zeg maar "je" en "jij" tegen me, we zijn immers buren!',
           missionGoals: [
-            { id: 'start-u', label: 'Start with formal "u"', keywords: ['u', 'uw'] },
-            { id: 'switch-je', label: 'Switch to informal after requested', keywords: ['je', 'jij', 'jou', 'jouw'], setRegister: 'informal' },
+            { id: 'start-u', label: 'Start with formal "u"', acceptedAnswers: ['Goedemorgen, hoe gaat het met u?', 'Hoe maakt u het?'], keywords: ['u', 'uw'] },
+            { id: 'switch-je', label: 'Switch to informal after requested', acceptedAnswers: ['Dank je. Hoe gaat het met jou?', 'Prima, en met jou?'], keywords: ['je', 'jij', 'jou', 'jouw'], setRegister: 'informal' },
           ],
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "register-neighbour",
+        "Een nieuwe buur zegt: “Zeg maar je, hoor.” Vraag of je samen de trap kunt opruimen.",
+        "Respond to the invitation to change register.",
+        "Dank je. Heb je zaterdag tijd om samen de trap op te ruimen?",
+        "Does your choice of address fit the invitation?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -1787,6 +2183,17 @@ export const selfCorrectionChapter: Chapter = {
         explanation: 'Show that you can identify a word order or auxiliary verb error and fix it.',
       }],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "repair-correction",
+        "Je zei maandag tegen de klant, maar je bedoelde woensdag. De klant heeft maandag al vrij genomen.",
+        "Correct yourself and discuss the consequence.",
+        "Ik zei maandag, maar ik bedoelde woensdag. Vervelend dat u al vrij hebt genomen. Zal ik kijken of een collega maandag kan?",
+        "Can the customer identify the correct day and the proposed next step?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -1803,7 +2210,7 @@ export const circumlocutionChapter: Chapter = {
       intro: 'A key B2 skill is "strategic competence". When you don\'t know the word for "Sustainability", don\'t stop speaking. Explain it!',
       exercises: [{
         id: 'circ-1', kind: 'info', prompt: 'Strategic Circumlocution',
-        context: 'Instead of saying "Duurzaamheid" (Sustainability), you could say:\n"Het rekening houden met de toekomst en de natuur, zodat bronnen niet opraken."',
+        context: 'Instead of saying "Duurzaamheid" (Sustainability), you could say:\n"We gaan zuinig om met grondstoffen, zodat er later ook genoeg is."',
         skills: ['recognition', 'pragmatic'],
       }],
     },
@@ -1814,21 +2221,25 @@ export const circumlocutionChapter: Chapter = {
         {
           id: 'circ-2', kind: 'circumlocution', prompt: 'Describe "Privacy"',
           skills: ['production', 'writing', 'pragmatic'],
-          forbiddenWords: ['privacy', 'prive', 'geheim', 'alleen'],
-          minimumLength: 30,
+          forbiddenWords: ['privacy'],
+          target: 'Je bepaalt zelf wie je berichten mag lezen.',
+          acceptedAnswers: ['Je kiest zelf met wie je persoonlijke gegevens deelt.'],
+          answerCheck: { nearMisses: { 'Iedereen mag je berichten lezen.': 'That gives everyone access. Describe who gets to choose.' } },
           circumlocutionData: {
             concept: 'Privacy',
-            requiredKeywords: ['recht', 'anderen', 'zien'],
+            requiredKeywords: [],
           },
         },
         {
           id: 'circ-3', kind: 'circumlocution', prompt: 'Describe "Duurzaamheid"',
           skills: ['production', 'speaking', 'pragmatic'],
-          forbiddenWords: ['duurzaam', 'milieu', 'natuur', 'groen'],
-          minimumLength: 40,
+          forbiddenWords: ['duurzaam', 'duurzaamheid'],
+          target: 'We gebruiken spullen zo dat er ook voor later genoeg overblijft.',
+          acceptedAnswers: ['We repareren spullen zodat ze langer meegaan en we minder grondstoffen nodig hebben.'],
+          answerCheck: { nearMisses: { 'We gooien alles na één keer weg.': 'That describes single use. Explain how resources can last.' } },
           circumlocutionData: {
             concept: 'Sustainability',
-            requiredKeywords: ['toekomst', 'lang', 'gebruiken'],
+            requiredKeywords: [],
           },
         },
       ],
@@ -1855,6 +2266,17 @@ export const circumlocutionChapter: Chapter = {
         explanation: 'Focus on explaining the purpose, function, or feeling associated with the concept.',
       }],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "circ-object",
+        "Je bent het woord voor een stekkerdoos vergeten. Vraag er een bij de receptie.",
+        "Describe what you need it for. The receptionist wants to know whether one socket is enough.",
+        "Ik zoek iets waarmee ik meerdere apparaten op één stopcontact kan aansluiten. Eén aansluiting is dus te weinig.",
+        "Would someone unfamiliar with the word understand what to bring?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -1868,10 +2290,10 @@ export const nuanceChapter: Chapter = {
   stages: [
     {
       id: 'discover', title: 'The Social Grease', kind: 'discover',
-      intro: 'In Dutch, "Ik wil koffie" is a bit too direct. Native speakers use particles to make it sound friendly.',
+      intro: 'Compare a request at the counter with a statement about what you feel like drinking. The listener and tone affect how direct it sounds.',
       exercises: [{
         id: 'nuance-1', kind: 'info', prompt: 'Modal Particles',
-        context: 'Wait a moment:\n- Wacht.\n- Wacht even hoor.',
+        context: 'Wait a moment:\n- Wacht.\n- Wacht even, hoor.',
         skills: ['recognition', 'pragmatic'],
       }],
     },
@@ -1880,13 +2302,19 @@ export const nuanceChapter: Chapter = {
       intro: 'Take these stiff sentences and inject the right particles to make them natural.',
       exercises: [
         {
-          id: 'nuance-2', kind: 'nuance-drill', prompt: 'Make it natural: "Ik ga naar huis."',
+          id: 'nuance-2', kind: 'nuance-drill', prompt: 'Your colleague thinks you are staying. Let them know you are heading home.',
           context: 'Ik ga naar huis.',
+          target: 'Ik ga toch naar huis.',
+          acceptedAnswers: ['Ik ga naar huis, hoor.', 'Ik ga toch maar naar huis.'],
+          answerCheck: { nearMisses: { 'Ik blijf toch hier.': 'This says you are staying. Tell your colleague you are going home.' } },
           skills: ['production', 'pragmatic'],
         },
         {
           id: 'nuance-3', kind: 'nuance-drill', prompt: 'Make it softer: "Geef mij de krant."',
           context: 'Geef mij de krant.',
+          target: 'Kun je me de krant even geven?',
+          acceptedAnswers: ['Mag ik de krant even?', 'Wil je me de krant even geven?'],
+          answerCheck: { nearMisses: { 'Ik geef je de krant wel.': 'You offered the paper. Ask the other person to pass it to you.' } },
           skills: ['production', 'pragmatic'],
         },
       ],
@@ -1899,6 +2327,17 @@ export const nuanceChapter: Chapter = {
         skills: ['writing', 'production', 'pragmatic'],
       }],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "particle-urgency",
+        "Je collega leest nog iets door. Eerst heb je tijd, daarna moet je onmiddellijk weg.",
+        "Ask the colleague to finish in each situation. Consider how your tone changes.",
+        "Lees het maar rustig door. / Kun je het nu afronden? Ik moet de trein halen.",
+        "Can the listener distinguish reassurance from urgency?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -1912,7 +2351,7 @@ export const collocationChapter: Chapter = {
   stages: [
     {
       id: 'discover', title: 'Native Pairings', kind: 'discover',
-      intro: 'Certain verbs and nouns always go together. We don\'t "make" a choice, we "take" one.',
+      intro: 'Compare een keuze maken, een besluit nemen and een afspraak maken.',
       exercises: [{
         id: 'coll-1', kind: 'info', prompt: 'Essential Collocations',
         context: 'Nemen vs. Maken:\n- Een besluit nemen (To make a decision)\n- Een afspraak maken (To make an appointment)',
@@ -1924,7 +2363,7 @@ export const collocationChapter: Chapter = {
       intro: 'Choose the correct verb to complete the collocation.',
       exercises: [
         {
-          id: 'coll-2', kind: 'collocation-drill', prompt: 'We moeten een belangrijk {target}.',
+          id: 'coll-2', kind: 'collocation-drill', prompt: 'We moeten een belangrijk {target} … .',
           context: 'besluit',
           target: 'nemen',
           options: ['maken', 'nemen', 'doen', 'hebben'],
@@ -1932,8 +2371,14 @@ export const collocationChapter: Chapter = {
           skills: ['production'],
         },
         {
-          id: 'coll-3', kind: 'collocation-drill', prompt: 'Kan ik even {target}?',
-          context: 'een vraag stellen',
+          ...check('coll-decision-process', 'De voorzitter vraagt hoe het team tot een besluit komt. Welk samengesteld woord uit dezelfde woordfamilie benoemt dat proces?', 'besluitvorming', ['de besluitvorming'],
+            { 'besluit': 'That names the result. The chair is asking about the process.' },
+            'De besluitvorming kan traag verlopen, ook als het uiteindelijke besluit duidelijk is.'),
+          vocabulary: ['besluitvorming'],
+        },
+        {
+          id: 'coll-3', kind: 'collocation-drill', prompt: 'Mag ik {target} …?',
+          context: 'een vraag',
           target: 'stellen',
           options: ['maken', 'doen', 'stellen', 'vragen'],
           forbiddenWords: ['maken'],
@@ -1954,65 +2399,17 @@ export const collocationChapter: Chapter = {
         },
       ],
     },
-  ],
-};
-
-export const a1Capstone: Chapter = {
-  slug: 'a1-survival-mission',
-  level: 'A1',
-  title: 'Survival in Amsterdam',
-  capability: 'Navigate a typical day in a Dutch-speaking city by combining survival skills.',
-  description: 'Apply everything you have learned in A1. Introduce yourself to a neighbor, ask for directions, and buy items at a shop.',
-  estimatedMinutes: 20,
-  isCapstone: true,
-  stages: [
-    {
-      id: 'mission', title: 'The Survival Challenge', kind: 'personalise',
-      intro: 'You just arrived in Amsterdam. Your goal is to settle in by interacting with the locals.',
-      exercises: [
-        {
-          id: 'a1-cap-1', kind: 'conversation',
-          prompt: 'Your neighbor greets you: "Hoi! Ben je hier nieuw?"',
-          skills: ['speaking', 'production', 'pragmatic'],
-          missionGoals: [
-            { id: 'intro', label: 'Introduce yourself', keywords: ['ik ben', 'naam', 'uit'] },
-            { id: 'directions', label: 'Ask for the supermarket', keywords: ['supermarkt', 'waar', 'is'] },
-            { id: 'bakery', label: 'Order two croissants', keywords: ['twee', 'croissants', 'alstublieft', 'graag'] },
-          ],
-          aiPersonality: { style: 'helpful' },
-        },
-      ],
-    },
-  ],
-};
-
-export const b2Capstone: Chapter = {
-  slug: 'b2-professional-integration',
-  level: 'B2',
-  title: 'Professional Integration',
-  capability: 'Engage in complex professional interactions, including presentation, negotiation, and persuasion.',
-  description: 'The ultimate test of your B2 Dutch. Navigate a job interview, negotiate your terms, and defend your professional opinions.',
-  estimatedMinutes: 30,
-  isCapstone: true,
-  stages: [
-    {
-      id: 'mission', title: 'The Career Challenge', kind: 'personalise',
-      intro: 'You are at a job interview for a Dutch company. You need to prove not just your skills, but your ability to function in a Dutch professional environment.',
-      exercises: [
-        {
-          id: 'b2-cap-1', kind: 'conversation',
-          prompt: 'The interviewer starts: "Welkom. Waarom denkt u dat u de juiste persoon bent voor deze functie?"',
-          skills: ['speaking', 'production', 'pragmatic', 'coherence'],
-          missionGoals: [
-            { id: 'background', label: 'Present your background', keywords: ['ervaring', 'verantwoordelijk', 'gewerkt'] },
-            { id: 'salary', label: 'Negotiate salary/benefits', keywords: ['salaris', 'arbeidsvoorwaarden', 'onderhandelen'] },
-            { id: 'remote', label: 'Argue for remote work flexibility', keywords: ['thuiswerken', 'productiviteit', 'balans', 'hoewel'] },
-            { id: 'difficult', label: 'Handle a pushback on your experience', keywords: ['toch', 'daarentegen', 'namelijk', 'mening'] },
-          ],
-          aiPersonality: { isDifficult: true, style: 'colloquial', pushbackProbability: 0.8 },
-        },
-      ],
-    },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "coll-meeting",
+        "Er liggen twee offertes. De voorzitter wil afronden, maar jij mist informatie.",
+        "Use a question to help the team reach a decision.",
+        "Mag ik nog een vraag stellen voordat we een besluit nemen? Welke offerte is inclusief onderhoud?",
+        "Did your question help clarify the choice?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -2046,6 +2443,17 @@ export const mirroringChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "mirror-repair",
+        "Een teamgenoot hoort “Wacht” als een bevel.",
+        "Rephrase it to explain why you need a moment.",
+        "Kun je even wachten? Ik wil eerst controleren of het adres klopt.",
+        "Does the explanation clarify your intent?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -2098,7 +2506,7 @@ export const precisionChapter: Chapter = {
         {
           id: 'prep-1', kind: 'typed', prompt: 'Say: I am waiting for the results.',
           target: 'Ik wacht op de resultaten.',
-          explanation: 'Wachten always goes with "op".',
+          explanation: 'When you name what you are waiting for, use wachten op.',
           skills: ['production', 'meaning'],
           vocabulary: ['wachten op'],
         },
@@ -2117,7 +2525,7 @@ export const precisionChapter: Chapter = {
       exercises: [
         {
           id: 'prec-mission', kind: 'conversation',
-          prompt: 'Your manager says: "Hoe voel je je over je prestaties van het afgelopen jaar?"',
+          prompt: 'Your manager says: "Hoe kijk je terug op je werk van het afgelopen jaar?"',
           skills: ['speaking', 'production', 'pragmatic'],
           missionGoals: [
             { id: 'feel', label: 'Explain how you feel (reflexive)', keywords: ['voel me', 'herinner me'] },
@@ -2128,6 +2536,17 @@ export const precisionChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "prec-neighbour",
+        "In een bewonersbrief staat alleen: “Er is een probleem.” De lift werkt sinds gisteren niet.",
+        "Replace the vague description and explain what residents can do.",
+        "De lift is sinds gisteren buiten gebruik. Wie hulp nodig heeft met de trap kan de huismeester bellen.",
+        "Is the problem precise enough to act on?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -2136,7 +2555,7 @@ export const inferenceChapter: Chapter = {
   level: 'B2',
   title: 'Reading Between the Lines',
   capability: 'Understand implied meaning and pragmatics in Dutch communication.',
-  description: 'Dutch directness is famous, but subtle understatements and pragmatic particles change everything. Learn to hear what isn\'t being said.',
+  description: 'Use the situation, tone and the next turn to interpret an indirect request or a hesitant response.',
   estimatedMinutes: 10,
   stages: [
     {
@@ -2145,9 +2564,9 @@ export const inferenceChapter: Chapter = {
       exercises: [
         {
           id: 'inf-1', kind: 'inference-challenge',
-          prompt: 'Het is hier een beetje fris, vind je niet?',
+          prompt: 'Je zit bij het open raam. Je collega trekt haar jas aan, wijst naar het raam en zegt: “Het is hier een beetje fris, vind je niet?”',
           context: 'The speaker wants to talk about the weather:false|The speaker wants you to close the window:true|The speaker is asking for your opinion on the temperature:false',
-          explanation: 'This is a classic Dutch "indirect request". By pointing out it\'s chilly, they are subtly asking to close the window or turn up the heat.',
+          explanation: 'The open window, the coat and the gesture suggest an indirect request. You can check by asking: “Zal ik het raam dichtdoen?”',
           skills: ['recognition', 'pragmatic'],
         },
         {
@@ -2179,9 +2598,11 @@ export const inferenceChapter: Chapter = {
         {
           id: 'nuance-1', kind: 'nuance-drill',
           prompt: 'Wacht.',
-          context: 'even',
+          context: 'Wacht.',
           target: 'Wacht even.',
-          explanation: '"Wacht" sounds like a harsh command. "Wacht even" is much more natural and polite.',
+          acceptedAnswers: ['Kun je even wachten?', 'Wacht nog even.'],
+          answerCheck: { nearMisses: { 'Ik wacht wel.': 'You offered to wait. Ask the other person to wait.' } },
+          explanation: 'Even suggests a short wait. Intonation and your relationship affect how the request sounds.',
           skills: ['production', 'pragmatic'],
         },
       ],
@@ -2203,6 +2624,17 @@ export const inferenceChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "inf-verify",
+        "Een collega zegt over een offerte: “Het is wel een flink bedrag.”",
+        "Offer two possible interpretations and ask a neutral follow-up.",
+        "Misschien vindt ze het te duur, of wil ze weten wat er inbegrepen is. Zal ik de kosten toelichten of wilt u een goedkoper voorstel?",
+        "Did you check a plausible inference instead of assuming agreement?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -2289,6 +2721,17 @@ export const morphingChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "morph-lay",
+        "Tijdens de vergadering ontstond een lange zin met veel bijzinnen. Je klant vraagt om een korte uitleg.",
+        "Explain in two sentences why the delivery is changing and what the client can expect.",
+        "Een onderdeel komt later binnen. We bellen u morgen met een nieuwe leverdatum.",
+        "Are the cause and next action clear?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -2312,11 +2755,11 @@ export const persuasionChapter: Chapter = {
           prompt: 'Listen and fill in the connectors.',
           skills: ['listening', 'coherence'],
           clozeData: {
-            textWithGaps: 'Het plan is ambitieus, [..] zijn er risico\'s. We moeten [..] voorzichtig zijn.',
+            textWithGaps: 'De kleine proef is goedkoop. Het grote project [..] brengt financiële risico\'s mee. We moeten [..] voorzichtig zijn.',
             answers: ['daarentegen', 'derhalve'],
           },
-          transcript: 'Het plan is ambitieus, daarentegen zijn er risico\'s. We moeten derhalve voorzichtig zijn.',
-          translation: 'The plan is ambitious, on the other hand there are risks. We must therefore be careful.',
+          transcript: 'De kleine proef is goedkoop. Het grote project daarentegen brengt financiële risico\'s mee. We moeten derhalve voorzichtig zijn.',
+          translation: 'The small trial is inexpensive. The large project, on the other hand, carries financial risks. We must therefore be careful.',
         },
       ],
     },
@@ -2353,6 +2796,16 @@ export const persuasionChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Win support outside work",
+      reply(
+        "persuade-club",
+        "De sportclub wil de kantine eerder sluiten. Vrijwilligers willen eerder naar huis, maar de laatste ploeg wil na afloop iets drinken.",
+        "Recommend a compromise and answer the volunteers’ concern.",
+        "Kunnen de spelers van de laatste ploeg zelf afsluiten? Dan kunnen de vrijwilligers weg en blijft de kantine nog even open.",
+        "Did you address both groups and say who would do what?",
+      ),
+    ),
   ],
 };
 
@@ -2361,16 +2814,16 @@ export const understatementChapter: Chapter = {
   level: 'B2',
   title: 'The Art of Understatement',
   capability: 'Express praise and opinions using culturally appropriate understatements.',
-  description: 'Dutch speakers often avoid extreme direct praise. Learn to use "niet verkeerd" and "het valt wel mee" like a native.',
+  description: 'Practise giving a restrained compliment and checking what a colleague meant by one.',
   estimatedMinutes: 10,
   stages: [
     {
       id: 'discover', title: 'Discover', kind: 'discover',
-      intro: 'Dutch "nuchterheid" (soberness) means direct praise can sometimes feel a bit "too much".',
+      intro: 'A smile, a pause or the next sentence can change how a listener hears the same words.',
       exercises: [
         {
           id: 'under-1', kind: 'info', prompt: 'Subtle Praise',
-          context: 'Instead of saying "Het is geweldig!", a Dutch person might say "Het is niet verkeerd." or "Het is best wel goed."',
+          context: 'Na de wedstrijd zegt Noor lachend: “Drie doelpunten! Niet slecht!” Na een eerste ontwerp zegt ze aarzelend: “Niet slecht… maar de titel kan duidelijker.” In welk gesprek hoort de ander ook een verbeterpunt?',
           skills: ['recognition', 'pragmatic'],
         },
       ],
@@ -2384,7 +2837,9 @@ export const understatementChapter: Chapter = {
           prompt: 'Your colleague made a great presentation.',
           context: 'It was an amazing presentation!',
           target: 'Het was niet verkeerd.',
-          explanation: 'Use "niet verkeerd" to show you are impressed without being overly dramatic.',
+          acceptedAnswers: ['Niet verkeerd, die presentatie!', 'Je presentatie was niet verkeerd.'],
+          answerCheck: { nearMisses: { 'De presentatie viel tegen.': 'That says the presentation disappointed you. Keep the positive assessment.' } },
+          explanation: 'Here the colleague hears a restrained compliment. A follow-up about a clear example would make the praise more specific.',
           skills: ['production', 'pragmatic'],
         },
         {
@@ -2392,7 +2847,9 @@ export const understatementChapter: Chapter = {
           prompt: 'You just ate at a high-end restaurant.',
           context: 'The food was fantastic!',
           target: 'Het eten was niet slecht.',
-          explanation: '"Niet slecht" is high praise in Dutch context.',
+          acceptedAnswers: ['Niet slecht, dat eten!', 'Het eten was best lekker.'],
+          answerCheck: { nearMisses: { 'Het eten was slecht.': 'That criticises the meal. Give your friend a restrained compliment.' } },
+          explanation: 'With a pleased tone, niet slecht can express approval. With hesitation it may sound lukewarm.',
           skills: ['production', 'pragmatic'],
         },
       ],
@@ -2403,9 +2860,9 @@ export const understatementChapter: Chapter = {
       exercises: [
         {
           id: 'under-4', kind: 'personalise',
-          prompt: 'Wat vind je van het weer vandaag? (Give an understated opinion)',
-          target: 'Het valt wel mee.',
-          explanation: 'Use "Het valt wel mee" if it is okay, or "Niet verkeerd" if it is actually good.',
+          prompt: 'Een vriend wil de wandeling afzeggen vanwege de regen. Je vindt de regen geen probleem. Wat zeg je?',
+          target: 'Ach, het valt wel mee. Zullen we toch gaan?',
+          explanation: 'Here het valt wel mee reassures your friend that the rain is less of a problem than expected.',
           skills: ['production', 'pragmatic'],
           placeholder: 'Het valt...',
         },
@@ -2427,6 +2884,24 @@ export const understatementChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Check the intended tone",
+      listen(
+        "under-context",
+        "A: De jury gaf je een negen! Niet verkeerd, hè?\nB: Dank je, ik ben er heel blij mee.",
+        "Hoe bedoelt de eerste spreker het hier?",
+        ["Als compliment", "Als afwijzing", "Als verzoek om een herkansing"],
+        0,
+        "The high mark and response support an appreciative interpretation.",
+      ),
+      reply(
+        "under-clarify",
+        "Na een eerste ontwerp zegt een collega aarzelend: “Niet verkeerd… maar zullen we er morgen naar kijken?”",
+        "Check what the colleague likes and what still needs work.",
+        "Fijn dat de richting je aanspreekt. Waar heb je nog twijfels over?",
+        "Did you check the meaning without assuming the colleague is unhappy?",
+      ),
+    ),
   ],
 };
 
@@ -2474,7 +2949,7 @@ export const logicalFlowChapter: Chapter = {
       exercises: [
         {
           id: 'flow-3', kind: 'connector-drill',
-          prompt: 'De overheid wil meer windmolens bouwen. ___ is er veel weerstand van lokale bewoners.',
+          prompt: 'De overheid wil meer windmolens bouwen. De omwonenden ___ willen het aantal windmolens beperken.',
           context: 'Expressing contrast.',
           connectorOptions: [
             { text: 'Daarentegen', isCorrect: true },
@@ -2482,7 +2957,7 @@ export const logicalFlowChapter: Chapter = {
             { text: 'Kortom', isCorrect: false },
           ],
           target: 'Daarentegen',
-          explanation: '"Daarentegen" (On the other hand) is perfect for introducing a contrasting viewpoint.',
+          explanation: '"Daarentegen" contrasts the residents’ position with the government’s plan.',
           skills: ['coherence', 'production'],
         },
       ],
@@ -2502,6 +2977,17 @@ export const logicalFlowChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Reorder a recommendation",
+      reply(
+        "flow-decision",
+        "Het buurthuis kan één avond extra open. Jongeren vragen om vrijdag, want dan is er nog niets voor hen. Ouderen komen op woensdag al voor andere activiteiten.",
+        "Write a recommendation that compares both requests, states a criterion and reaches a decision.",
+        "Op woensdag zijn er al andere activiteiten voor ouderen. Voor jongeren is er vrijdag nog niets. Daarom zou ik de vrijdagavond proberen en na een maand de opkomst vergelijken.",
+        "Is the recommendation supported by a criterion the reader can check?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -2585,7 +3071,7 @@ export const erChapter: Chapter = {
           vocabulary: ['fles', 'tafel', 'staan'],
         },
         {
-          id: 'er-pos-2', kind: 'typed', prompt: 'There are three people in the room.',
+          id: 'er-pos-2', kind: 'typed', prompt: 'Three people are sitting in the room.',
           context: 'Use: mensen / kamer',
           target: 'Er zitten drie mensen in de kamer.',
           skills: ['production', 'grammar'],
@@ -2617,6 +3103,17 @@ export const erChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "er-borrow",
+        "Je buur vraagt om vier stoelen. Je hebt er maar drie.",
+        "Explain how many are available and suggest where to find the rest.",
+        "Ik heb er drie. Misschien kun je de vierde bij Sam lenen.",
+        "Is it clear what er refers to and how many are missing?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -2638,9 +3135,9 @@ export const diplomacyChapter: Chapter = {
           inductionData: {
             examples: [
               { prompt: 'Blunt', answer: 'Dat kan niet.' },
-              { prompt: 'Diplomatic', answer: 'Dat zou misschien niet helemaal mogelijk zijn.' },
+              { prompt: 'Diplomatic', answer: 'Dat zou lastig worden. Kunnen we een andere datum afspreken?' },
             ],
-            ruleChallenge: 'Which word makes the sentence hypothetical and therefore softer?',
+            ruleChallenge: 'Which word presents the difficulty as a possibility?',
             options: [
               { text: 'zou', isCorrect: true },
               { text: 'niet', isCorrect: false },
@@ -2662,7 +3159,7 @@ export const diplomacyChapter: Chapter = {
             scenario: 'A colleague looks at your work and says: "Het is misschien een goed idee om hier nog even naar te kijken."',
             options: [
               { text: 'They think it is perfect as it is.', isCorrect: false, explanation: 'Incorrect. "Nog even naar kijken" implies changes are needed.' },
-              { text: 'They are suggesting you should change something.', isCorrect: true, explanation: 'Correct. This is a very common Dutch way to say "fix this".' },
+              { text: 'They are suggesting you should change something.', isCorrect: true, explanation: 'Correct. The suggestion to look again invites a review. Ask which part the colleague has in mind.' },
               { text: 'They are asking for your permission to look at it.', isCorrect: false, explanation: 'No, they have already looked and are giving feedback.' },
             ],
           },
@@ -2681,8 +3178,10 @@ export const diplomacyChapter: Chapter = {
             softeningElements: ['misschien', 'zou', 'lastig', 'eventueel'],
             targetContext: 'Meeting with Department Head',
           },
-          correction: 'Het zou misschien lastig kunnen worden om de deadline te halen.',
-          explanation: 'Using \'zou kunnen worden\' and \'lastig\' instead of \'onmogelijk\' sounds much more professional.',
+          target: 'Ik vrees dat we de deadline niet halen.',
+          acceptedAnswers: ['Volgens mij is de deadline niet haalbaar.', 'Ik ben bang dat we meer tijd nodig hebben.'],
+          answerCheck: { nearMisses: { 'Misschien halen we de deadline wel.': 'This leaves the deadline open. Explain that it cannot be met.' } },
+          explanation: 'State the constraint clearly while leaving room to discuss a new deadline.',
         },
         {
           id: 'reframe-2', kind: 'reframing-drill', prompt: 'Tell a colleague they made a mistake.',
@@ -2692,7 +3191,9 @@ export const diplomacyChapter: Chapter = {
             softeningElements: ['lijkt erop', 'klein', 'misschien', 'ingeslopen'],
             targetContext: 'Peer Review',
           },
-          correction: 'Het lijkt erop dat er misschien een klein foutje is ingeslopen.',
+          target: 'Volgens mij klopt dit bedrag niet. Zullen we het samen nakijken?',
+          acceptedAnswers: ['Het lijkt erop dat er een foutje is ingeslopen.', 'Zou het kunnen dat je hier een cijfer hebt omgedraaid?'],
+          answerCheck: { nearMisses: { 'Misschien is er helemaal geen fout gemaakt.': 'This suggests there may be no error. Point out the issue tactfully.' } },
           explanation: 'Phrasing it as \'er is een foutje ingeslopen\' (a mistake has crept in) removes the direct blame from the person.',
         },
       ],
@@ -2709,6 +3210,17 @@ export const diplomacyChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "dip-limit",
+        "Een collega stelt een deadline voor die alleen met onbetaald overwerk haalbaar is.",
+        "Acknowledge the intention, state a limit and offer an alternative.",
+        "Ik snap dat je snel wilt leveren. Binnen de huidige uren lukt vrijdag niet. Kunnen we vrijdag een eerste versie sturen?",
+        "Is the limit clear while leaving room to negotiate?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -2729,8 +3241,8 @@ export const connectionChapter: Chapter = {
           skills: ['recognition'],
           inductionData: {
             examples: [
-              { prompt: 'Blunt', answer: 'Ik praat met het.' },
-              { prompt: 'Natural', answer: 'Ik praat ermee.' },
+              { prompt: 'Name the tool', answer: 'Ik werk met dit programma.' },
+              { prompt: 'Refer back to the tool', answer: 'Ik werk ermee.' },
             ],
             ruleChallenge: 'What happens to "met" when it merges with "er"?',
             options: [
@@ -2750,7 +3262,7 @@ export const connectionChapter: Chapter = {
           id: 'pro-d-1', kind: 'pronominal-drill', prompt: 'Combine "op" and "het".',
           skills: ['production', 'grammar'],
           pronominalData: {
-            sentence: 'Ik wacht op het.',
+            sentence: 'Ik wacht op het antwoord.',
             preposition: 'op',
             object: 'het',
           },
@@ -2761,7 +3273,7 @@ export const connectionChapter: Chapter = {
           id: 'pro-d-2', kind: 'pronominal-drill', prompt: 'Combine "met" and "dat".',
           skills: ['production', 'grammar'],
           pronominalData: {
-            sentence: 'Ik ben klaar met dat.',
+            sentence: 'Ik ben klaar met dat verslag.',
             preposition: 'met',
             object: 'dat',
           },
@@ -2777,8 +3289,9 @@ export const connectionChapter: Chapter = {
         {
           id: 'pro-r-1', kind: 'typed', prompt: 'The book I am waiting for... (Het boek ... ik op wacht)',
           skills: ['production', 'grammar'],
-          target: 'waarop',
-          explanation: 'Use "waarop" to relate to the book.',
+          target: 'waar',
+          answerCheck: { nearMisses: { waarop: 'Op is already in the sentence. Use waar here.' } },
+          explanation: 'Het boek waar ik op wacht. You can also move op next to waar in a full rewrite: het boek waarop ik wacht.',
         },
       ],
     },
@@ -2794,6 +3307,17 @@ export const connectionChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Which book?",
+      check(
+        "pro-rewrite",
+        "Combine: Dit is het boek. Ik wacht op het boek.",
+        "Dit is het boek waar ik op wacht.",
+        ["Dit is het boek waarop ik wacht."],
+        {"Dit is het boek waarop ik op wacht.": "Use op once: either with waar or later in the clause."},
+        "Both split and joined forms link the same book to wachten op.",
+      ),
+    ),
   ],
 };
 
@@ -2832,7 +3356,7 @@ export const formalStyleChapter: Chapter = {
       intro: 'Rewrite these sentences using a nominal construction.',
       exercises: [
         {
-          id: 'nom-d-1', kind: 'nominalisation-drill', prompt: 'Nominalise "de prijzen stijgen"',
+          id: 'nom-d-1', kind: 'nominalisation-drill', prompt: 'Nominalise "de prijzen stijgen snel"',
           skills: ['production', 'grammar'],
           nominalisationData: {
             verbalSentence: 'De prijzen stijgen snel.',
@@ -2842,7 +3366,7 @@ export const formalStyleChapter: Chapter = {
           explanation: 'Use "De [adjective] stijging van [noun]" to formalise the thought.',
         },
         {
-          id: 'nom-d-2', kind: 'nominalisation-drill', prompt: 'Nominalise "het bedrijf breidt uit"',
+          id: 'nom-d-2', kind: 'nominalisation-drill', prompt: 'Nominalise "het bedrijf breidt internationaal uit"',
           skills: ['production', 'grammar'],
           nominalisationData: {
             verbalSentence: 'Het bedrijf breidt internationaal uit.',
@@ -2865,6 +3389,17 @@ export const formalStyleChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Rewrite a public notice",
+      reply(
+        "nom-resident",
+        "In de brief staat: “Na beoordeling van de aanvraag volgt bekendmaking van het besluit.”",
+        "Tell a resident what happens next using ordinary verbs.",
+        "We bekijken eerst uw aanvraag. Daarna laten we u weten wat we hebben besloten.",
+        "Can the resident tell who does what and in which order?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -2938,6 +3473,17 @@ export const passiveVoiceChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "pass-resident",
+        "In de brief staat: “De weg wordt afgesloten door de gemeente. Toegang regelt u via de verkeerscoördinator.” Leg dit uit aan een hulpverlener.",
+        "Use an active sentence where naming the responsible party matters.",
+        "De gemeente sluit de weg af. Voor toegang met de ambulance kunt u de verkeerscoördinator bellen.",
+        "Can the listener identify a responsible party?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -2961,7 +3507,7 @@ export const hypotheticalChapter: Chapter = {
               { prompt: 'Fact', answer: 'Ik heb geen geld. Ik koop geen auto.' },
               { prompt: 'Hypothetical', answer: 'Als ik geld had, zou ik een auto kopen.' },
             ],
-            ruleChallenge: 'Which word is preferred in the "if" (als) clause for a hypothetical?',
+            ruleChallenge: 'Which form of hebben does the speaker use in the hypothetical example?',
             options: [
               { text: 'zou hebben', isCorrect: false },
               { text: 'had', isCorrect: true },
@@ -3006,6 +3552,17 @@ export const hypotheticalChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "hypo-budget",
+        "Het fonds heeft je aanvraag afgewezen. Volgend jaar mag je opnieuw aanvragen.",
+        "Explain what you would have done with the money and what you can still do now.",
+        "Met de subsidie hadden we alle ramen kunnen vervangen. Nu kunnen we alvast de slechtste ramen aanpakken.",
+        "Can the listener distinguish the unrealised plan from the current option?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -3133,6 +3690,17 @@ export const reportedSpeechChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Relay a request accurately",
+      reply(
+        "rep-client",
+        "Een bewoonster zei: “Als de bus hier niet meer stopt, kan mijn moeder niet naar de markt.”",
+        "Report the concern to a councillor. Make clear whose view it is and under what condition the problem arises.",
+        "Een bewoonster zei dat haar moeder niet meer naar de markt kan als deze halte verdwijnt.",
+        "Did your report preserve the speaker, the condition and the consequence?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -3286,6 +3854,17 @@ export const relativeClauseChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "rel-distinguish",
+        "Er zijn twee offertes. Alleen de offerte van vorige week is inclusief onderhoud.",
+        "Tell a colleague exactly which offer to approve.",
+        "Kies de offerte die we vorige week hebben ontvangen. Daar zit het onderhoud bij.",
+        "Could your colleague pick the right offer?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -3435,6 +4014,17 @@ export const infinitiveChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "inf-purpose",
+        "De beheerder wil weten waarom je de zaal eerder nodig hebt.",
+        "Explain the purpose and ask for the key.",
+        "We hebben de zaal om acht uur nodig om de tafels klaar te zetten. Waar kunnen we de sleutel ophalen?",
+        "Did you connect the earlier time to a purpose?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -3448,7 +4038,7 @@ export const doubleInfinitiveChapter: Chapter = {
   stages: [
     {
       id: 'discover', title: 'The Double Infinitive Rule (IPP)', kind: 'discover',
-      intro: 'In Dutch, a participle turns into an infinitive whenever it is accompanied by another infinitive in compound tenses.',
+      intro: 'Compare “Ik heb het gewild” with “Ik heb het willen doen”. With willen plus another infinitive, use willen in the perfect tense. The following examples show other verbs with this pattern.',
       exercises: [
         {
           id: 'ipp-ind-1', kind: 'induction', prompt: 'Compare single verb vs governed verb structures',
@@ -3464,7 +4054,7 @@ export const doubleInfinitiveChapter: Chapter = {
             ruleChallenge: 'Why does "gewild" change to "willen" in "Ik heb het niet willen doen"?',
             options: [
               { text: 'Because "willen" governs the action verb "doen", triggering the double infinitive (IPP) rule.', isCorrect: true },
-              { text: 'Because "willen" can never have a past participle in Dutch.', isCorrect: false },
+              { text: 'Because "willen" always stays in the infinitive, even when it stands alone.', isCorrect: false },
               { text: 'Because the sentence contains a negation ("niet").', isCorrect: false },
             ],
           },
@@ -3564,7 +4154,7 @@ export const doubleInfinitiveChapter: Chapter = {
             'Mijn collega heeft me leren programmeren',
             'Mijn senior collega heeft me leren programmeren',
           ],
-          explanation: 'When "leren" or "helpen" governs an action verb, it turns into an infinitive: "leren programmeren".',
+          explanation: 'In this construction, "leren" takes the infinitive form in the perfect tense: "heeft me leren programmeren".',
         },
         {
           id: 'ipp-d-4', kind: 'double-infinitive-drill', prompt: 'Perception verb in subclause (Subordinate clause)',
@@ -3620,6 +4210,17 @@ export const doubleInfinitiveChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "ipp-follow",
+        "De lift werkt weer nadat een bedrijf de motor heeft vervangen.",
+        "Report what you had to arrange and ask the company for a follow-up check.",
+        "We hebben de motor moeten laten vervangen. Kunt u volgende week controleren of alles goed blijft werken?",
+        "Did you distinguish arranging the work from doing it yourself?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -3805,6 +4406,17 @@ export const concessionChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "conc-vote",
+        "Een nieuw fietspad is duur, maar voorkomt een gevaarlijke oversteek.",
+        "Acknowledge the cost and state how you will vote.",
+        "Hoewel de aanleg veel kost, stem ik voor het fietspad vanwege de veiligheid van de oversteek.",
+        "Can a listener tell which concern you acknowledge and which weighs more?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -3939,16 +4551,16 @@ export const participialChapter: Chapter = {
           skills: ['production', 'grammar'],
           participialData: {
             triggerType: 'al-participle-simultaneous',
-            baseClause: 'Terwijl zij door de grachten van Utrecht wandelde, bedacht de onderzoekster een innovatieve hypothese.',
+            baseClause: 'Terwijl zij langs de grachten van Utrecht wandelde, bedacht de onderzoekster een innovatieve hypothese.',
             participleCue: 'Al wandelend',
             structureFormula: 'Al + [tegenwoordig deelwoord] + [rest], [persoonsvorm + onderwerp + rest]',
-            hint: 'Start with "Al wandelend door de grachten van Utrecht bedacht de onderzoekster..."',
+            hint: 'Start with "Al wandelend langs de grachten van Utrecht bedacht de onderzoekster..."',
           },
-          target: 'Al wandelend door de grachten van Utrecht bedacht de onderzoekster een innovatieve hypothese',
+          target: 'Al wandelend langs de grachten van Utrecht bedacht de onderzoekster een innovatieve hypothese',
           acceptedAnswers: [
-            'Al wandelend door de grachten van Utrecht bedacht de onderzoekster een innovatieve hypothese',
-            'Al wandelend door de grachten van Utrecht bedacht zij een innovatieve hypothese',
-            'Al wandelend door de grachten bedacht de onderzoekster een innovatieve hypothese',
+            'Al wandelend langs de grachten van Utrecht bedacht de onderzoekster een innovatieve hypothese',
+            'Al wandelend langs de grachten van Utrecht bedacht zij een innovatieve hypothese',
+            'Al wandelend langs de grachten bedacht de onderzoekster een innovatieve hypothese',
           ],
           explanation: '"Al wandelend..." creates an elegant simultaneous participial construction expressing action and manner.',
         },
@@ -3984,6 +4596,17 @@ export const participialChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "part-plain",
+        "“De te nemen maatregelen worden besproken.” Een bewoner vraagt wat dit betekent.",
+        "Explain in plain Dutch what the discussion is about and whether the measures are already in effect.",
+        "We bespreken de maatregelen die we nog moeten nemen.",
+        "Does your explanation show that the measures still have to be taken?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -4080,7 +4703,7 @@ export const correlativeChapter: Chapter = {
             'Niet alleen stijgen de operationele kosten snel, maar ook de omzet blijft achter',
             'Niet alleen stijgen de operationele kosten, maar ook de omzet blijft achter bij de prognose',
             'Niet alleen stijgen de kosten, maar ook de omzet blijft achter',
-            'Niet alleen stijgen de operationele kosten, maar ook de omzet daalt',
+            'Niet alleen stijgen de kosten snel, maar ook de omzet blijft achter bij de prognose',
           ],
           explanation: 'Fronting "Niet alleen" causes subject-verb inversion ("stijgen de kosten"), paired with "maar ook" in the second clause.',
         },
@@ -4090,7 +4713,7 @@ export const correlativeChapter: Chapter = {
           correlativeData: {
             pairType: 'noch-noch',
             premiseA: 'De afdelingsmanager was niet op de hoogte van de plotselinge beleidswijziging.',
-            premiseB: 'De overige directieleden waren evenmin op de hoogte van de wijziging.',
+            premiseB: 'De directieleden waren evenmin op de hoogte van de wijziging.',
             pairCue: 'noch ... noch ...',
             structureFormula: 'Noch [element A], noch [element B] + [persoonsvorm + rest] (geen niet/geen!)',
             hint: 'Start with "Noch de afdelingsmanager, noch de directieleden waren op de hoogte van de beleidswijziging."',
@@ -4152,7 +4775,7 @@ export const correlativeChapter: Chapter = {
             premiseA: 'We bereiden het projectvoorstel grondig voor (in toenemende mate).',
             premiseB: 'De kans op definitieve goedkeuring door het bestuur wordt groter.',
             pairCue: 'hoe ... des te ...',
-            structureFormula: 'Hoe + [comparatief] + [bijzin SOV], des te + [comparatief] + [persoonsvorm + onderwerp + rest]',
+            structureFormula: 'Hoe + comparative + subordinate clause, des te + comparative + clause (both subject–verb orders occur)',
             hint: 'Formulate: "Hoe grondiger we het voorstel voorbereiden, des te groter de kans op goedkeuring is."',
           },
           target: 'Hoe grondiger we het voorstel voorbereiden, des te groter de kans op goedkeuring is',
@@ -4162,7 +4785,7 @@ export const correlativeChapter: Chapter = {
             'Hoe grondiger we het projectvoorstel voorbereiden, des te groter de kans op goedkeuring is',
             'Hoe beter we het voorstel voorbereiden, des te groter de kans op goedkeuring is',
           ],
-          explanation: '"Hoe [comparative] [subclause], des te [comparative] [main clause]" models proportional correlation with precision.',
+          explanation: 'Both “des te groter is de kans” and “des te groter de kans ... is” can express this relationship.',
         },
       ],
     },
@@ -4178,6 +4801,17 @@ export const correlativeChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "corr-balance",
+        "De club kan de prijs verhogen of minder vaak trainen.",
+        "Set out both options fairly and recommend one.",
+        "Enerzijds houden we de contributie graag laag. Anderzijds willen leden blijven trainen. Ik stel voor eerst te vragen wie extra kan bijdragen.",
+        "Can members distinguish the alternatives and your preferred next step?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -4336,7 +4970,7 @@ export const conditionalChapter: Chapter = {
             'Voor zover ik het kan beoordelen, voldoet het projectvoorstel aan alle formele criteria',
             'Voor zover wij kunnen beoordelen, voldoet het voorstel aan alle criteria',
           ],
-          explanation: '"Voor zover" establishes a restrictive boundary ("as far as"). The subclause places verbs at the end ("kan beoordelen"), triggering inversion in the main clause ("voldoet het voorstel").',
+          explanation: '"Voor zover" limits the claim to what the speaker can assess. The subordinate clause comes first, so the main clause begins with "voldoet het voorstel".',
         },
         {
           id: 'cond-d-6', kind: 'conditional-drill', prompt: 'Conditional Inversion: Mocht(en)... (Should you / If it happens that)',
@@ -4372,6 +5006,17 @@ export const conditionalChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "cond-change",
+        "De zaal is gratis mits iemand na afloop schoonmaakt. Nu valt de vrijwilliger uit.",
+        "Explain whether the offer still stands and propose a solution.",
+        "Zonder schoonmaker geldt het aanbod niet meer. Als twee leden samen opruimen, kunnen we de zaal toch gebruiken.",
+        "Did you apply the condition to the changed facts?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -4401,9 +5046,9 @@ export const causalityChapter: Chapter = {
               { prompt: 'Formal subclause purpose (Opdat)', answer: 'De veiligheidsprotocollen zijn aangescherpt, opdat incidenten in de toekomst voorkomen kunnen worden.' },
               { prompt: 'Formal infinitive purpose (Teneinde... te)', answer: 'We hebben de procedures herzien, teneinde de operationele efficiëntie te waarborgen.' },
             ],
-            ruleChallenge: 'What is the critical distinction between "doordat" and "omdat / aangezien" in standard Dutch?',
+            ruleChallenge: 'Which connector can introduce both a cause and a reason for a decision?',
             options: [
-              { text: '"Doordat" expresses an involuntary cause or external physical factor, whereas "omdat" and "aangezien" express conscious human reasons or motivations.', isCorrect: true },
+              { text: '"Omdat" can introduce either. In the example with the power failure, "doordat" introduces the cause.', isCorrect: true },
               { text: '"Doordat" and "omdat" mean exactly the same thing and can be swapped without any stylistic difference.', isCorrect: false },
               { text: '"Doordat" always requires verb-second word order like "dus".', isCorrect: false },
             ],
@@ -4452,7 +5097,7 @@ export const causalityChapter: Chapter = {
             'Doordat de storm voor omgewaaide bomen op het spoor zorgde, lag het treinverkeer urenlang stil',
             'Het treinverkeer lag urenlang stil, doordat de storm voor omgewaaide bomen zorgde',
           ],
-          explanation: '"Doordat" is strictly used for involuntary causes and physical events without human intention, placing verbs at the end of the subclause ("zorgde").',
+          explanation: 'This exercise practises doordat to explain the disruption. Omdat can also introduce a cause. In both constructions zorgde comes at the end of the subordinate clause.',
         },
         {
           id: 'caus-d-2', kind: 'causality-drill', prompt: 'Formal Reasoned Justification: Aangezien (Since / As / Given that)',
@@ -4492,7 +5137,7 @@ export const causalityChapter: Chapter = {
             'De vertraging is grotendeels te wijten aan een softwarefout',
             'De vertraging van het project is grotendeels te wijten aan een softwarefout',
           ],
-          explanation: '"Te wijten aan" is exclusively used to assign blame for negative outcomes or failures (never use "dankzij" for errors or accidents).',
+          explanation: 'In this report the writer attributes a delay to a fault. Te wijten aan fits that negative assessment.',
         },
         {
           id: 'caus-d-4', kind: 'causality-drill', prompt: 'Positive Merit & Credit: Te danken aan / Dankzij (Thanks to / Credited to)',
@@ -4608,6 +5253,17 @@ export const causalityChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "caus-explain",
+        "De pomp viel uit en daarna liep de kelder vol. De oorzaak van de pompstoring is onbekend.",
+        "Explain what caused the flooding and what you cannot yet explain.",
+        "De kelder liep vol doordat de pomp uitviel. Waardoor de pomp kapotging, weten we nog niet.",
+        "Have you avoided inventing a cause for the fault?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -4745,7 +5401,7 @@ export const prefixVerbChapter: Chapter = {
             stressedForm: 'óver·leg·gen (scheidbaar)',
             meaningDefinition: 'óverleggen = bewijsstukken tonen, overhandigen (to submit proof / documents)',
             targetStructure: 'infinitive-te',
-            contextPrompt: 'De sollicitant heeft de wettelijke plicht om een geldig getuigschrift te overhandigen aan de werkgever. Gebruik "om... over te leggen".',
+            contextPrompt: 'Deze werkgever vraagt de sollicitant om een geldig getuigschrift. Gebruik "om... over te leggen".',
             structureFormula: '[Onderwerp] is verplicht om + [document] over te leggen',
             hint: 'Formulate: "De sollicitant is verplicht om een geldig getuigschrift over te leggen."',
           },
@@ -4860,6 +5516,24 @@ export const prefixVerbChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Hear the word stress",
+      listen(
+        "prefix-hear",
+        "Dit soort fouten komt vaker voor. Hoe kunnen we ze voortaan voorkomen?",
+        "Wat wil de tweede zin bereiken?",
+        ["Tellen hoe vaak iets gebeurt", "Zorgen dat de fout uitblijft", "Een document indienen"],
+        1,
+        "Compare komt voor with fouten voorkomen.",
+      ),
+      reply(
+        "prefix-reuse",
+        "Een collega meldt dat de storing vaker voorkomt.",
+        "Explain the recurring problem and suggest a way to prevent it.",
+        "De storing komt vooral na een update voor. Kunnen we dit voorkomen door de nieuwe versie eerst te testen?",
+        "Do the two verbs communicate occurrence and prevention?",
+      ),
+    ),
   ],
 };
 
@@ -4867,7 +5541,7 @@ export const midfieldChapter: Chapter = {
   slug: 'middenveld-syntaxis-tmp',
   level: 'B2',
   title: 'Midfield Word Order & Syntactic Architecture (TMP)',
-  capability: 'Master the Dutch midfield hierarchy: sequencing Time -> Manner -> Place, placing Definite Objects before TMP, positioning Indefinite Objects near the verb cluster, and correctly scoping negation with niet and geen.',
+  capability: 'Use common middle-field orders for time, manner, place and objects. Position niet and geen to express the intended negation.',
   description: 'Learn to structure complex Dutch sentences effortlessly by mastering the structural rules of the midfield (het middenveld), avoiding Anglicisms in constituent order.',
   estimatedMinutes: 18,
   stages: [
@@ -4875,7 +5549,7 @@ export const midfieldChapter: Chapter = {
       id: 'discover',
       title: 'The Architecture of the Dutch Midfield',
       kind: 'discover',
-      intro: 'In Dutch main clauses, the space between the finite verb (V2) and the final verb cluster is called "het middenveld". Within this midfield, constituents follow a strict, elegant hierarchical blueprint.',
+      intro: 'In Dutch main clauses, the space between the finite verb (V2) and the final verb cluster is called "het middenveld". These examples practise a common order for neutral descriptions.',
       exercises: [
         {
           id: 'midfield-ind-1',
@@ -4901,14 +5575,14 @@ export const midfieldChapter: Chapter = {
                 answer: 'Ik stuur [het document (Definite Object)] [vandaag (Tijd)] [niet (Negatie)] [naar de klant (Plaats/Prep)].',
               },
             ],
-            ruleChallenge: 'What is the standard order for adverbial adjuncts and definite objects in the Dutch midfield?',
+            ruleChallenge: 'Which sequence does the travel example use, and where does het rapport appear in the next example?',
             options: [
-              { text: 'Time (Tijd) -> Manner (Manier) -> Place (Plaats), with definite direct objects preceding Time and Manner.', isCorrect: true },
+              { text: 'Time → means of transport → destination. In the next example, het rapport comes before time and manner.', isCorrect: true },
               { text: 'Place (Plaats) -> Manner (Manier) -> Time (Tijd), exactly like English.', isCorrect: false },
               { text: 'Manner -> Place -> Time, with all objects always placed at the very end.', isCorrect: false },
             ],
           },
-          explanation: 'Dutch strictly prioritizes Time before Manner before Place (TMP). Definite objects (het/de/mijn) take priority before TMP, whereas indefinite objects (een/geen) appear after TMP.',
+          explanation: 'The journey is described in the order time, means of transport, destination. In the next example the report is already identified. The order can change with the focus of the conversation.',
         },
       ],
     },
@@ -4932,13 +5606,13 @@ Opmerkelijk was dat de financieel directeur over de voorgestelde begrotingswijzi
             'begrotingswijziging': { meaning: 'budget amendment', category: 'noun' },
             'overhaaste': { meaning: 'hasty / premature', category: 'adjective' },
           },
-          listeningQuestion: 'Why is "de financiële jaarcijfers" placed before "om tien uur" in the first sentence?',
-          listeningOptions: [
-            { text: 'Because definite direct objects (with de/het) precede adverbial time adjuncts in the Dutch midfield.', isCorrect: true },
+          readingQuestion: 'Why is "de financiële jaarcijfers" placed before "om tien uur" in the first sentence?',
+          readingOptions: [
+            { text: 'The speaker puts the already identified figures before the time phrase.', isCorrect: true },
             { text: 'Because time adjuncts are always placed at the end of the sentence.', isCorrect: false },
             { text: 'Because "de financiële jaarcijfers" is the grammatical subject.', isCorrect: false },
           ],
-          explanation: 'In Dutch midfield syntax, a definite direct object ("de jaarcijfers") precedes temporal, modal/manner, and locative adjuncts.',
+          explanation: 'Here the figures are already the topic. Dutch can also put the time first when the context or focus changes.',
           skills: ['reading', 'grammar'],
         },
       ],
@@ -4973,7 +5647,7 @@ Opmerkelijk was dat de financieel directeur over de voorgestelde begrotingswijzi
             'Morgen reizen wij met de hogesnelheidstrein naar Brussel',
             'Morgen reizen we met de hogesnelheidstrein naar Brussel',
           ],
-          explanation: 'In the Dutch midfield, adverbial adjuncts follow strict TMP order: Tijd (morgen) -> Manier (met de hogesnelheidstrein) -> Plaats (naar Brussel).',
+          explanation: 'In the Dutch midfield, this travel description follows the order Tijd (morgen) -> Manier (met de hogesnelheidstrein) -> Plaats (naar Brussel).',
         },
         {
           id: 'midfield-d-2',
@@ -4999,7 +5673,7 @@ Opmerkelijk was dat de financieel directeur over de voorgestelde begrotingswijzi
             'Ik heb het vertrouwelijke contract gisteren zorgvuldig gelezen',
             'Gisteren heb ik het vertrouwelijke contract aandachtig gelezen',
           ],
-          explanation: 'Definite direct objects (preceded by het/de/dit/mijn) precede temporal and manner adjuncts in the midfield.',
+          explanation: 'This version puts the known contract before gisteren. Starting the sentence with Gisteren is also possible and puts the time in focus.',
         },
         {
           id: 'midfield-d-3',
@@ -5025,7 +5699,7 @@ Opmerkelijk was dat de financieel directeur over de voorgestelde begrotingswijzi
             'Vorige week heeft zij met veel toewijding een subsidieaanvraag ingediend',
             'Vorige week heeft ze met veel toewijding een subsidieaanvraag ingediend',
           ],
-          explanation: 'Indefinite direct objects (preceded by "een" or numerals) appear towards the end of the midfield, following Time and Manner.',
+          explanation: 'Here the application is being introduced, so een subsidieaanvraag naturally follows the time and manner phrases.',
         },
         {
           id: 'midfield-d-4',
@@ -5100,7 +5774,7 @@ Opmerkelijk was dat de financieel directeur over de voorgestelde begrotingswijzi
             'De accountmanager stuurt de documenten vandaag niet naar de klant',
             'Vandaag stuurt de accountmanager de officiële documenten niet naar de klant',
           ],
-          explanation: '"Niet" follows definite objects and time adjuncts, but precedes prepositional phrases, direction phrases, and predicates.',
+          explanation: 'Here niet comes before the destination phrase. To contrast two dates, you could say niet vandaag maar morgen.',
         },
         {
           id: 'midfield-d-7',
@@ -5110,20 +5784,20 @@ Opmerkelijk was dat de financieel directeur over de voorgestelde begrotingswijzi
           midfieldData: {
             focusRule: 'negation-placement',
             slots: {
-              time: 'tijdens de controleaudit',
+              time: 'tijdens de controle',
               directObject: { text: 'geen onregelmatigheden', isDefinite: false },
               negation: 'geen',
             },
             contextPrompt: 'De accountant heeft een grondige inspectie uitgevoerd en niets verdachts gevonden. Gebruik "geen onregelmatigheden" om aan te geven dat er helemaal geen waren.',
-            providedElements: ['De accountant heeft', 'tijdens de controleaudit (Tijd)', 'aangetroffen', 'geen onregelmatigheden (Negatie + Object)'],
+            providedElements: ['De accountant heeft', 'tijdens de controle (Tijd)', 'aangetroffen', 'geen onregelmatigheden (Negatie + Object)'],
             structureFormula: '[Onderwerp] + heeft + [Tijd] + [geen + Onbepaald Object] + aangetroffen',
             hint: 'Gebruik "geen onregelmatigheden" ná de tijdsbepaling.',
           },
-          target: 'De accountant heeft tijdens de controleaudit geen onregelmatigheden aangetroffen',
+          target: 'De accountant heeft tijdens de controle geen onregelmatigheden aangetroffen',
           acceptedAnswers: [
-            'De accountant heeft tijdens de controleaudit geen onregelmatigheden aangetroffen',
+            'De accountant heeft tijdens de controle geen onregelmatigheden aangetroffen',
             'De accountant heeft tijdens de audit geen onregelmatigheden aangetroffen',
-            'Tijdens de controleaudit heeft de accountant geen onregelmatigheden aangetroffen',
+            'Tijdens de controle heeft de accountant geen onregelmatigheden aangetroffen',
           ],
           explanation: 'Use "geen" to say “no” or “not any”: "Ik bestelde geen koffie." Use "niet … maar …" to contrast alternatives: "Ik bestelde niet één kop koffie, maar een hele kan."',
         },
@@ -5171,6 +5845,17 @@ Opmerkelijk was dat de financieel directeur over de voorgestelde begrotingswijzi
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "mid-highlight",
+        "Je collega heeft de juiste dag maar de verkeerde bestemming genoteerd.",
+        "Correct the destination, then explain which word should receive emphasis.",
+        "We gaan morgen met de trein naar LEIDEN. De dag klopt al, dus ik leg de nadruk op Leiden.",
+        "Would your listener know which detail to change?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -5196,8 +5881,8 @@ export const fixedPrepositionChapter: Chapter = {
           inductionData: {
             examples: [
               {
-                prompt: 'English: to doubt ABOUT something / German: zweifeln AN',
-                answer: 'Ik twijfel [aan (niet over)] zijn oprechtheid.',
+                prompt: 'Doubt someone’s sincerity or be undecided about a choice',
+                answer: 'Ik twijfel [aan] zijn oprechtheid. / Ik twijfel [over] mijn studiekeuze.',
               },
               {
                 prompt: 'English: to take into account / to allow FOR',
@@ -5212,14 +5897,14 @@ export const fixedPrepositionChapter: Chapter = {
                 answer: 'De directie legt zich neer [bij (niet aan)] de rechterlijke uitspraak.',
               },
             ],
-            ruleChallenge: 'Which prepositions are required for "twijfelen", "rekening houden", "bestand zijn", and "zich neerleggen"?',
+            ruleChallenge: 'Which prepositions complete twijfelen … iemands oprechtheid, rekening houden … vertraging, bestand zijn … hitte, and zich neerleggen … een uitspraak?',
             options: [
               { text: 'twijfelen aan, rekening houden met, bestand zijn tegen, zich neerleggen bij.', isCorrect: true },
               { text: 'twijfelen over, rekening houden voor, bestand zijn voor, zich neerleggen aan.', isCorrect: false },
               { text: 'twijfelen van, rekening houden om, bestand zijn op, zich neerleggen met.', isCorrect: false },
             ],
           },
-          explanation: 'Dutch prepositional regimes are fixed lexical collocations. Using literal translations from English (e.g., "twijfelen over", "rekening houden voor") is a very common B2 error.',
+          explanation: 'Use twijfelen aan when questioning someone’s sincerity, and twijfelen over when weighing a choice. Learn the other prepositions with their whole expressions.',
         },
       ],
     },
@@ -5246,8 +5931,8 @@ Bovendien moet het management flexibel inspelen op (5) de snelle technologische 
             'inspelen op': { meaning: 'to respond / adapt / anticipate', category: 'verb' },
             'bestand zijn tegen': { meaning: 'to withstand / resist', category: 'adjective' },
           },
-          listeningQuestion: 'Which fixed preposition combination is used to express compliance with environmental standards?',
-          listeningOptions: [
+          readingQuestion: 'Which fixed preposition combination is used to express compliance with environmental standards?',
+          readingOptions: [
             { text: 'voldoen aan ("voldoet volledig aan de gestelde milieunormen")', isCorrect: true },
             { text: 'voldoen in ("voldoet in de gestelde normen")', isCorrect: false },
             { text: 'voldoen voor ("voldoet voor de normen")', isCorrect: false },
@@ -5272,10 +5957,10 @@ Bovendien moet het management flexibel inspelen op (5) de snelle technologische 
             collocationType: 'verb-preposition',
             governingHead: 'twijfelen',
             fixedPreposition: 'aan',
-            contextPrompt: 'De onderzoekscommissie heeft sterke twijfels over de waarachtigheid van de gerapporteerde gegevens. Druk dit uit met "twijfelen aan".',
-            commonTransferErrors: ['twijfelen over (Anglicism)', 'twijfelen van'],
+            contextPrompt: 'De onderzoekscommissie is er niet van overtuigd dat de cijfers kloppen. Druk dit uit met "twijfelen aan".',
+            commonTransferErrors: ['twijfelen in', 'twijfelen van'],
             meaningContext: 'To doubt the truth, reliability, or integrity of something/someone.',
-            structureFormula: '[Onderwerp] + twijfelt + sterk + aan + [het lijdend object/de data]',
+            structureFormula: '[Onderwerp] + twijfelt + sterk + aan + [voorzetselvoorwerp]',
             hint: 'Gebruik "twijfelt aan de betrouwbaarheid van de gerapporteerde data".',
           },
           target: 'De onderzoekscommissie twijfelt sterk aan de betrouwbaarheid van de gerapporteerde data',
@@ -5285,7 +5970,7 @@ Bovendien moet het management flexibel inspelen op (5) de snelle technologische 
             'De onderzoekscommissie twijfelt aan de betrouwbaarheid van de gerapporteerde gegevens',
             'De commissie twijfelt sterk aan de betrouwbaarheid van de gegevens',
           ],
-          explanation: 'When doubting facts, data, or integrity, Dutch strictly uses "twijfelen aan" (never "twijfelen over").',
+          explanation: 'When doubting facts, data, or integrity, use twijfelen aan. Twijfelen over een keuze describes uncertainty about which option to choose.',
         },
         {
           id: 'fixed-prep-d-2',
@@ -5521,6 +6206,17 @@ Bovendien moet het management flexibel inspelen op (5) de snelle technologische 
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "prep-action",
+        "Het team twijfelt aan de kostenraming. Een collega denkt dat het plan al is afgewezen.",
+        "Clarify the concern and explain what the team must take into account.",
+        "We twijfelen aan de raming. We moeten rekening houden met onderhoud, maar het plan is nog in bespreking.",
+        "Did you communicate the uncertainty and the missing cost?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -5536,18 +6232,18 @@ export const pronominalSplittingChapter: Chapter = {
       id: 'discover',
       title: 'Pronominal Adverb Splitting Architecture',
       kind: 'discover',
-      intro: 'When prepositions combine with inanimate reference words ("het", "dit", "dat", "wat"), Dutch converts them into R-words (*er, hier, daar, waar, nergens, overal, ergens*). In natural, standard spoken Dutch, these pronominal adverbs are systematically SPLIT across the midfield.',
+      intro: 'When prepositions combine with inanimate reference words ("het", "dit", "dat", "wat"), Dutch converts them into R-words (*er, hier, daar, waar, nergens, overal, ergens*). Compare “Ik denk eraan” with “Ik denk er vaak aan”. The second sentence separates er from aan to make room for vaak.',
       exercises: [
         {
           id: 'pronominal-split-info-1',
           kind: 'info',
           prompt: 'Split vs. Unsplit Pronominal Adverbs in Dutch',
-          context: `1. Main Clause (Gespleten vorm = natuurlijk & spontaan):
-• Ongesplitst (formeel/boekentaal): "Ik heb DAAROVER met mijn leidinggevende gesproken."
+          context: `1. Main clause:
+• Ongesplitst: "Ik heb DAAROVER met mijn leidinggevende gesproken."
 • Gespleten (natuurlijk Nederlands): "Ik heb DAAR gisteren met mijn leidinggevende OVER gesproken."
 
 2. Questions (Vraagzinnen met Waar...?):
-• Ongesplitst (formeel/stijf): "WAARNAAR kijk je?"
+• Ongesplitst: "WAARNAAR kijk je?"
 • Gespleten (spreektaal & standaard): "WAAR kijk je nu eigenlijk NAAR?"
 
 3. Subclauses (Bijzin woordvolgorde):
@@ -5556,7 +6252,8 @@ export const pronominalSplittingChapter: Chapter = {
 
 4. Indefinite Pronominal Adverbs (Nergens / Overal / Ergens):
 • "Zij hebben NERGENS meer vertrouwen IN." (Not: "nergensin")
-• "We hebben OVERAL grondig NAAR gezocht." (Not: "overalnaar")`,
+• "Het ideale huis? De makelaar heeft er OVERAL NAAR gezocht." Here overal is a place adverb and er … naar refers to het ideale huis.
+• "We hebben OVERAL vragen OVER." Here overal … over means about everything.`,
           skills: ['recognition', 'grammar'],
         },
         {
@@ -5569,7 +6266,7 @@ export const pronominalSplittingChapter: Chapter = {
               { prompt: 'Question: [Waar] heb je dat interessante boek [over] gelezen?', answer: '"waar" starts the question; "over" stands right before participle "gelezen".' },
               { prompt: 'Subclause: ...omdat we [daar] tijdens de vergadering [op] moeten inspelen.', answer: '"daar" follows the subject; "op" stands immediately before verb cluster "moeten inspelen".' },
             ],
-            ruleChallenge: 'Where does the stranded preposition ("over", "aan", "op", "naar", "mee") land when a pronominal adverb is split in Dutch?',
+            ruleChallenge: 'Where do aan, over and op appear in the three examples above?',
             options: [
               { text: 'Directly before the final verbal cluster (or nominal predicate) at the end of the midfield.', isCorrect: true },
               { text: 'Immediately after the finite verb in second position (V2).', isCorrect: false },
@@ -5690,7 +6387,7 @@ Sanne: "Ik begrijp het volkomen. De aandeelhouders hebben momenteel NERGENS zove
             'Daar kunnen we nu helaas niets meer aan veranderen',
             'Daar kan het management helaas niets meer aan veranderen',
           ],
-          explanation: 'Topicalizing "Daar" at the start of the clause separates it from "aan", which lands right before the main verb.',
+          explanation: 'This exercise practises the split "Daar … aan veranderen". You can also keep the parts together in "Daaraan kunnen we niets meer veranderen".',
         },
         {
           id: 'pronominal-split-d-4',
@@ -5770,27 +6467,26 @@ Sanne: "Ik begrijp het volkomen. De aandeelhouders hebben momenteel NERGENS zove
         {
           id: 'pronominal-split-d-7',
           kind: 'pronominal-splitting-drill',
-          prompt: 'Overal + Naar: Universal pronominal adverb with past participle in perfect tense',
+          prompt: 'Overal + Over: Refer to every item in a discussion',
           skills: ['production', 'grammar'],
           pronominalSplittingData: {
             rWord: 'overal',
-            preposition: 'naar',
-            combinedForm: 'overalnaar',
+            preposition: 'over',
+            combinedForm: 'overalover',
             clauseType: 'main-clause',
-            contextPrompt: 'Het rechercheteam heeft op alle mogelijke plekken gezocht naar de ontbrekende documenten.',
-            providedElements: ['Het onderzoeksteam', 'heeft', 'gisteren', 'overal', 'grondig', 'naar', 'gezocht'],
-            structureFormula: '[Onderwerp] + heeft + [Tijd] + overal + [Manier] + naar + gezocht',
+            contextPrompt: 'We hebben elk punt op de agenda besproken. Gebruik overal … over.',
+            providedElements: ['We', 'hebben', 'overal', 'uitvoerig', 'over', 'gesproken'],
+            structureFormula: '[Onderwerp] + hebben + overal + [Manier] + over + gesproken',
             splittingStatus: 'mandatory-split',
-            hint: 'Plaats "overal" in het middenveld, gevolgd door "grondig", en zet "naar" direct vóór "gezocht".',
+            hint: 'Gebruik overal uitvoerig over gesproken.',
           },
-          target: 'Het onderzoeksteam heeft gisteren overal grondig naar gezocht',
+          target: 'We hebben overal uitvoerig over gesproken',
           acceptedAnswers: [
-            'Het onderzoeksteam heeft gisteren overal grondig naar gezocht',
-            'Het rechercheteam heeft gisteren overal grondig naar gezocht',
-            'Het team heeft gisteren overal grondig naar gezocht',
-            'Het onderzoeksteam heeft overal grondig naar gezocht',
+            'Wij hebben overal uitvoerig over gesproken',
+            'We hebben overal over gesproken',
+            'We hebben overal uitgebreid over gesproken',
           ],
-          explanation: '"Overal" and "naar" split across the midfield: "overal grondig naar gezocht".',
+          explanation: 'Here overal … over refers to all the agenda items. In "We hebben overal gezocht", overal instead means everywhere.',
         },
         {
           id: 'pronominal-split-d-8',
@@ -5835,6 +6531,17 @@ Sanne: "Ik begrijp het volkomen. De aandeelhouders hebben momenteel NERGENS zove
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "split-reference",
+        "De bewoners wachten op een nieuw besluit. Een buur vraagt: “Waar wachten jullie op?”",
+        "Reply using er and make the referent clear for a newcomer.",
+        "We wachten er al een week op. Het gaat om het besluit over de fietsenstalling.",
+        "Can the newcomer tell which decision you mean?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -6134,13 +6841,24 @@ Hoofdverkeersleider: "Goed. De havenautoriteit PLEEGT bij dit soort waterstanden
         {
           id: 'aspect-p-1',
           kind: 'personalise',
-          prompt: 'Beschrijf wat jij of je team vandaag of deze week hebben gedaan of van plan zijn te doen. Gebruik minstens twee aspectuele constructies (bijv. "zitten/staan te + inf", "aan het + inf zijn", "op het punt staan om te", "heeft zitten/staan + inf", "dreigen te / beloven te").',
+          prompt: 'Vertel wat je deze week hebt gedaan of wat je team nog van plan is. Gebruik minstens twee aspectuele constructies (bijv. "zitten/staan te + inf", "aan het + inf zijn", "op het punt staan om te", "heeft zitten/staan + inf", "dreigen te / beloven te").',
           skills: ['production', 'speaking', 'pragmatic', 'grammar'],
           vocabulary: ['zitten te', 'staan te', 'liggen te', 'aan het', 'op het punt staan', 'plegen te', 'dreigen te', 'beloven te'],
           grammar: ['aspectuele-werkwoorden', 'duurconstructies', 'ipp-regel', 'houdingswerkwoorden'],
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "aspect-timing",
+        "De monteur is aan het testen. De bewoners denken dat het werk al klaar is.",
+        "Explain what is happening and what is about to happen.",
+        "Hij is de installatie nog aan het testen. Daarna gaat hij de stroom weer aanzetten.",
+        "Can residents distinguish the ongoing action from the next one?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -6185,7 +6903,7 @@ export const modalParticlesChapter: Chapter = {
 • "We moeten zorgvuldig zijn; het is IMMERS een complex dossier." (As you and I both know)
 
 8. Midfield Position:
-Modal particles belong in the INNER MIDFIELD: immediately after the finite verb / subject pronoun, and BEFORE adverbials of time, manner, place, and objects!`,
+Modal particles often occur in the middle of the clause. In "Kun je vanmiddag eens even kijken?" the time comes first. In "We moeten hier toch maar eens even over praten" hier precedes the cluster.`,
           skills: ['recognition', 'grammar', 'pragmatic'],
         },
         {
@@ -6194,20 +6912,20 @@ Modal particles belong in the INNER MIDFIELD: immediately after the finite verb 
           prompt: 'Discover the Syntactic Slot and Pragmatic Function of Modal Particle Clusters',
           inductionData: {
             examples: [
-              { prompt: 'Direct/Blunt: "We moeten over het budget praten."', answer: 'Sounds like an ultimatum or strict command.' },
-              { prompt: 'Pragmatic Dutch: "We moeten hier [toch maar eens even] over praten."', answer: 'Stacked cluster softens the tone, making it cooperative yet urgent.' },
+              { prompt: 'Direct/Blunt: "We moeten over het budget praten."', answer: 'States directly that a conversation is necessary. It can sound firm depending on the tone.' },
+              { prompt: 'Pragmatic Dutch: "We moeten hier [toch maar eens even] over praten."', answer: 'Presents the conversation as a next step. Tone and context determine whether it feels tentative or insistent.' },
               { prompt: 'Midfield Placement: "De directie heeft [wel degelijk] rekening gehouden met de risico\'s."', answer: 'Particle cluster sits directly after finite auxiliary "heeft", before object "rekening".' },
             ],
-            ruleChallenge: 'Where do modal particle clusters (e.g. "toch maar eens", "wel degelijk", "nou eenmaal") sit in a Dutch clause?',
+            ruleChallenge: 'Where do the particle groups sit in the examples above?',
             options: [
-              { text: 'In the inner midfield, directly after the finite verb or subject pronoun, before adverbials and objects.', isCorrect: true },
+              { text: 'In the middle of the clause, between the finite verb and the main verb.', isCorrect: true },
               { text: 'Always at the very end of the clause after the final infinitive.', isCorrect: false },
               { text: 'At the very beginning of the sentence before the subject.', isCorrect: false },
               { text: 'Attached directly to the direct object noun phrase.', isCorrect: false },
             ],
           },
           skills: ['analysis', 'grammar', 'pragmatic'],
-          explanation: 'Modal particles occupy the inner midfield right after the finite verb/subject pronoun, injecting tone, attitude, and nuance into the entire clause.',
+          explanation: 'In the examples, the particles change how the speaker presents the message. Their precise position depends on the surrounding words.',
         },
       ],
     },
@@ -6408,7 +7126,7 @@ Merel: "Eens. Als de voorzitter vandaag niet kan aanschuiven, hakken wij met z'n
             'Zou je vanmiddag eens even naar mijn rapport willen kijken',
             'Kun je vanmiddag eens even naar mijn conceptverslag kijken',
           ],
-          explanation: '"Eens even" minimizes the perceived burden on the listener, creating a considerate and professional Dutch request.',
+          explanation: '"Eens even" presents this as a quick look. If you need a detailed review, say what you need and ask how much time the other person has.',
         },
         {
           id: 'modal-p-d8',
@@ -6451,6 +7169,17 @@ Merel: "Eens. Als de voorzitter vandaag niet kan aanschuiven, hakken wij met z'n
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "modal-recheck",
+        "De agenda is vol. Je collega leest “Doe dat toch maar even” als een verwijt.",
+        "Acknowledge the effect and make your request clearer.",
+        "Zo bedoelde ik het niet. Kun je het vandaag nog controleren? Als het niet lukt, verdeel ik de taken opnieuw.",
+        "Can the colleague hear the deadline without having to guess your attitude?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -6747,6 +7476,17 @@ Architect Lindeman: "Dat klinkt veelbelovend. Maar het was ONZE ERFGOEDCOMMISSIE
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "focus-correct",
+        "Twee rapporten liggen op tafel. Je collega wil het oude rapport opsturen.",
+        "Correct the misunderstanding and emphasise which version is ready.",
+        "Dát rapport bedoelde ik, de versie van dinsdag. Het oude rapport moet nog worden aangepast.",
+        "Is the intended report identifiable from your answer?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -6803,7 +7543,7 @@ export const directionsChapter: Chapter = {
           id: 'dir-2',
           kind: 'reading',
           prompt: 'Street interaction',
-          readingContent: 'A: Pardon meneer, weet u waar de openbare bibliotheek is?\nB: Ja zeker! Loop deze straat helemaal rechtdoor. Sla bij het grote plein rechtsaf. De bibliotheek ligt dan direct tegenover het museum.\nA: Heel erg bedankt!\nB: Geen dank, succes!',
+          readingContent: 'A: Pardon, weet u waar de bibliotheek is?\nB: Ja zeker! Loop deze straat helemaal rechtdoor. Sla bij het grote plein rechtsaf. De bibliotheek ligt dan direct tegenover het museum.\nA: Heel erg bedankt!\nB: Geen dank, succes!',
           wordHints: {
             openbare: { meaning: 'public', category: 'adj' },
             bibliotheek: { meaning: 'library', category: 'noun' },
@@ -6847,10 +7587,13 @@ export const directionsChapter: Chapter = {
             'Pardon, waar is het centraal station?',
             'Pardon, waar is het centraal station',
             'Excuseer, waar is het centraal station?',
+            'Pardon, weet u waar het centraal station is?',
+            'Waar is het centraal station, alstublieft?',
             'Pardon waar is het centraal station',
             'Pardon, waar is het station?',
           ],
-          explanation: 'Start with "Pardon" and use "waar is het centraal station?".',
+          answerCheck: { nearMisses: { 'Pardon, waar is het busstation?': 'Ask for the central railway station rather than the bus station.' } },
+          explanation: 'You can ask directly with "waar is …?" or use "weet u waar … is?".',
           skills: ['production', 'meaning', 'spelling'],
           vocabulary: ['pardon', 'station'],
           placeholder: 'Pardon, waar...',
@@ -6916,6 +7659,24 @@ export const directionsChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Follow the directions",
+      listen(
+        "dir-map",
+        "Loop vanaf het station naar het plein. Ga op het plein links. Het museum ligt aan het einde van die straat.",
+        "Op je kaart staat links van het plein de Kerkstraat en rechts de Marktstraat. Welke straat neem je?",
+        ["Kerkstraat", "Marktstraat", "Stationsweg"],
+        0,
+        "Trace the turn at the square.",
+      ),
+      reply(
+        "dir-check",
+        "Je staat nu op het plein. Controleer of je goed loopt.",
+        "A passer-by is next to you. Ask whether you should turn left here.",
+        "Pardon, moet ik hier linksaf?",
+        "Did you check the direction with the passer-by?",
+      ),
+    ),
   ],
 };
 
@@ -7030,14 +7791,15 @@ export const supermarketChapter: Chapter = {
           id: 'sup-4',
           kind: 'typed',
           prompt: 'Translate: I would like a carton of milk and a loaf of bread, please.',
-          target: 'Ik wil graag een pak melk en een brood, alstublieft.',
+          target: 'Een pak melk en een brood, graag.',
           acceptedAnswers: [
             'Ik wil graag een pak melk en een brood, alstublieft.',
             'Ik wil graag een pak melk en een brood alstublieft',
-            'Ik wil graag een pak melk en een brood, graag.',
+            'Mag ik een pak melk en een brood?',
             'Ik wil graag een pak melk en een heel brood, alstublieft.',
           ],
-          explanation: 'Use "Ik wil graag een pak melk en een brood, alstublieft".',
+          answerCheck: { nearMisses: { 'Een fles melk en een brood, graag.': 'You asked for a bottle. Ask for a carton of milk.' } },
+          explanation: 'A short order with graag is polite. Use een pak melk for a carton.',
           skills: ['production', 'grammar'],
           vocabulary: ['pak melk', 'brood', 'graag', 'alstublieft'],
           grammar: ['polite-requests'],
@@ -7045,7 +7807,7 @@ export const supermarketChapter: Chapter = {
         {
           id: 'sup-5',
           kind: 'typed',
-          prompt: 'Translate: May I have half a kilo of old cheese?',
+          prompt: 'Translate: May I have half a kilo of aged cheese?',
           target: 'Mag ik een halve kilo oude kaas?',
           acceptedAnswers: [
             'Mag ik een halve kilo oude kaas?',
@@ -7079,6 +7841,24 @@ export const supermarketChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "At the checkout",
+      listen(
+        "sup-pack",
+        "A: Hebt u een pak van een liter?\nB: Nee, alleen halve liters. Wilt u er twee?",
+        "Je hebt één liter nodig. Hoeveel kleine pakken koop je?",
+        ["Eén", "Twee", "Drie"],
+        1,
+        "Each available carton holds half a litre.",
+      ),
+      reply(
+        "sup-receipt",
+        "De kassamedewerker vraagt: Wilt u de bon mee?",
+        "You need a receipt for someone else. Reply, then ask to pay by card.",
+        "Ja, graag. Kan ik pinnen?",
+        "Will you leave with a receipt after paying?",
+      ),
+    ),
   ],
 };
 
@@ -7245,6 +8025,24 @@ export const timeAndScheduleChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Change a plan",
+      listen(
+        "time-listen",
+        "A: Kan het dinsdag om half drie?\nB: Dan werk ik. Woensdag om kwart over twee kan ik wel.",
+        "Welke tijd komt je vriend uit?",
+        ["Dinsdag 14.30", "Woensdag 14.45", "Woensdag 14.15"],
+        2,
+        "The second speaker suggests Wednesday at a quarter past two.",
+      ),
+      reply(
+        "time-counter",
+        "Woensdag kun jij pas na drie uur.",
+        "Decline, offer a time you can manage and ask if it works.",
+        "Woensdag om kwart over twee lukt niet. Kan het om half vier?",
+        "Did you tell your friend which time works?",
+      ),
+    ),
   ],
 };
 
@@ -7322,8 +8120,8 @@ export const transitChapter: Chapter = {
         {
           id: 'tran-speed-1',
           kind: 'speed-drill',
-          prompt: 'Which track? (Van welk...)',
-          target: 'Van welk spoor',
+          prompt: 'Which track does the train leave from?',
+          target: 'Van welk spoor vertrekt de trein?',
           automaticitySeconds: 10,
           skills: ['automaticity', 'production'],
         },
@@ -7378,15 +8176,15 @@ export const transitChapter: Chapter = {
         {
           id: 'tran-5',
           kind: 'typed',
-          prompt: 'Translate: You can easily check in with your bank card or OV-chipkaart.',
-          target: 'Je kunt makkelijk inchecken met je bankpas of OV-chipkaart.',
+          prompt: 'Translate: You can easily check in with your contactless debit card or your OV-chipkaart.',
+          target: 'Je kunt makkelijk inchecken met je contactloze betaalpas of je OV-chipkaart.',
           acceptedAnswers: [
-            'Je kunt makkelijk inchecken met je bankpas of OV-chipkaart.',
-            'Je kunt makkelijk inchecken met je bankpas of OV-chipkaart',
-            'U kunt makkelijk inchecken met uw bankpas of OV-chipkaart.',
-            'Je kan gemakkelijk inchecken met je bankpas of OV-chipkaart.',
+            'Je kunt makkelijk inchecken met je contactloze betaalpas of je OV-chipkaart.',
+            'Je kunt makkelijk inchecken met je contactloze bankpas of OV-chipkaart.',
+            'U kunt makkelijk inchecken met uw contactloze betaalpas of OV-chipkaart.',
+            'Je kan gemakkelijk inchecken met je contactloze bankpas of OV-chipkaart.',
           ],
-          explanation: 'Use modal "kunt/kan" + infinitive "inchecken" at the clause end.',
+          explanation: 'With kunt or kan, use the whole infinitive inchecken. The phrase met je betaalpas can follow it.',
           skills: ['production', 'grammar'],
           vocabulary: ['inchecken', 'bankpas', 'OV-chipkaart'],
           grammar: ['modal-verbs'],
@@ -7412,6 +8210,25 @@ export const transitChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "A changed connection",
+      listen(
+        "tran-platform",
+        "Beste reizigers, de intercity naar Amsterdam vertrekt vandaag van spoor zeven in plaats van spoor vijf. De trein heeft tien minuten vertraging.",
+        "Naar welk spoor ga je nu?",
+        ["Spoor vijf", "Spoor tien", "Spoor zeven"],
+        2,
+        "In plaats van introduces the old platform.",
+      ),
+      reply(
+        "tran-message",
+        "Je vriend wacht in Amsterdam. Stuur een bericht.",
+        "Tell your friend how much later to expect you and why.",
+        "Mijn trein heeft tien minuten vertraging. Ik ben er dus ongeveer tien minuten later.",
+        "Would your friend know how the delay changes the plan?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -7571,7 +8388,7 @@ export const housingChapter: Chapter = {
           id: 'hou-6',
           kind: 'personalise',
           prompt: 'Schrijf een kort bericht naar de makelaar: stel jezelf voor (naam, beroep), vermeld voor wie de woning is, en vraag om een bezichtiging.',
-          target: 'Beste makelaar, ik ben ... en ik werk als ... Ik heb veel interesse in de woning en wil graag een bezichtiging plannen.',
+          target: 'Goedemiddag, ik ben Sara en ik werk in een winkel. Ik zoek een woning voor mijzelf en mijn dochter. Kan ik donderdag komen kijken?',
           explanation: 'Include your profession, who you are moving with, and a polite viewing request.',
           skills: ['writing', 'production', 'automaticity'],
           vocabulary: ['interesse', 'bezichtiging', 'woning', 'afspraak'],
@@ -7580,6 +8397,26 @@ export const housingChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Choose between two listings",
+      check(
+        "hou-costs",
+        "Advertentie A: € 850 inclusief gas en licht. B: € 790 plus € 100 voor gas en licht. Welke is in totaal goedkoper?",
+        "A",
+        ["Advertentie A", "De eerste woning", "Woning A"],
+        {"B": "Add the € 100 in listing B before comparing."},
+        "A costs € 850 and B costs € 890.",
+        ["reading", "meaning"],
+      ),
+      reply(
+        "hou-view",
+        "De makelaar kan donderdag om tien uur of vrijdag om vier uur.",
+        "Choose an advert, ask whether water is included and confirm one viewing time in a short message.",
+        "Ik heb interesse in woning A. Is water ook inbegrepen? Vrijdag om vier uur kom ik graag kijken.",
+        "Did you identify the property, ask about the cost and confirm a time?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -7743,43 +8580,26 @@ export const pastStorytellingChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "What happened first?",
+      listen(
+        "ovt-order",
+        "Vroeger woonden we aan zee. Zaterdag ben ik daar weer geweest. Eerst heb ik mijn oude school bezocht. Daarna heb ik op het strand geluncht.",
+        "Wat deed de spreker zaterdag vóór de lunch?",
+        ["De school bezoeken", "Verhuizen", "Naar het strand fietsen"],
+        0,
+        "Vroeger sets the background. Eerst and daarna order the visit.",
+      ),
+      reply(
+        "ovt-story",
+        "Een vriend vraagt hoe jouw weekend was.",
+        "Give some background and tell what happened next. Finish with a question for your friend.",
+        "Vroeger kwam ik vaak in Leiden. Zaterdag ben ik er weer geweest. Daarna heb ik mijn zus opgezocht. Hoe was jouw weekend?",
+        "Can your friend separate the background from what happened?",
+      ),
+    ),
   ],
 };
-export const a2Capstone: Chapter = {
-  slug: 'a2-verhuisdag-capstone',
-  level: 'A2',
-  title: 'Moving Day in Utrecht',
-  capability: 'Handle a full day of independent living: describe your daily routine, tell a short story in the past tense, arrange a doctor appointment, describe your train journey, and settle practical housing details with your neighbour.',
-  description: 'The A2 capstone. Combine everything you have learned at A2 — daily routines, past-tense storytelling, doctor appointments, public transit, and house-hunting — in one live conversation.',
-  estimatedMinutes: 25,
-  isCapstone: true,
-  stages: [
-    {
-      id: 'mission',
-      title: 'The Moving Day Challenge',
-      kind: 'personalise',
-      intro: 'You have just moved to Utrecht. Your new neighbour Fatima helps you carry the last boxes and wants to get to know you. Use everything you have learned in A2 to keep the conversation going and complete all five goals.',
-      exercises: [
-        {
-          id: 'a2-cap-1',
-          kind: 'conversation',
-          prompt: 'Welkom in Utrecht! Ik ben Fatima, je nieuwe buurvrouw. Wat een drukke dag voor jou! Vertel eens: hoe was de reis vandaag met de trein? En waar woonde je hiervoor? Ik hoorde dat je morgen de huisarts wilt bellen voor een afspraak. Over de huur en de verwarming van je nieuwe appartement kun je mij ook alles vragen. Oh, en ik ben benieuwd: hoe ziet jouw normale dag er eigenlijk uit?',
-          simulatorResponse: 'Goh, wat interessant! Vertel me daar eens wat meer over. Ik luister graag.',
-          aiPersonality: { isDifficult: false, style: 'helpful', pushbackProbability: 0.2 },
-          skills: ['speaking', 'production', 'automaticity', 'pragmatic', 'interaction'],
-          missionGoals: [
-            { id: 'travel', label: 'Describe your train journey today', keywords: ['trein', 'overgestapt', 'overstappen', 'vertraging', 'inchecken', 'station', 'gegaan'] },
-            { id: 'story', label: 'Tell a short story about the move (past tense)', keywords: ['ging', 'waren', 'woonde', 'lukte', 'regende', 'verhuizing', 'dozen'] },
-            { id: 'routine', label: 'Describe your normal daily routine', keywords: ['sta op', 'sta om', 'opstaan', 'ontbijt', 'lunch', 'werk', 'sport'] },
-            { id: 'doctor', label: 'Mention calling the doctor for an appointment', keywords: ['huisarts', 'dokter', 'ziek', 'niet lekker', 'keelpijn', 'pijn'] },
-            { id: 'housing', label: 'Ask about rent, heating, and the apartment', keywords: ['huur', 'verwarming', 'borg', 'waarborgsom', 'gwl', 'balkon'] },
-          ],
-        },
-      ],
-    },
-  ],
-};
-
 export const businessEmailChapter: Chapter = {
   slug: 'zakelijke-e-mails-en-verzoeken',
   level: 'B1',
@@ -7934,7 +8754,7 @@ export const businessEmailChapter: Chapter = {
           id: 'mail-6',
           kind: 'personalise',
           prompt: 'Schrijf een zakelijke e-mail aan je leidinggevende of een collega. Gebruik een formele opening, leg het verzoek uit met "zou kunnen" of "in de bijlage", en sluit netjes af.',
-          target: 'Beste collega, naar aanleiding van ons project stuur ik u de update. In de bijlage treft u het overzicht aan. Met vriendelijke groet, ...',
+          target: 'Beste mevrouw Bakker, in de bijlage vindt u het nieuwe rooster. Zou u mij vóór vrijdag kunnen laten weten of u akkoord gaat? Met vriendelijke groet, Noor',
           explanation: 'Structure with opening, context, polite request, and formal sign-off.',
           skills: ['writing', 'production', 'pragmatic'],
           vocabulary: ['naar aanleiding van', 'bijlage', 'met vriendelijke groet', 'zou kunnen'],
@@ -7943,6 +8763,17 @@ export const businessEmailChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "A missing file",
+      reply(
+        "mail-attachment",
+        "Beste Noor, in de bijlage staat het rooster voor donderdag. Groet, Bas.",
+        "There is no attachment. Reply to a familiar colleague and tell him you need it before noon.",
+        "Hoi Bas, ik zie geen bijlage. Kun je het rooster vóór twaalf uur nog eens sturen? Dank je!",
+        "Will Bas know which file to send and the deadline?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -8107,6 +8938,16 @@ export const debatingAgreementChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Reach an agreement",
+      reply(
+        "deb-club",
+        "Een clublid wil de contributie verhogen om de trainer te betalen. Een ander lid kan de verhoging niet betalen.",
+        "Acknowledge both concerns and propose one next step that the group can discuss.",
+        "De trainer moet betaald worden, maar iedereen moet kunnen blijven sporten. Kunnen we eerst kijken of de gemeente wil bijdragen?",
+        "Did you respond to another member’s reason and make a proposal?",
+      ),
+    ),
   ],
 };
 
@@ -8114,7 +8955,7 @@ export const civicServicesChapter: Chapter = {
   slug: 'gemeente-en-instanties',
   level: 'B1',
   title: 'Navigating Municipal Services & Bureaucracy',
-  capability: 'Interact confidently with Dutch civil offices: book appointments, register addresses (BSN), ask about permits, and understand official instructions.',
+  capability: 'Interact confidently with Dutch civil offices: book appointments, register an address and ask about a BSN, ask about permits, and understand official instructions.',
   description: 'Navigate the Gemeente, BSN registration, official letters, and civic procedures with confidence.',
   estimatedMinutes: 15,
   relatedArticleSlug: 'b1-gemeente-inschrijven',
@@ -8158,13 +8999,13 @@ export const civicServicesChapter: Chapter = {
       id: 'understand',
       title: 'Municipal Appointment Instructions',
       kind: 'understand',
-      intro: 'Read this official confirmation letter from the municipal service desk (*Publiekszaken*).',
+      intro: 'Read this example appointment letter. Find the documents requested for this particular appointment.',
       exercises: [
         {
           id: 'civ-2',
           kind: 'reading',
           prompt: 'Appointment confirmation letter',
-          readingContent: 'Geachte inwoner,\n\nHierbij bevestigen wij uw afspraak op het Stadskantoor voor de eerste inschrijving in de Basisregistratie Personen (BRP). Uw afspraak vindt plaats op donderdag 22 oktober om 10:30 uur aan balie 4.\n\nWat moet u meenemen?\n- Een geldig paspoort of Europese identiteitskaart van alle gezinsleden;\n- Een door beide partijen ondertekende huurovereenkomst of koopakte;\n- Indien van toepassing: een gelegaliseerde geboorteakte.\n\nLet op: Indien uw documenten niet compleet zijn, kan uw inschrijving niet in behandeling worden genomen.',
+          readingContent: 'Geachte inwoner,\n\nHierbij bevestigen wij uw afspraak op het Stadskantoor voor de eerste inschrijving in de Basisregistratie Personen (BRP). Uw afspraak vindt plaats op donderdag 22 oktober om 10.30 uur bij balie 4.\n\nWat moet u meenemen?\n- Een geldig paspoort of Europese identiteitskaart van alle gezinsleden;\n- Een door beide partijen ondertekende huurovereenkomst of koopakte;\n- Indien van toepassing: een gelegaliseerde geboorteakte.\n\nLet op: Indien uw documenten niet compleet zijn, kan uw inschrijving niet in behandeling worden genomen.',
           wordHints: {
             'inwoner': { meaning: 'resident / citizen', category: 'noun' },
             'huurovereenkomst': { meaning: 'lease agreement / rental contract', category: 'noun' },
@@ -8202,15 +9043,15 @@ export const civicServicesChapter: Chapter = {
         {
           id: 'civ-3',
           kind: 'typed',
-          prompt: 'Translate: I would like to register at my new address and apply for a BSN.',
-          target: 'Ik wil me graag inschrijven op mijn nieuwe adres en een BSN aanvragen.',
+          prompt: 'You are registering in the Netherlands for the first time. Say that you want to register at your new address and ask when you will receive your BSN.',
+          target: 'Ik wil me graag inschrijven op mijn nieuwe adres. Wanneer krijg ik mijn BSN?',
           acceptedAnswers: [
-            'Ik wil me graag inschrijven op mijn nieuwe adres en een BSN aanvragen.',
-            'Ik wil me graag inschrijven op mijn nieuwe adres en een BSN aanvragen',
-            'Ik wil mij graag inschrijven op mijn nieuwe adres en een BSN aanvragen.',
-            'Ik zou me graag willen inschrijven op mijn nieuwe adres en een BSN aanvragen.',
+            'Ik wil me graag inschrijven op mijn nieuwe adres. Wanneer krijg ik mijn BSN?',
+            'Ik wil me graag inschrijven op mijn nieuwe adres. Wanneer krijg ik mijn BSN?',
+            'Ik wil mij graag inschrijven op mijn nieuwe adres. Wanneer krijg ik mijn BSN?',
+            'Ik zou me graag willen inschrijven op mijn nieuwe adres. Wanneer krijg ik mijn BSN?',
           ],
-          explanation: 'Use the reflexive verb "zich inschrijven" (ik wil me inschrijven) and "aanvragen".',
+          explanation: 'Use the reflexive verb "zich inschrijven" (ik wil me inschrijven) and ask when the first registration is processed.',
           skills: ['production', 'grammar'],
           vocabulary: ['inschrijven', 'adres', 'BSN', 'aanvragen'],
           grammar: ['reflexive-verbs', 'modal-verbs'],
@@ -8265,8 +9106,8 @@ export const civicServicesChapter: Chapter = {
         {
           id: 'civ-6',
           kind: 'personalise',
-          prompt: 'Je staat aan de balie van de gemeente. Leg uit waarvoor je komt (bijv. verhuizing doorgeven, BSN regelen of uittreksel aanvragen) en welke documenten je bij je hebt.',
-          target: 'Goedendag, ik kom voor mijn inschrijving in de gemeente. Ik heb mijn paspoort en het huurcontract bij me.',
+          prompt: 'Je staat bij de balie van de gemeente. Je komt je voor het eerst inschrijven. Leg uit waarvoor je komt en welke documenten je bij je hebt.',
+          target: 'Goedendag, ik wil me graag inschrijven op mijn nieuwe adres. Ik heb mijn paspoort en mijn huurcontract bij me.',
           explanation: 'Politely explain your goal using "Ik kom voor...", "Ik wil graag...", and mention your documents.',
           skills: ['speaking', 'production', 'pragmatic'],
           vocabulary: ['inschrijving', 'gemeente', 'paspoort', 'huurcontract', 'afspraak'],
@@ -8275,6 +9116,25 @@ export const civicServicesChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Explain an appointment letter",
+      check(
+        "civ-proof",
+        "In deze brief staat: Neem een geldig identiteitsbewijs mee en een bewijs dat u op het adres woont. U woont bij uw zus. In uw geval mag u haar ondertekende toestemmingsverklaring meenemen. Welk bewijs van bewoning noemt de brief voor u?",
+        "Een toestemmingsverklaring van mijn zus.",
+        ["Een ondertekende toestemmingsverklaring.", "Toestemming van mijn zus."],
+        {"Mijn paspoort.": "Your passport identifies you. Which document shows that you live at this address?"},
+        "Use the evidence listed for this resident.",
+        ["reading", "meaning"],
+      ),
+      reply(
+        "civ-relay",
+        "Je huisgenoot gaat verhuizen binnen Nederland.",
+        "Explain the difference between reporting a move and registering for the first time. Suggest a question to ask about proof of address.",
+        "Je geeft je nieuwe adres door aan de gemeente. Heb je al een BSN, dan houd je dat. Vraag welk bewijs van bewoning je kunt meenemen.",
+        "Did you separate the address change from first registration and identify what to check?",
+      ),
+    ),
   ],
 };
 
@@ -8283,7 +9143,7 @@ export const maritimeChapter: Chapter = {
   level: 'B2',
   title: 'Pirates, Privateers & The Maritime Age',
   capability: 'Discuss 17th-century maritime history, contrast privateering (kaapvaart) with piracy (zeeroof), analyze naval tactics, and master Dutch nautical idioms in modern discourse.',
-  description: 'Explore the high seas of the Dutch Golden Age: naval battles, the Silver Fleet, letters of marque, life aboard sailing ships, and maritime idioms vibrant in Dutch today.',
+  description: 'Read about the capture of the Silver Fleet in 1628 and use maritime expressions in a modern workplace situation.',
   estimatedMinutes: 12,
   relatedArticleSlug: 'b2-zilvervloot-en-kaapvaart',
   stages: [
@@ -8340,20 +9200,15 @@ export const maritimeChapter: Chapter = {
           id: 'mar-reading',
           kind: 'reading',
           prompt: 'Historical chronicle: De Verovering van de Zilvervloot',
-          readingContent: 'In september 1628 behaalde luitenant-admiraal Piet Hein een legendarische overwinning in de baai van Matanzas bij Cuba. Uitgerust met een officiële kaperbrief van de Republiek der Zeven Verenigde Nederlanden, slaagde zijn vloot erin de Spaanse Zilvervloot zonder noemenswaardig bloedvergieten te omsingelen.\n\nDe Spaanse galjoenen, volgeladen met zilver, goud en kostbare specerijen, werden door de Nederlandse matrozen geënterd en overmeesterd. De fabelachtige buit ter waarde van ruim elf miljoen gulden financierde niet alleen het leger van stadhouder Frederik Hendrik in de Tachtigjarige Oorlog, maar bezorgde Piet Hein ook een onsterfelijke heldenstatus in de maritieme geschiedenis.',
+          readingContent: 'In september 1628 veroverde een vloot van de West-Indische Compagnie onder bevel van Piet Hein Spaanse schepen in de baai van Matanzas bij Cuba. Aan boord lag onder meer zilver. Voor de compagnie was de buit een belangrijke opbrengst. Vanuit de Spaanse schepen zag dezelfde gebeurtenis er anders uit: de bemanning moest de schepen en de lading achterlaten. Een museumtekst kan beide perspectieven laten zien.',
           wordHints: {
-            behaalde: { meaning: 'achieved / scored', category: 'verb (past)' },
-            bloedvergieten: { meaning: 'bloodshed', category: 'noun' },
-            omsingelen: { meaning: 'to encircle / surround', category: 'verb' },
-            galjoenen: { meaning: 'galleons', category: 'noun' },
-            volgeladen: { meaning: 'heavily loaded / laden', category: 'adj' },
-            geënterd: { meaning: 'boarded', category: 'verb (past part)' },
-            fabelachtige: { meaning: 'fabulous / legendary', category: 'adj' },
-            buit: { meaning: 'booty / loot / spoils', category: 'noun' },
-            bezorgde: { meaning: 'earned / provided / secured for', category: 'verb (past)' },
+            veroverde: { meaning: 'captured', category: 'verb' },
+            bevel: { meaning: 'command', category: 'noun' },
+            buit: { meaning: 'spoils', category: 'noun' },
+            lading: { meaning: 'cargo', category: 'noun' },
           },
           skills: ['recognition', 'meaning', 'coherence'],
-          vocabulary: ['bloedvergieten', 'omsingelen', 'galjoen', 'buit', 'specerijen', 'financierde'],
+          vocabulary: ['bevel', 'buit', 'lading', 'bemanning'],
         },
       ],
     },
@@ -8454,7 +9309,9 @@ export const maritimeChapter: Chapter = {
             'We moeten het roer omgooien omdat er kapers op de kust zijn',
             'We moeten het roer omgooien, want er zijn kapers op de kust.',
             'We moeten het roer omgooien want er zijn kapers op de kust.',
+            'Er zijn kapers op de kust, dus we moeten het roer omgooien.',
           ],
+          answerCheck: { nearMisses: { 'We hoeven het roer niet om te gooien want er zijn geen kapers op de kust.': 'That rules out both the change of course and the competition. The original says rivals make a change necessary.' } },
           explanation: 'Use the maritime idioms "het roer omgooien" (change course) and "kapers op de kust" (lurking competitors).',
           skills: ['production', 'idiomatic', 'grammar'],
           idioms: ['het roer omgooien', 'kapers op de kust'],
@@ -8472,7 +9329,7 @@ export const maritimeChapter: Chapter = {
           id: 'mar-7',
           kind: 'personalise',
           prompt: 'Schrijf een kort fragment uit een 17e-eeuws scheepsjournaal of beargumenteer het verschil tussen kaapvaart en zeeroof. Gebruik minstens drie historische of maritieme termen (bijv. vloot, kaperbrief, enteren, buit, storm, bemanning, muiterij).',
-          target: 'Na weken op open zee signaleerde het kraaiennest een vijandelijk konvooi. Dankzij onze officiële kaperbrief enterde de bemanning het vlaggenschip en werd de rijke buit veiliggesteld.',
+          target: 'De uitkijk zag vanuit het kraaiennest een schip. Volgens de kapitein gaf onze kaperbrief ons toestemming om het aan te houden. In mijn journaal noteerde ik welke lading de bemanning aan boord aantrof.',
           explanation: 'Use authentic historical terms (kaperbrief, vlaggenschip, bemanning, enteren, buit) and vivid narrative structure.',
           skills: ['speaking', 'production', 'coherence', 'idiomatic'],
           vocabulary: ['kaperbrief', 'vlaggenschip', 'bemanning', 'enteren', 'buit', 'kraaiennest'],
@@ -8481,6 +9338,17 @@ export const maritimeChapter: Chapter = {
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "mar-caption",
+        "Een koopman noemt de buit van 1628 een succes. Een matroos op een aangevallen schip verloor zijn lading en vreesde voor zijn leven.",
+        "Write a short museum caption. Attribute each perspective and explain the role of official permission.",
+        "De kaperbrief gaf toestemming om vijandelijke schepen aan te vallen. De koopman zag de buit als winst. Voor de aangevallen bemanning betekende dezelfde gebeurtenis verlies en gevaar.",
+        "Did you distinguish the legal label from the experience of people on board?",
+        "writing",
+      ),
+    ),
   ],
 };
 
@@ -8488,8 +9356,8 @@ export const footballCruyffChapter: Chapter = {
   slug: 'totaalvoetbal-en-johan-cruijff',
   level: 'B2',
   title: 'Total Football, Tiki-Taka & Johan Cruijff Philosophy',
-  capability: 'Analyze football tactics, master the principles of Total Football (Totaalvoetbal) and the tiki-taka positional style invented by Johan Cruijff, and apply his legendary aphorisms (Cruijffiaans) such as "Elk nadeel heb z\'n voordeel" in tactical, professional, and everyday discourse.',
-  description: 'Explore the tactical and cultural genius of Johan Cruijff: positional play (positiespel), triangle combinations (driehoeken), the invention of Tiki-Taka at FC Barcelona, and legendary aphorisms like "Elk nadeel heb z\'n voordeel" applied to modern Dutch life.',
+  capability: 'Explain how a team creates space and adapt a football expression for a different audience.',
+  description: 'Explore positional play at Ajax and Barcelona and the language used to discuss it.',
   estimatedMinutes: 15,
   relatedArticleSlug: 'b2-totaalvoetbal-en-cruijff',
   stages: [
@@ -8497,7 +9365,7 @@ export const footballCruyffChapter: Chapter = {
       id: 'discover',
       title: 'Totaalvoetbal, Tiki-Taka & Cruijffian Lexicon',
       kind: 'discover',
-      intro: 'Football in the Netherlands and Johan Cruijff\'s philosophy revolutionized world sport through geometry, spatial awareness, and passing circuits. Discover the tactical mechanics of Tiki-Taka and the linguistic phenomenon of "Cruijffiaans", headlined by the legendary quote "Elk nadeel heb z\'n voordeel".',
+      intro: 'Learn the vocabulary of short passes, changing positions and creating space. Then explain a football saying in your own words.',
       exercises: [
         {
           id: 'cruyff-induction',
@@ -8508,9 +9376,9 @@ export const footballCruyffChapter: Chapter = {
             examples: [
               { prompt: 'Tiki-taka positional triangles and ball circulation', answer: 'constante driehoekscombinaties vormen om de vrije man te vinden' },
               { prompt: 'Fluid positional swapping across lines', answer: 'Totaalvoetbal: verdedigers en aanvallers wisselen naadloos van positie' },
-              { prompt: 'Cruijffian resilience and pragmatic optimism', answer: '"Elk nadeel heb z\'n voordeel": tegenslag ombuigen naar nieuwe kansen' },
+              { prompt: 'A football saying about setbacks', answer: '"Elk nadeel heb z\'n voordeel": tegenslag ombuigen naar nieuwe kansen' },
             ],
-            ruleChallenge: 'What is the tactical essence of the Tiki-Taka style developed by Johan Cruijff and perfected at Barcelona?',
+            ruleChallenge: 'Which description matches the short passing combinations in the example?',
             options: [
               { text: 'Snel combinatiespel in driehoeken met dominant balbezit om ruimtes te creëren en de derde man vrij te spelen.', isCorrect: true },
               { text: 'Uitsluitend fysieke duels uitvechten en lange ballen richting de spits trappen.', isCorrect: false },
@@ -8529,8 +9397,8 @@ export const footballCruyffChapter: Chapter = {
         {
           id: 'cruyff-info-2',
           kind: 'info',
-          prompt: 'Famous Cruijff aphorisms ("Cruijffiaans") used in sports, business and daily life',
-          context: '1. "Elk nadeel heb z\'n voordeel" = Every disadvantage has its advantage (iconic Amsterdam dialect grammar with "heb"; universally used to reframe setbacks into strategic opportunities).\n2. "Als wij de bal hebben, kunnen zij niet scoren" = The foundational premise of Tiki-Taka and possession football.\n3. "Je gaat het pas zien als je het doorhebt" = Deeper tactical or systemic insight requires understanding the underlying pattern.\n4. "Voetbal is simpel, maar simpel voetballen is het moeilijkste wat er is" = One-touch tiki-taka simplicity requires the highest level of technical mastery.\n5. "Als je niet ken winnen, moet je zorgen dat je niet verliest" = Pragmatic game management.\n6. "De bal moet het werk doen, niet de benen" = Let the ball circulate quickly rather than running unnecessarily.',
+          prompt: 'Football expressions and their register',
+          context: '“De bal het werk laten doen” betekent dat spelers veel overspelen. “Elk nadeel heb z’n voordeel” hoor je ook buiten het voetbal. De uitspraak wordt vaak met Cruijff verbonden. Wie haar bedacht heeft, is omstreden. In een formele tekst schrijf je bijvoorbeeld: “Elk nadeel heeft zijn voordeel.”',
           skills: ['recognition', 'idiomatic', 'meaning'],
           idioms: ['elk nadeel heb z\'n voordeel', 'als wij de bal hebben kunnen zij niet scoren', 'je gaat het pas zien als je het doorhebt', 'simpel voetballen', 'de bal het werk laten doen'],
         },
@@ -8540,28 +9408,21 @@ export const footballCruyffChapter: Chapter = {
       id: 'understand',
       title: 'The Revolution: From Totaalvoetbal to Tiki-Taka',
       kind: 'understand',
-      intro: 'Read about how Johan Cruijff transformed football from Ajax and 1974 Oranje to inventing Tiki-Taka at FC Barcelona, and how his aphorisms entered everyday Dutch.',
+      intro: 'Read about how Johan Cruijff transformed football from Ajax and 1974 Oranje to coaching the Dream Team at FC Barcelona, and how his aphorisms entered everyday Dutch.',
       exercises: [
         {
           id: 'cruyff-reading',
           kind: 'reading',
-          prompt: 'Historical and tactical essay: Johan Cruijff, Totaalvoetbal en de geboorte van Tiki-Taka',
-          readingContent: 'Johan Cruijff (1947–2016) geldt wereldwijd als de architect van het moderne voetbal. Samen met coach Rinus Michels introduceerde hij begin jaren zeventig bij Ajax en het Nederlands elftal het revolutionaire "Totaalvoetbal", waarin spelers flexibel van positie wisselden en voortdurend ruimtes creëerden.\n\nToen Cruijff eind jaren tachtig trainer werd van FC Barcelona, transformeerde hij deze filosofie tot wat later bekend werd als "tiki-taka": een speelstijl gebaseerd op razendsnelle driehoekscombinaties, dominant balbezit en het principe van de derde man. In plaats van fysieke kracht stelde Cruijff technisch spelinzicht en balcirculatie centraal: "De bal moet het werk doen, niet de benen." Via de door hem hervormde jeugdacademie La Masia legde hij het fundament voor het legendarische succesteam van Pep Guardiola.\n\nNaast zijn tactische genialiteit verrijkte Cruijff de Nederlandse cultuur met zijn gevleugelde uitspraken ("Cruijffiaans"). Zijn beroemdste citaat, "Elk nadeel heb z\'n voordeel", is diep verankerd in het collectieve geheugen en wordt in het Nederlandse bedrijfsleven en de politiek dagelijks gebruikt om tegenslag om te buigen naar vooruitgang.',
+          prompt: 'Johan Cruijff en het positiespel',
+          readingContent: 'In 1988 kwam Johan Cruijff als trainer terug bij FC Barcelona. Hij bouwde voort op het totaalvoetbal van Rinus Michels. Zijn ploeg won in 1992 de Europacup I. Wat betekent positiespel in de praktijk? Stel dat een verdediger de bal heeft. Twee ploeggenoten bieden zich op verschillende plekken aan. Met die driehoek krijgt de verdediger twee mogelijkheden voor een pass. Ook de speler die de bal niet krijgt, kan dus ruimte creëren.',
           wordHints: {
-            architect: { meaning: 'architect / mastermind', category: 'noun' },
-            revolutionaire: { meaning: 'revolutionary', category: 'adj' },
-            driehoekscombinaties: { meaning: 'triangle passing combinations', category: 'noun' },
-            balcirculatie: { meaning: 'ball circulation / passing flow', category: 'noun' },
-            spelinzicht: { meaning: 'tactical vision / game insight', category: 'noun' },
-            centraal: { meaning: 'central / key', category: 'adv' },
-            jeugdacademie: { meaning: 'youth academy', category: 'noun' },
-            gevleugelde: { meaning: 'winged / famous (sayings)', category: 'adj' },
-            collectieve: { meaning: 'collective', category: 'adj' },
-            verankerd: { meaning: 'anchored / ingrained', category: 'verb (past part)' },
-            ombuigen: { meaning: 'to turn around / transform', category: 'verb' },
+            positiespel: { meaning: 'positional play', category: 'noun' },
+            verdediger: { meaning: 'defender', category: 'noun' },
+            ploeggenoten: { meaning: 'teammates', category: 'noun' },
+            driehoek: { meaning: 'triangle', category: 'noun' },
           },
           skills: ['recognition', 'meaning', 'coherence'],
-          vocabulary: ['architect', 'tiki-taka', 'driehoekscombinatie', 'balcirculatie', 'spelinzicht', 'gevleugelde uitspraak', 'verankerd', 'ombuigen'],
+          vocabulary: ['positiespel', 'verdediger', 'ploeggenoot', 'driehoek'],
         },
       ],
     },
@@ -8569,13 +9430,13 @@ export const footballCruyffChapter: Chapter = {
       id: 'retrieve',
       title: 'Rapid Football & Cruijffian Recall',
       kind: 'retrieve',
-      intro: 'Test your immediate recall of tactical terms, Tiki-Taka concepts, and famous Cruijff aphorisms.',
+      intro: 'Test your immediate recall of tactical terms, Tiki-Taka concepts, and a football saying.',
       exercises: [
         {
           id: 'cruyff-speed-1',
           kind: 'speed-drill',
-          prompt: 'Every disadvantage has its advantage (Elk nadeel...)',
-          target: 'Elk nadeel heb z\'n voordeel',
+          prompt: 'Complete the saying in standard written Dutch: Elk nadeel …',
+          target: 'Elk nadeel heeft zijn voordeel',
           automaticitySeconds: 10,
           skills: ['automaticity', 'idiomatic'],
         },
@@ -8667,18 +9528,11 @@ export const footballCruyffChapter: Chapter = {
         {
           id: 'cruyff-6',
           kind: 'typed',
-          prompt: 'Apply Cruijff\'s legendary quote to reframe a business setback: "Elke tegenslag biedt ook een onverwachte kans." (Cite Cruijff\'s exact quote: "Elk nadeel heb z\'n voordeel")',
-          target: 'Elk nadeel heb z\'n voordeel, dus deze tegenslag biedt ook nieuwe kansen.',
-          acceptedAnswers: [
-            'Elk nadeel heb z\'n voordeel, dus deze tegenslag biedt ook nieuwe kansen.',
-            'Elk nadeel heb z\'n voordeel, dus deze tegenslag biedt ook nieuwe kansen',
-            'Elk nadeel heb z\'n voordeel, dus deze tegenslag biedt nieuwe kansen.',
-            'Elk nadeel heb z\'n voordeel.',
-            'Elk nadeel heb z\'n voordeel',
-            'Elk nadeel heeft zijn voordeel, dus deze tegenslag biedt ook nieuwe kansen.',
-            'Elk nadeel heeft zijn voordeel.',
-          ],
-          explanation: 'Cruijff\'s quote "Elk nadeel heb z\'n voordeel" (Every disadvantage has its advantage) is an iconic cultural idiom used across business, sports, and everyday Dutch.',
+          prompt: 'Schrijf het gezegde “Elk nadeel heb z’n voordeel” in standaardtaal voor een verslag.',
+          target: 'Elk nadeel heeft zijn voordeel.',
+          acceptedAnswers: ['Ieder nadeel heeft zijn voordeel.', 'Elk nadeel heeft ook een voordeel.'],
+          answerCheck: { nearMisses: { 'Elk nadeel heb zijn voordeel.': 'In a formal report, use heeft with the singular subject elk nadeel.' } },
+          explanation: 'Heb belongs to the familiar spoken version of this saying. Use heeft in the report.',
           skills: ['production', 'idiomatic'],
           idioms: ['elk nadeel heb z\'n voordeel'],
           grammar: ['connectors'],
@@ -8705,21 +9559,32 @@ export const footballCruyffChapter: Chapter = {
       id: 'personalise',
       title: 'Tactical Analysis & Cruijffian Philosophy',
       kind: 'personalise',
-      intro: 'Step into the role of a football tactician or strategic leader. Analyze how Johan Cruijff\'s invention of Tiki-Taka, positional geometry, and his philosophy ("Elk nadeel heb z\'n voordeel") apply to modern sport, team leadership, or problem solving.',
+      intro: 'Explain a tactic to a new teammate using one concrete situation.',
       exercises: [
         {
           id: 'cruyff-8',
           kind: 'personalise',
-          prompt: 'Analyseer hoe Johan Cruijff met het Totaalvoetbal en de uitvinding van het tiki-taka het moderne voetbal veranderde, of leg uit hoe zijn filosofie ("Elk nadeel heb z\'n voordeel", positiespel, de derde man) toegepast kan worden in een professioneel team. Gebruik minstens drie vaktermen (bijv. tiki-taka, positiespel, driehoekscombinatie, derde man, balbezit, overtal, "Elk nadeel heb z\'n voordeel").',
-          target: 'Volgens de filosofie van Johan Cruijff draait tiki-taka om constant positiespel en snelle driehoekscombinaties. Door dominant balbezit te houden en de derde man vrij te spelen, creëert een team overtal. Daarnaast leert zijn bekende uitspraak "elk nadeel heb z\'n voordeel" ons om elke tegenslag als een tactische kans te benutten.',
-          explanation: 'Use authentic tactical terms (tiki-taka, positiespel, driehoekscombinaties, derde man, overtal) and Cruijffian quotes.',
+          prompt: 'Een nieuwe ploeggenoot blijft na elke pass stilstaan. Leg uit waar hij kan gaan staan om weer aanspeelbaar te zijn en waarom dat het team helpt.',
+          target: 'Loop na je pass een paar meter opzij. Dan vorm je een driehoek met mij en de speler aan de bal. Hij kan kiezen naar wie hij speelt.',
+          explanation: 'Can your teammate tell where to move and what passing option that creates?',
           skills: ['speaking', 'production', 'coherence', 'idiomatic'],
           vocabulary: ['tiki-taka', 'positiespel', 'driehoekscombinatie', 'derde man', 'balbezit', 'overtal'],
           grammar: ['subordinate-clauses', 'om te', 'inversion'],
-          placeholder: 'Volgens de filosofie van Johan Cruijff...',
+          placeholder: 'Typ je uitleg…',
         },
       ],
     },
+    scene(
+      "field-practice", "Use it in a new situation",
+      reply(
+        "football-friend",
+        "Een vriend kijkt nooit voetbal en vraagt wat “de bal het werk laten doen” betekent.",
+        "Explain it without specialist vocabulary. Give an everyday comparison if helpful.",
+        "Als spelers de bal snel naar elkaar passen, hoeft één speler niet het hele veld over te rennen. Samen verplaats je de bal sneller.",
+        "Can a newcomer understand the idea without knowing the quotation?",
+        "speaking",
+      ),
+    ),
   ],
 };
 
@@ -8778,13 +9643,32 @@ const enrichInteractiveExercises = (chapter: Chapter): Chapter => ({
   })),
 });
 
+const b2Core: Chapter[] = [
+  workDiscussionMission, newsChapter, newsSummaryChapter, reportedSpeechChapter, mediationChapter,
+  debatingWorkChapter, presentationChapter, diplomacyChapter, salaryNegotiationMission, b2Capstone,
+  civicCapstone,
+];
+const b2Workshops: Chapter[] = [
+  formalityChapter, futureSpeculationChapter, socialNuanceChapter, workplaceChapter, argumentationChapter,
+  synthesisChapter, morphingChapter, persuasionChapter, paraphrasingChapter, registerChapter,
+  selfCorrectionChapter, circumlocutionChapter, nuanceChapter, collocationChapter, mirroringChapter,
+  precisionChapter, inferenceChapter, understatementChapter, logicalFlowChapter, erChapter,
+  formalStyleChapter, passiveVoiceChapter, hypotheticalChapter, relativeClauseChapter, infinitiveChapter,
+  doubleInfinitiveChapter, concessionChapter, participialChapter, correlativeChapter, conditionalChapter,
+  causalityChapter, prefixVerbChapter, midfieldChapter, fixedPrepositionChapter, pronominalSplittingChapter,
+  aspectualChapter, modalParticlesChapter, topicalisationChapter, maritimeChapter, footballCruyffChapter,
+];
+
 export const chapters: Chapter[] = [
-  introductionChapter, storyChapter, coffeeChapter, directionsChapter, supermarketChapter, timeAndScheduleChapter, a1Capstone,
-  bakeryChapter, doctorMission, talkingAboutDayChapter, transitChapter, housingChapter, pastStorytellingChapter, a2Capstone,
-  opinionChapter, landlordMission, hotelMission, doubtChapter, connectionChapter, businessEmailChapter, debatingAgreementChapter, civicServicesChapter,
-  workDiscussionMission, newsChapter, debatingWorkChapter, salaryNegotiationMission, formalityChapter, presentationChapter, newsSummaryChapter, futureSpeculationChapter, socialNuanceChapter, workplaceChapter, mediationChapter, argumentationChapter, synthesisChapter, morphingChapter, persuasionChapter, paraphrasingChapter, registerChapter, selfCorrectionChapter, circumlocutionChapter, nuanceChapter, collocationChapter, mirroringChapter, precisionChapter, inferenceChapter, understatementChapter, logicalFlowChapter, b2Capstone, erChapter, diplomacyChapter, formalStyleChapter, passiveVoiceChapter, hypotheticalChapter, reportedSpeechChapter, relativeClauseChapter, infinitiveChapter, doubleInfinitiveChapter, concessionChapter, participialChapter, correlativeChapter, conditionalChapter, causalityChapter, prefixVerbChapter, midfieldChapter, fixedPrepositionChapter, pronominalSplittingChapter, aspectualChapter, modalParticlesChapter, topicalisationChapter, maritimeChapter, footballCruyffChapter,
+  introductionChapter, storyChapter, coffeeChapter, directionsChapter, supermarketChapter,
+  timeAndScheduleChapter, a1Capstone, bakeryChapter, doctorMission, talkingAboutDayChapter,
+  transitChapter, housingChapter, pastStorytellingChapter, a2Capstone, opinionChapter,
+  landlordMission, hotelMission, doubtChapter, connectionChapter, businessEmailChapter,
+  debatingAgreementChapter, civicServicesChapter, b1Capstone,
+  ...b2Core.map(chapter => ({ ...chapter, route: 'core' as const })),
+  ...b2Workshops.map(chapter => ({ ...chapter, route: 'extension' as const })),
 ].map(enrichInteractiveExercises);
 
 export function getChapter(slug: string) {
-  return chapters.find(chapter => chapter.slug === slug);
+  return chapters.find(chapter => chapter.slug === slug) ?? parallelPractice.find(chapter => chapter.slug === slug);
 }

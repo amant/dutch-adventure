@@ -134,24 +134,15 @@ describe('evaluateGuidedExercise', () => {
       ],
     });
 
-    it('scores all mediation points', () => {
-      const fb = evaluateGuidedExercise(makeInput(ex(), 'Het probleem is groot maar de oplossing is simpel.'))!;
-      expect(fb.outcome).toBe('correct');
-      expect(fb.mediationPointsAchieved).toEqual(['p1', 'p2']);
-      expect(fb.changeModifier).toBe(5);
-    });
-
-    it('accepts partial coverage and lists the missing points', () => {
-      const fb = evaluateGuidedExercise(makeInput(ex(), 'het probleem is groot'))!;
-      expect(fb.outcome).toBe('acceptable');
-      expect(fb.mediationPointsAchieved).toEqual(['p1']);
-      expect(fb.message).toContain('Noem de oplossing');
-    });
-
-    it('retries when no point is covered', () => {
-      const fb = evaluateGuidedExercise(makeInput(ex(), 'ik weet het niet'))!;
-      expect(fb.outcome).toBe('retry');
-    });
+    it.each(['Het probleem is groot maar de oplossing is simpel.', 'Het probleem is groot.', 'Ik weet het niet.'])(
+      'presents the criteria for self-check regardless of keyword coverage: %s', (answer) => {
+        const fb = evaluateGuidedExercise(makeInput(ex(), answer))!;
+        expect(fb).toMatchObject({ outcome: 'acceptable', selfCheck: true });
+        expect(fb.explanation).toContain('Noem de oplossing');
+        expect(fb.mediationPointsAchieved).toBeUndefined();
+        expect(fb.evidence).toBeUndefined();
+      },
+    );
   });
 
   describe('correction-challenge', () => {
@@ -241,26 +232,6 @@ describe('evaluateGuidedExercise', () => {
     it('retries a generic answer', () => {
       const fb = evaluateGuidedExercise(makeInput(ex(), 'volledig ander antwoord'))!;
       expect(fb.outcome).toBe('retry');
-    });
-  });
-
-  describe('understatement-drill', () => {
-    const ex = () => makeExercise({ kind: 'understatement-drill' });
-
-    it('rejects direct praise', () => {
-      const fb = evaluateGuidedExercise(makeInput(ex(), 'dat is geweldig'))!;
-      expect(fb.outcome).toBe('retry');
-      expect(fb.explanation).toContain('niet verkeerd');
-    });
-
-    it('accepts Dutch understatement', () => {
-      const fb = evaluateGuidedExercise(makeInput(ex(), 'dat valt wel mee'))!;
-      expect(fb.outcome).toBe('correct');
-      expect(fb.pragmaticScore).toBe(90);
-    });
-
-    it('returns undefined for a neutral answer without a clear marker', () => {
-      expect(evaluateGuidedExercise(makeInput(ex(), 'ik zie het wel'))).toBeUndefined();
     });
   });
 

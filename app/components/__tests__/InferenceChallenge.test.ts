@@ -4,10 +4,9 @@ import InferenceChallenge from '~/components/InferenceChallenge.vue';
 import { inferenceExercise, correctFeedback } from './helpers';
 import type { Exercise } from '~/types/learning';
 
-// The component parses pipe-separated options from `exercise.context`
-// (not from `inferenceData.options`), so extend the fixture locally.
 const inferenceWithContext: Exercise = {
   ...inferenceExercise,
+  inferenceData: undefined,
   context: 'Het is ochtend.:true|Het is avond.:false',
   explanation: 'De wekker gaat s ochtends af.',
 };
@@ -22,6 +21,16 @@ describe('InferenceChallenge', () => {
     expect(buttons.length).toBe(2);
     expect(buttons[0]!.text()).toBe('Het is ochtend.');
     expect(buttons[1]!.text()).toBe('Het is avond.');
+  });
+
+  it('shows the situation, Dutch passage and authored choices together', async () => {
+    const exercise = { ...inferenceExercise, context: 'De les begint over een uur.' };
+    const wrapper = await mountSuspended(InferenceChallenge, { props: { exercise } });
+    expect(wrapper.text()).toContain(exercise.inferenceData!.scenario);
+    expect(wrapper.text()).toContain(exercise.context);
+    expect(wrapper.findAll('.option-button').map(button => button.text())).toEqual(
+      exercise.inferenceData!.options.map(option => option.text),
+    );
   });
 
   it('emits submit with the selected option text', async () => {

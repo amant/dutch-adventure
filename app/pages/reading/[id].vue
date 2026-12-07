@@ -145,6 +145,9 @@ const handleNext = () => {
           :class="article.level"
         >{{ article.level }}</span>
         <span class="source">{{ article.source }}</span>
+        <a v-if="article.reference" :href="article.reference.url" target="_blank" rel="noopener noreferrer">
+          {{ article.reference.label }} · {{ article.reference.checked }}
+        </a>
       </div>
       <h1>{{ article.title }}</h1>
       <div class="article-actions">

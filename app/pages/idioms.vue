@@ -29,7 +29,7 @@ const getIdiomData = (phrase: string) => {
     </div>
     <h1>Idiom & Expression Library</h1>
     <p class="muted">
-      Authentic, colloquial Dutch phrases and expressions that give your speech true native nuance and flair.
+      Explore Dutch idioms, football sayings and expressions in context.
     </p>
 
     <div
@@ -75,6 +75,11 @@ const getIdiomData = (phrase: string) => {
             Discovered
           </div>
         </div>
+
+        <NuxtLink v-if="idiom.practiceChapter" :to="`/chapter/${idiom.practiceChapter}`">
+          Practise in the lesson
+        </NuxtLink>
+        <p v-else class="muted">Reference only</p>
 
         <div class="meaning">
           <strong>Meaning:</strong> {{ idiom.meaning }}

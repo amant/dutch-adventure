@@ -29,7 +29,7 @@ describe('chapter page', () => {
   it('renders the session header and the first induction exercise', async () => {
     const wrapper = await mountSuspended(ChapterPage);
 
-    expect(wrapper.text()).toContain('Stage 1 of 4');
+    expect(wrapper.text()).toContain(`Stage 1 of ${chapter.stages.length}`);
     expect(wrapper.text()).toContain('Dutch introductions use simple "ben" (am) and "woon" (live).');
     expect(wrapper.find('.pattern-induction').exists()).toBe(true);
     expect(wrapper.text()).toContain('Pattern Discovery');
@@ -66,7 +66,7 @@ describe('chapter page', () => {
     expect(wrapper.find('.feedback').text()).toContain('Correct');
     await wrapper.findAll('button').find(b => b.text() === 'Continue')!.trigger('click');
 
-    expect(wrapper.text()).toContain('Stage 1 of 4');
+    expect(wrapper.text()).toContain(`Stage 1 of ${chapter.stages.length}`);
     expect(wrapper.find('textarea').exists()).toBe(false);
   });
 
@@ -86,8 +86,8 @@ describe('chapter page', () => {
 
     await wrapper.findAll('button').find(b => b.text().includes('ready to continue'))!.trigger('click');
 
-    // Advanced into the "Retrieve" stage which starts with a typed exercise
-    expect(wrapper.text()).toContain('Stage 2 of 4');
+    // Advanced into the listening stage with a typed comprehension question
+    expect(wrapper.text()).toContain(`Stage 2 of ${chapter.stages.length}`);
     expect(wrapper.find('textarea').exists()).toBe(true);
   });
 

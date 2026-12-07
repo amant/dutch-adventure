@@ -141,7 +141,7 @@ describe('evaluateResponse pipeline', () => {
     expect(fb.message).toContain('You missed 1 word');
   });
 
-  it('scores mediation when all points are covered', () => {
+  it('offers self-check when both mediation keywords are mentioned', () => {
     const fb = evaluateResponse(
       makeExercise({
         kind: 'mediation',
@@ -152,8 +152,8 @@ describe('evaluateResponse pipeline', () => {
       }),
       'Het probleem is groot maar de oplossing is simpel.',
     );
-    expect(fb.outcome).toBe('correct');
-    expect(fb.mediationPointsAchieved).toEqual(['p1', 'p2']);
+    expect(fb.selfCheck).toBe(true);
+    expect(fb.evidence).toBeUndefined();
   });
 
   it('rejects informal language when a formal register is required', () => {

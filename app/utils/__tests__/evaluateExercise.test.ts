@@ -132,12 +132,12 @@ describe('evaluateExercise', () => {
       kind: 'conversation',
       missionGoals: [
         { id: 'g1', label: 'Overtuig de klant', keywords: ['overtuig'] },
-        { id: 'g2', label: 'Noem een oplossing', keywords: ['oplossing'], setRegister: 'informal' },
+        { id: 'g2', label: 'Noem een oplossing', keywords: ['oplossing'], acceptedAnswers: ['Zullen we de afspraak verzetten?'], setRegister: 'informal' },
       ],
     });
-    const fb = evaluate(ex, 'ik wil je overtuigen met een oplossing');
+    const fb = evaluate(ex, 'zullen we de afspraak verzetten?');
 
-    expect(fb.achievedGoalIds).toEqual(['g1', 'g2']);
+    expect(fb.achievedGoalIds).toEqual(['g2']);
     expect(fb.requiredRegister).toBe('informal');
   });
 

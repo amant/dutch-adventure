@@ -21,8 +21,9 @@ watch(() => props.feedback, (f) => {
   }
 }, { immediate: true });
 
-const achievedCount = computed(() => achievedGoalIds.value.size);
-const totalGoals = computed(() => props.exercise.missionGoals?.length || 0);
+const checkedGoals = computed(() => props.exercise.missionGoals?.filter(goal => goal.acceptedAnswers?.length) || []);
+const achievedCount = computed(() => checkedGoals.value.filter(goal => achievedGoalIds.value.has(goal.id)).length);
+const totalGoals = computed(() => checkedGoals.value.length);
 const progressPercent = computed(() => totalGoals.value > 0 ? (achievedCount.value / totalGoals.value) * 100 : 0);
 
 function handleNext() {
@@ -50,9 +51,9 @@ function handleClaim() {
         </div>
         <h3>Capability Assessment</h3>
       </div>
-      <div class="overall-progress">
+      <div v-if="totalGoals" class="overall-progress">
         <div class="progress-label">
-          {{ Math.round(progressPercent) }}% Success
+          {{ Math.round(progressPercent) }}% of checked goals matched
         </div>
         <div class="progress-bar-bg">
           <div
@@ -70,39 +71,19 @@ function handleClaim() {
       <div class="celebration">
         🎉
       </div>
-      <h2>Capability Mastered!</h2>
-      <p>You've successfully demonstrated your ability to handle this complex real-world scenario in Dutch.</p>
+      <h2>Conversation complete</h2>
+      <p>You matched the checked goals in this exchange.</p>
 
       <div class="report-card card">
-        <h4>Teacher's Report Card</h4>
-        <div class="report-grid">
-          <div class="report-item">
-            <span class="label">Contextual Mastery</span>
-            <span class="value">Excellent</span>
-          </div>
-          <div class="report-item">
-            <span class="label">Naturalness</span>
-            <span class="value">B2 Flow</span>
-          </div>
-          <div class="report-item">
-            <span class="label">Goal Completion</span>
-            <span class="value">{{ achievedCount }}/{{ totalGoals }}</span>
-          </div>
-          <div class="report-item">
-            <span class="label">Pragmatic Skill</span>
-            <span class="value">High</span>
-          </div>
-        </div>
-        <div class="teacher-note mt-4">
-          <p><strong>Note:</strong> You navigated the pushbacks with ease and used logical connectors effectively. This is true B2-level communication.</p>
-        </div>
+        <h4>Goals matched</h4>
+        <p>{{ achievedCount }}/{{ totalGoals }}</p>
       </div>
 
       <button
         class="button primary large mt-6"
         @click="handleClaim"
       >
-        Claim Certificate & Exit
+        Continue
       </button>
     </div>
 

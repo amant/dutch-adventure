@@ -29,6 +29,7 @@ const frontier = computed(() => getFrontierConcepts(3));
     </div>
 
     <SmartPalette
+      v-if="!exercise.independent"
       :user-text="response || ''"
       :target-vocabulary="exercise.vocabulary"
       :target-grammar="exercise.grammar"
@@ -48,6 +49,7 @@ const frontier = computed(() => getFrontierConcepts(3));
         autofocus
       />
       <div class="footer">
+        <VoiceInput @result="(text: string) => { response = text }" />
         <span class="count">{{ response?.split(' ').filter(Boolean).length || 0 }} words</span>
         <button
           class="button"

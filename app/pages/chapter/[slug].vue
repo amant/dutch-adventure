@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { parallelPractice } from '~/data/parallelPractice';
+import type { PracticeCriterion, PracticeRating } from '~/types/learning';
 import { getChapter } from '~/data/chapters';
 import { articles } from '~/data/articles';
 import { speedDrillDuration } from '~/utils/speedDrill';
@@ -14,6 +16,16 @@ const submittedAnswer = computed(() => {
     ? attempt.answer : '';
 });
 
+const followUp = parallelPractice.find(review => review.reviewOf === chapter.slug);
+const criteria: { id: PracticeCriterion; label: string }[] = [
+  { id: 'understanding', label: 'I understood the key information.' },
+  { id: 'purpose', label: 'I achieved the purpose of the task.' },
+  { id: 'clarity', label: 'My message was clear.' },
+];
+if (chapter.level === 'B1' || chapter.level === 'B2') {
+  criteria.push({ id: 'interaction', label: 'I responded to the other speaker’s point.' });
+}
+const ratings: PracticeRating[] = ['Independent', 'With support', 'Try again'];
 const relatedArticle = computed(() => articles.find(a => a.id === chapter.relatedArticleSlug));
 
 const timeLeft = ref<number | null>(null);
@@ -54,7 +66,7 @@ onMounted(session.hydrate);
 function submit(answerOrContext?: string | any) {
   const answer = typeof answerOrContext === 'string'
     ? answerOrContext
-    : undefined;
+    : answerOrContext?.answer;
 
   const extraContext = typeof answerOrContext === 'object' && answerOrContext !== null
     ? answerOrContext
@@ -124,6 +136,7 @@ function retry() {
       >Read Related Article</NuxtLink>
     </div>
 
+    <p v-if="followUp">Try a different situation in a few days. <NuxtLink :to="`/chapter/${followUp.slug}`">{{ followUp.title }}</NuxtLink></p>
     <div class="completion-actions">
       <NuxtLink
         class="button"
@@ -531,10 +544,12 @@ function retry() {
         class="renderer"
       >
         <ListeningLadder
+          :key="session.exercise.value.id"
           v-model="session.response.value"
           :exercise="session.exercise.value"
           :feedback="feedback"
           @submit="submit"
+          @next="next"
         />
       </div>
 
@@ -555,6 +570,7 @@ function retry() {
         class="renderer"
       >
         <CapstoneMission
+          :key="session.exercise.value.id"
           v-if="chapter.isCapstone"
           v-model="session.response.value"
           :exercise="session.exercise.value"
@@ -563,6 +579,7 @@ function retry() {
           @next="next"
         />
         <MissionSimulator
+          :key="session.exercise.value.id"
           v-else
           v-model="session.response.value"
           :exercise="session.exercise.value"
@@ -774,7 +791,7 @@ function retry() {
       </div>
 
       <div
-        v-if="feedback && (session.exercise.value.kind !== 'conversation' || allGoalsMet)"
+        v-if="feedback && (feedback.selfCheck || session.exercise.value.kind !== 'conversation' || allGoalsMet)"
         class="feedback"
         :class="feedback.outcome"
       >
@@ -808,6 +825,18 @@ function retry() {
               ✅ {{ feedback.miniLesson.example.right }}
             </div>
           </div>
+        </div>
+
+        <div v-if="feedback.selfCheck && (chapter.isCapstone || chapter.reviewOf || session.exercise.value.independent)">
+          <h3>My self-assessment</h3>
+          <label v-for="criterion in criteria" :key="criterion.id" class="reflection-row">
+            {{ criterion.label }}
+            <select :value="session.lastAttempt.value?.reflection?.[criterion.id] || ''"
+              @change="session.reflect(criterion.id, ($event.target as HTMLSelectElement).value as PracticeRating)">
+              <option disabled value="">Choose a rating</option>
+              <option v-for="rating in ratings" :key="rating">{{ rating }}</option>
+            </select>
+          </label>
         </div>
 
         <PragmaticIndicator
@@ -855,6 +884,8 @@ function retry() {
 </template>
 
 <style scoped lang="scss">
+.reflection-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.5rem; }
+
 .session {
   max-width: 800px;
   margin: 0 auto;

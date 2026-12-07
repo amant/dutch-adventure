@@ -62,7 +62,7 @@ function useElement(element: string) {
         class="palette mt-4"
       >
         <div class="palette-label">
-          Try to incorporate these:
+          Possible phrases
         </div>
         <div class="chips">
           <button
@@ -117,7 +117,7 @@ function useElement(element: string) {
         :class="feedback.outcome"
       >
         <div class="outcome-header">
-          <span class="outcome-badge">{{ feedback.outcome }}</span>
+          <span class="outcome-badge">{{ feedback.selfCheck ? 'Self-check' : feedback.outcome }}</span>
           <span
             v-if="feedback.pragmaticScore"
             class="pragmatic-badge"
@@ -146,6 +146,7 @@ function useElement(element: string) {
         </div>
 
         <button
+          v-if="feedback.outcome !== 'retry'"
           class="button primary mt-6"
           @click="$emit('next')"
         >

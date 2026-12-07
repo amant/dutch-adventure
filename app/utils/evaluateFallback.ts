@@ -6,7 +6,7 @@ export function evaluateFallback(input: EvaluationInput): Feedback {
   const { exercise, normalized, context, target, base } = input;
   const { normalizeAnswer, isSpellingMistake, checkInversionError, checkPerfectTenseError, checkSeparableVerbError, checkConditionalError, checkIndirectQuestionError, checkRelativePronounError, checkDoubleInfinitiveError, checkConcessionError, checkParticipialError, checkConditionalRestrictiveError, checkCausalityError, checkFixedPrepositionRegimeError, checkCorrelativeError, checkInfinitiveClauseError, checkSubordinateClauseError, checkArticleError, checkAdjectiveEndingError, checkReflexiveError, checkFixedPrepositionError } = helpers;
 
-  if (!normalized && exercise.kind === 'typed') {
+  if (!normalized && (exercise.answerCheck || ['typed', 'conversation', 'listening', 'personalise', 'understatement-drill'].includes(exercise.kind))) {
     return { ...base, outcome: 'retry', message: 'Type an answer to try it.' };
   }
 
@@ -45,6 +45,10 @@ export function evaluateFallback(input: EvaluationInput): Feedback {
   if (exercise.answerCheck) {
     const nearMiss = Object.entries(exercise.answerCheck.nearMisses).find(([answer]) => normalizeAnswer(answer) === normalized);
     return nearMiss ? { ...base, outcome: 'retry', message: nearMiss[1] } : selfCheck();
+  }
+
+  if (exercise.kind === 'debate') {
+    return normalized ? selfCheck() : { ...base, outcome: 'retry', message: 'Give your response to the speaker.' };
   }
 
   // Grammar Assistant: Inversion Check

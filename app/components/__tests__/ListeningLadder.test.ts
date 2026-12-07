@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mountSuspended } from '@nuxt/test-utils/runtime';
-import { nextTick } from 'vue';
 import ListeningLadder from '~/components/ListeningLadder.vue';
 import { listeningLadderExercise, correctFeedback, resetLearnerMemory } from './helpers';
 import type { Exercise } from '~/types/learning';
@@ -28,6 +27,7 @@ const hintedExercise: Exercise = {
 
 const dialogueExercise: Exercise = {
   ...listeningLadderExercise,
+  audioUrl: undefined,
   transcript: 'A: Goedemorgen.\nB: Hallo!',
 };
 
@@ -41,6 +41,7 @@ const typedComprehensionExercise: Exercise = {
 
 const speakMock = vi.fn();
 const cancelMock = vi.fn();
+const getVoicesMock = vi.fn<() => SpeechSynthesisVoice[]>(() => []);
 let lastUtterance: any;
 
 describe('ListeningLadder', () => {
@@ -54,13 +55,14 @@ describe('ListeningLadder', () => {
     lastUtterance = undefined;
     speakMock.mockClear();
     cancelMock.mockClear();
+    getVoicesMock.mockReturnValue([]);
 
     vi.stubGlobal('speechSynthesis', {
       cancel: cancelMock,
       speak: speakMock.mockImplementation((utterance: any) => {
         lastUtterance = utterance;
       }),
-      getVoices: vi.fn(() => []),
+      getVoices: getVoicesMock,
     });
     vi.stubGlobal('SpeechSynthesisUtterance', class {
       text = '';
@@ -69,10 +71,13 @@ describe('ListeningLadder', () => {
       pitch = 1;
       voice = null;
       onend: (() => void) | null = null;
+      onerror: ((event: { error: string }) => void) | null = null;
+      constructor(text: string) { this.text = text; }
     });
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
@@ -88,22 +93,22 @@ describe('ListeningLadder', () => {
   it('changes the speed hint and noise overlay with the difficulty level', async () => {
     const wrapper = await mountSuspended(ListeningLadder, { props: { exercise: listeningLadderExercise } });
 
-    expect(wrapper.text()).toContain('Slow, clear speech.');
+    expect(wrapper.text()).toContain('0.8× on the next playback');
     expect(wrapper.find('.noise-overlay').exists()).toBe(false);
 
     await wrapper.find('input[type=range]').setValue('5');
 
-    expect(wrapper.text()).toContain('Native-level speed. Good luck!');
+    expect(wrapper.text()).toContain('1.2× on the next playback');
     expect(wrapper.find('.noise-overlay').exists()).toBe(true);
 
     await wrapper.find('input[type=range]').setValue('3');
 
-    expect(wrapper.text()).toContain('Normal learner speed.');
+    expect(wrapper.text()).toContain('1.0× on the next playback');
     expect(wrapper.find('.noise-overlay').exists()).toBe(false);
   });
 
   it('speaks the transcript through speech synthesis', async () => {
-    const wrapper = await mountSuspended(ListeningLadder, { props: { exercise: listeningLadderExercise } });
+    const wrapper = await mountSuspended(ListeningLadder, { props: { exercise: { ...listeningLadderExercise, audioUrl: undefined } } });
 
     await wrapper.findAll('button').find(b => b.text().includes('Play Audio'))!.trigger('click');
 
@@ -113,21 +118,66 @@ describe('ListeningLadder', () => {
     expect(lastUtterance.lang).toBe('nl-NL');
   });
 
-  it('speaks a dialogue line by line', async () => {
-    const wrapper = await mountSuspended(ListeningLadder, { props: { exercise: dialogueExercise } });
-
-    await wrapper.findAll('button').find(b => b.text().includes('Play Audio'))!.trigger('click');
-
-    expect(speakMock).toHaveBeenCalledTimes(1);
-    expect(lastUtterance.text).toBe('Goedemorgen.');
-
-    // Simulate the first line finishing so the next line plays
-    lastUtterance.onend?.();
-    await nextTick();
-
+  it('keeps the replay speed and uses consistent voices across speaker changes', async () => {
+    const ellen = { name: 'Ellen', voiceURI: 'ellen', lang: 'nl-BE' } as SpeechSynthesisVoice;
+    const xander = { name: 'Xander', voiceURI: 'xander', lang: 'nl-NL' } as SpeechSynthesisVoice;
+    getVoicesMock.mockReturnValue([ellen, xander]);
+    const exercise = { ...dialogueExercise, transcript: ' A: Goedemorgen. Ik ben Eva.\n B: Hallo!\nA: Hoe gaat het?' };
+    const wrapper = await mountSuspended(ListeningLadder, { props: { exercise } });
+    vi.useFakeTimers();
+    await wrapper.get('input[type=range]').setValue('3');
+    await wrapper.get('.audio-button').trigger('click');
+    const [opening, introduction] = speakMock.mock.calls.map(([utterance]) => utterance);
+    expect(opening).toMatchObject({ text: 'Goedemorgen.', rate: 1, voice: xander, lang: 'nl-NL' });
+    expect(introduction).toMatchObject({ text: 'Ik ben Eva.', rate: 1, voice: xander });
+    await wrapper.get('input[type=range]').setValue('5');
+    opening.onend();
+    introduction.onend();
+    await vi.advanceTimersByTimeAsync(299);
     expect(speakMock).toHaveBeenCalledTimes(2);
-    expect(lastUtterance.text).toBe('Hallo!');
-    expect(lastUtterance.pitch).toBe(1.2);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(lastUtterance).toMatchObject({ text: 'Hallo!', rate: 1, voice: ellen, lang: 'nl-BE' });
+    lastUtterance.onend();
+    await vi.advanceTimersByTimeAsync(300);
+    expect(lastUtterance).toMatchObject({ text: 'Hoe gaat het?', rate: 1, voice: xander });
+    wrapper.unmount();
+  });
+
+  it('cancels a pending speaker turn when playback is stopped and restarted', async () => {
+    const wrapper = await mountSuspended(ListeningLadder, { props: { exercise: dialogueExercise } });
+    vi.useFakeTimers();
+    const button = wrapper.get('.audio-button');
+    await button.trigger('click');
+    lastUtterance.onend();
+    expect(button.text()).toContain('Stop Audio');
+    await button.trigger('click');
+    await button.trigger('click');
+    await vi.advanceTimersByTimeAsync(300);
+    expect(speakMock).toHaveBeenCalledTimes(2);
+    expect(lastUtterance.text).toBe('Goedemorgen.');
+    lastUtterance.onend();
+    await vi.advanceTimersByTimeAsync(300);
+    expect(lastUtterance).toMatchObject({ text: 'Hallo!', pitch: 1.12 });
+    wrapper.unmount();
+  });
+
+  it('returns to Play Audio and shows a fallback prompt after a speech error', async () => {
+    const wrapper = await mountSuspended(ListeningLadder, { props: { exercise: dialogueExercise } });
+    const button = wrapper.get('.audio-button');
+    await button.trigger('click');
+    lastUtterance.onerror({ error: 'language-unavailable' });
+    await wrapper.vm.$nextTick();
+    expect(button.text()).toContain('Play Audio');
+    expect(wrapper.get('[role=status]').text()).toContain('Dutch audio is unavailable');
+    wrapper.unmount();
+  });
+
+  it('shows the transcript fallback if the browser only lists non-Dutch voices', async () => {
+    getVoicesMock.mockReturnValue([{ name: 'Samantha', voiceURI: 'samantha', lang: 'en-US' } as SpeechSynthesisVoice]);
+    const wrapper = await mountSuspended(ListeningLadder, { props: { exercise: dialogueExercise } });
+    await wrapper.get('.audio-button').trigger('click');
+    expect(speakMock).not.toHaveBeenCalled();
+    expect(wrapper.get('[role=status]').text()).toContain('show the transcript');
   });
 
   it('emits submit with the selected comprehension option', async () => {

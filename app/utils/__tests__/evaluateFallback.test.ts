@@ -103,7 +103,7 @@ describe('evaluateFallback', () => {
     });
 
     it('flags a wrong fixed preposition regime', () => {
-      const fb = evaluateFallback(makeInput(makeExercise(), 'ik twijfel over zijn eerlijkheid'));
+      const fb = evaluateFallback(makeInput(makeExercise(), 'ik twijfel in zijn eerlijkheid'));
       expect(fb.outcome).toBe('acceptable');
       expect(fb.message).toContain('twijfelen');
     });

@@ -118,7 +118,7 @@ export function evaluateCoreDrills(input: EvaluationInput): Feedback | undefined
   }
 
   // Reframing-Drill Evaluation
-  if (exercise.kind === 'reframing-drill' && exercise.reframingData) {
+  if (exercise.kind === 'reframing-drill' && exercise.reframingData && !exercise.answerCheck) {
     const softeners = exercise.reframingData.softeningElements || [];
     const usedSofteners = softeners.filter(s => normalized.includes(s.toLowerCase()));
 

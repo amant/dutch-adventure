@@ -1,6 +1,7 @@
 import type { Feedback } from '~/types/learning';
 import type { EvaluationInput } from './evaluateExercise';
 import * as helpers from './evaluationHelpers';
+import { inferenceOptions } from './inferenceOptions';
 import { isValidListeningCloze } from './listeningCloze';
 
 export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undefined {
@@ -19,6 +20,17 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
       message: matches ? 'The transcript matches the reference.' : normalized
         ? 'The transcript differs from the reference.' : 'No words were captured in the transcript.',
       explanation: 'This compares words, not pronunciation or rhythm. Replay the reference and listen for stress, pace, and pauses.',
+    };
+  }
+
+  if (exercise.kind === 'inference-challenge') {
+    const choice = inferenceOptions(exercise).find(option => normalizeAnswer(option.text) === normalized);
+    if (!choice?.isCorrect) {
+      return { ...base, outcome: 'retry', message: choice?.explanation || 'Look again for the detail supporting this interpretation.' };
+    }
+    return {
+      ...base, outcome: 'correct', message: choice.explanation || 'That interpretation fits the situation.',
+      evidence: { skills: ['reading', 'meaning'] },
     };
   }
 
@@ -104,35 +116,28 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
   }
 
 
-  // Mediation check
-  if (exercise.kind === 'mediation' && exercise.mediationPoints) {
-    const achievedPoints = exercise.mediationPoints.filter(point =>
-      point.keywords.some(k => normalized.includes(k.toLowerCase())),
-    );
+  if (exercise.kind === 'mediation') {
+    if (!normalized) return { ...base, outcome: 'retry', message: 'Explain the notice to your listener.' };
+    const nearMiss = Object.entries(exercise.answerCheck?.nearMisses || {})
+      .find(([answer]) => normalizeAnswer(answer) === normalized);
+    if (nearMiss) return { ...base, outcome: 'retry', message: nearMiss[1] };
+    return {
+      ...base,
+      outcome: 'acceptable',
+      selfCheck: true,
+      message: 'Compare your explanation with the notice.',
+      explanation: exercise.explanation || exercise.mediationPoints?.map(point => point.label).join('. '),
+    };
+  }
 
-    if (achievedPoints.length === exercise.mediationPoints.length) {
-      return {
-        ...base,
-        outcome: 'correct',
-        message: 'Excellent mediation! You captured all the key information accurately.',
-        mediationPointsAchieved: achievedPoints.map(p => p.id),
-        changeModifier: (base.changeModifier || 0) + 5,
-      };
-    } else if (achievedPoints.length > 0) {
-      return {
-        ...base,
-        outcome: 'acceptable',
-        message: `Good start, but you missed some points: ${exercise.mediationPoints.filter(p => !achievedPoints.find(ap => ap.id === p.id)).map(p => p.label).join(', ')}.`,
-        mediationPointsAchieved: achievedPoints.map(p => p.id),
-        changeModifier: (base.changeModifier || 0) + 2,
-      };
-    } else {
-      return {
-        ...base,
-        outcome: 'retry',
-        message: 'You need to include the key points from the source material in your Dutch explanation.',
-      };
-    }
+  const comprehensionOptions = exercise.kind === 'reading' ? exercise.readingOptions
+    : exercise.kind === 'listening' ? exercise.listeningOptions : undefined;
+  if (comprehensionOptions?.length) {
+    const reading = exercise.kind === 'reading';
+    const selected = comprehensionOptions.find(option => normalizeAnswer(option.text) === normalized);
+    return selected?.isCorrect
+      ? { ...base, outcome: 'correct', message: reading ? 'That matches the passage.' : 'That matches the recording.', evidence: { skills: [reading ? 'reading' : 'listening', 'meaning'] } }
+      : { ...base, outcome: 'retry', message: exercise.explanation || (reading ? 'Read the relevant sentence again.' : 'Listen again for the detail in the question.') };
   }
 
   // Correction Challenge check
@@ -167,6 +172,8 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
       return { ...base, outcome: 'retry', message: `Oops! You used a forbidden word: '${forbidden}'. Try to explain it without that word.` };
     }
 
+    if (exercise.answerCheck) return undefined;
+
     const missingKeywords = exercise.circumlocutionData.requiredKeywords.filter(kw => !normalized.includes(kw.toLowerCase()));
 
     if (missingKeywords.length > 0) {
@@ -196,7 +203,7 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
   }
 
   // Nuance Drill Evaluation
-  if (exercise.kind === 'nuance-drill') {
+  if (exercise.kind === 'nuance-drill' && !exercise.answerCheck) {
     const particles = ['even', 'hoor', 'maar', 'toch', 'nou', 'eens', 'misschien', 'eigenlijk'];
     const usedParticles = particles.filter(p => normalized.includes(p));
 
@@ -237,35 +244,6 @@ export function evaluateGuidedExercise(input: EvaluationInput): Feedback | undef
       };
     }
     return { ...base, outcome: 'retry', message: 'Not quite the most natural word. Try another option!' };
-  }
-
-  // Understatement Drill Evaluation
-  if (exercise.kind === 'understatement-drill') {
-    const positiveWords = ['geweldig', 'super', 'fantastisch', 'mooi', 'goed', 'leuk'];
-    const hasPositive = positiveWords.some(w => normalized.includes(w));
-
-    const understatements = ['niet verkeerd', 'niet slecht', 'valt wel mee', 'best wel', 'aardig'];
-    const hasUnderstatement = understatements.some(u => normalized.includes(u));
-
-    if (hasPositive && !hasUnderstatement) {
-      return {
-        ...base,
-        outcome: 'retry',
-        message: 'A bit too direct! Can you express this in a more typically Dutch, understated way?',
-        explanation: 'Try using \'niet verkeerd\' or \'valt wel mee\' to sound more native.',
-      };
-    }
-
-    if (hasUnderstatement) {
-      return {
-        ...base,
-        outcome: 'correct',
-        message: 'Exactly! That\'s the Dutch way. Subtle and understated.',
-        changeModifier: (base.changeModifier || 0) + 3,
-        pragmaticScore: 90,
-        pragmaticFeedback: 'Dutch speakers often prefer \'not bad\' over \'amazing\'. You nailed the cultural nuance!',
-      };
-    }
   }
 
   // Cohesion Drill Evaluation

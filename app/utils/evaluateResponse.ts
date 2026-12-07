@@ -9,6 +9,7 @@ export interface EvaluationContext {
   timeLeft?: number;
   isSpeaking?: boolean;
   isShadowing?: boolean;
+  usedTranscript?: boolean;
   overrideRegister?: 'formal' | 'informal';
   morphingStepIndex?: number;
   clozeAnswers?: string[];
@@ -17,7 +18,12 @@ export interface EvaluationContext {
 export function evaluateResponse(exercise: Exercise, answer: string, context?: EvaluationContext): Feedback {
   const normalized = normalizeAnswer(answer);
   const feedback = evaluateExercise(exercise, normalized, context);
-  if (feedback.selfCheck || exercise.answerCheck) return feedback;
+  if (context?.usedTranscript && (exercise.kind === 'listening' || exercise.kind === 'listening-cloze')) {
+    delete feedback.evidence;
+    if (feedback.outcome === 'correct') feedback.message = 'Correct with transcript support.';
+    return feedback;
+  }
+  if (feedback.selfCheck || exercise.answerCheck || exercise.kind === 'listening') return feedback;
 
   // Add Pragmatic Analysis for correct/acceptable answers
   if (feedback.outcome !== 'retry') {

@@ -403,6 +403,17 @@ export function evaluateGrammarDrills(input: EvaluationInput): Feedback | undefi
     const target = normalizeAnswer(exercise.target || '');
     const accepted = [target, ...(exercise.acceptedAnswers ?? [])].filter(Boolean).map(normalizeAnswer) as string[];
 
+    if (accepted.includes(normalized)) {
+      if (!base.skills.includes('production')) base.skills.push('production');
+      if (!base.skills.includes('grammar')) base.skills.push('grammar');
+      return {
+        ...base,
+        outcome: 'correct',
+        message: 'Uitstekend! Your causal/consecutive sentence is syntactically accurate and logically coherent.',
+        changeModifier: (base.changeModifier || 0) + 20,
+      };
+    }
+
     const causError = checkCausalityError(normalized, exercise.causalityData.relationType);
     if (causError.found) {
       return {
@@ -414,17 +425,6 @@ export function evaluateGrammarDrills(input: EvaluationInput): Feedback | undefi
           natural: exercise.target || '',
           explanation: 'Causal, consecutive, and purpose structures (doordat, aangezien, te wijten aan, te danken aan, waardoor, dermate... dat, opdat, teneinde... te) require precise connectors and subclause word order.',
         },
-      };
-    }
-
-    if (accepted.includes(normalized)) {
-      if (!base.skills.includes('production')) base.skills.push('production');
-      if (!base.skills.includes('grammar')) base.skills.push('grammar');
-      return {
-        ...base,
-        outcome: 'correct',
-        message: 'Uitstekend! Your causal/consecutive sentence is syntactically accurate and logically coherent.',
-        changeModifier: (base.changeModifier || 0) + 20,
       };
     }
 

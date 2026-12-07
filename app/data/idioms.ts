@@ -4,7 +4,8 @@ export interface Idiom {
   meaning: string;
   example: string;
   level: 'B1' | 'B2';
-  category: 'work' | 'social' | 'general';
+  category: 'work' | 'social' | 'general' | 'football' | 'maritime';
+  practiceChapter?: string;
 }
 
 export const idioms: Idiom[] = [
@@ -18,6 +19,7 @@ export const idioms: Idiom[] = [
   },
   {
     phrase: 'Met de deur in huis vallen',
+    practiceChapter: 'linguistic-register',
     literal: 'To fall with the door into the house',
     meaning: 'To get straight to the point without any small talk.',
     example: 'Ik zal maar meteen met de deur in huis vallen: we moeten je contract beëindigen.',
@@ -71,5 +73,97 @@ export const idioms: Idiom[] = [
     example: 'We stuurden haar een kaartje om haar een hart onder de riem te steken.',
     level: 'B2',
     category: 'social',
+  },
+  {
+    phrase: "alle hens aan dek",
+    literal: "All hands on deck",
+    meaning: "Everyone is needed to help.",
+    example: "Door de storing is het alle hens aan dek.",
+    level: "B2",
+    category: "maritime",
+  },
+  {
+    phrase: "het roer omgooien",
+    literal: "Turn the helm around",
+    meaning: "Change course or approach.",
+    example: "De winkel verliest klanten. We moeten het roer omgooien.",
+    level: "B2",
+    category: "maritime",
+    practiceChapter: "piraten-en-maritieme-zeevaart",
+  },
+  {
+    phrase: "kapers op de kust",
+    literal: "Privateers off the coast",
+    meaning: "Rivals are after the same opportunity.",
+    example: "We zijn niet de enige kandidaat. Er zijn kapers op de kust.",
+    level: "B2",
+    category: "maritime",
+    practiceChapter: "piraten-en-maritieme-zeevaart",
+  },
+  {
+    phrase: "schoon schip maken",
+    literal: "Clean the ship",
+    meaning: "Resolve problems and make a fresh start.",
+    example: "Na de ruzie wil de ploeg schoon schip maken.",
+    level: "B2",
+    category: "maritime",
+  },
+  {
+    phrase: "overstag gaan",
+    literal: "Go about (change tack)",
+    meaning: "Change your position or agree after hesitation.",
+    example: "Na het laatste aanbod ging de verhuurder overstag.",
+    level: "B2",
+    category: "maritime",
+  },
+  {
+    phrase: "bakzeil halen",
+    literal: "Back the sail",
+    meaning: "Back down from a demand or position.",
+    example: "Toen de cijfers bekend werden, moest de directeur bakzeil halen.",
+    level: "B2",
+    category: "maritime",
+  },
+  {
+    phrase: "elk nadeel heb z'n voordeel",
+    literal: "Every disadvantage has its advantage",
+    meaning: "A setback can bring an opportunity.",
+    example: "Onze spits is ziek, maar nu krijgt een jonge speler een kans. Elk nadeel heb z’n voordeel.",
+    level: "B2",
+    category: "football",
+    practiceChapter: "totaalvoetbal-en-johan-cruijff",
+  },
+  {
+    phrase: "als wij de bal hebben kunnen zij niet scoren",
+    literal: "If we have the ball they cannot score",
+    meaning: "Possession limits the chances available to the opponents.",
+    example: "De trainer wil rustig opbouwen. Als wij de bal hebben, kunnen zij niet scoren.",
+    level: "B2",
+    category: "football",
+  },
+  {
+    phrase: "je gaat het pas zien als je het doorhebt",
+    literal: "You only start seeing it once you understand it",
+    meaning: "Understanding a pattern helps you notice it.",
+    example: "Kijk naar de speler zonder bal. Je gaat het pas zien als je het doorhebt.",
+    level: "B2",
+    category: "football",
+  },
+  {
+    phrase: "simpel voetballen",
+    literal: "Play simple football",
+    meaning: "Keep the play straightforward.",
+    example: "Een korte pass is genoeg. Blijf simpel voetballen.",
+    level: "B2",
+    category: "football",
+  },
+  {
+    phrase: "de bal het werk laten doen",
+    literal: "Let the ball do the work",
+    meaning: "Pass to move the ball efficiently.",
+    example: "We hoeven niet allemaal te sprinten. Laten we de bal het werk laten doen.",
+    level: "B2",
+    category: "football",
+    practiceChapter: "totaalvoetbal-en-johan-cruijff",
   },
 ];

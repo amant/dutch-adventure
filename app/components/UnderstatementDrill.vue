@@ -44,7 +44,7 @@ function handleVoiceResult(text: string) {
         </p>
         <div class="divider" />
         <p class="instruction">
-          Dutch people often avoid extreme praise. How would you express this in a typically Dutch, understated way?
+          Give a restrained compliment that fits this conversation.
         </p>
       </div>
 
@@ -87,7 +87,7 @@ function handleVoiceResult(text: string) {
       >
         <div class="outcome-header">
           <div class="outcome-badge">
-            {{ feedback.outcome }}
+            {{ feedback.selfCheck ? 'Self-check' : feedback.outcome }}
           </div>
           <div
             v-if="feedback.pragmaticScore"
@@ -126,6 +126,7 @@ function handleVoiceResult(text: string) {
         </div>
 
         <button
+          v-if="feedback.outcome !== 'retry'"
           class="button primary mt-6"
           @click="$emit('next')"
         >

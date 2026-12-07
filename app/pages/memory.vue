@@ -1,9 +1,24 @@
 <script setup lang="ts">
+import { parallelPractice } from '~/data/parallelPractice';
+import type { Chapter, PersistedSession } from '~/types/learning';
 import { useLearnerMemory } from '~/composables/useLearnerMemory';
 import type { ConceptState, Exercise } from '~/types/learning';
 
 const { memory, hydrate } = useLearnerMemory();
-onMounted(hydrate);
+const dueScenarios = ref<Chapter[]>([]);
+onMounted(() => {
+  hydrate();
+  const savedSession = (slug: string): PersistedSession | undefined => {
+    try { return JSON.parse(localStorage.getItem(`dutch-adventure-session-${slug}`) || 'null'); }
+    catch { return undefined; }
+  };
+  dueScenarios.value = parallelPractice.filter(scenario => {
+    const original = savedSession(scenario.reviewOf!);
+    if (!original?.completed || savedSession(scenario.slug)?.completed) return false;
+    const date = original.completedAt || original.attempts?.at(-1)?.createdAt;
+    return !date || Date.now() - Date.parse(date) >= 3 * 86_400_000;
+  });
+});
 
 const now = new Date();
 
@@ -99,6 +114,12 @@ const startStage6 = (candidate: typeof stage6Candidates.value[0]) => {
           STAGE 6
         </div>
         <h3>Delayed Retrieval</h3>
+        <div v-if="dueScenarios.length">
+          <h4>Apply it in a new situation</h4>
+          <p v-for="scenario in dueScenarios" :key="scenario.slug">
+            <NuxtLink :to="`/chapter/${scenario.slug}`">{{ scenario.level }} · {{ scenario.title }}</NuxtLink>
+          </p>
+        </div>
         <p class="card-intro">
           These are personal expressions you produced a few days ago on previous voyages. Can you still retrieve them spontaneously without hints?
         </p>

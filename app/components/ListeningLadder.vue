@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Exercise, Feedback } from '~/types/learning';
+import { useDutchSpeech } from '~/composables/useDutchSpeech';
 import { useLearnerMemory } from '~/composables/useLearnerMemory';
 import VoiceInput from './VoiceInput.vue';
 
@@ -12,6 +13,14 @@ const emit = defineEmits(['submit', 'next', 'retry']);
 
 const { recordExposure } = useLearnerMemory();
 const showTranscript = ref(false);
+const usedTranscript = ref(false);
+const audio = ref<HTMLAudioElement>();
+const supportContext = () => usedTranscript.value ? { usedTranscript: true } : {};
+function submitListening(details?: { answer?: string; clozeAnswers?: string[] }) {
+  hasAttempted.value = true;
+  if (details || usedTranscript.value) emit('submit', { ...details, ...supportContext() });
+  else emit('submit');
+}
 const response = defineModel<string>();
 const selectedOption = ref<number | null>(null);
 const hasAttempted = ref(false);
@@ -77,83 +86,68 @@ const showHint = (token: any) => {
   }
 };
 
-const difficulty = ref(1); // 1 to 5
-const rate = computed(() => {
-  // Speed decreases as difficulty increases
-  // Level 1: 0.9 (Normal-ish)
-  // Level 5: 1.4 (Fast/Colloquial) or 0.7 (Slow)?
-  // Wait, Level 1 should be slow, Level 4-5 should be fast.
-  return 0.6 + (difficulty.value * 0.2);
+const difficulty = ref(1);
+const rate = computed(() => (7 + difficulty.value) / 10);
+const { speak: speakDutch, stop: stopSpeech, isSpeaking } = useDutchSpeech();
+const isPlayingRecording = ref(false);
+const audioError = ref(false);
+const isPlaying = computed(() => isPlayingRecording.value || isSpeaking.value);
+let playbackId = 0;
+
+onMounted(initCloze);
+onBeforeUnmount(() => {
+  playbackId += 1;
+  audio.value?.pause();
 });
 
-const voices = ref<SpeechSynthesisVoice[]>([]);
-const loadVoices = () => {
-  voices.value = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('nl'));
-};
+function stopPlayback() {
+  playbackId += 1;
+  audio.value?.pause();
+  isPlayingRecording.value = false;
+  if (isSpeaking.value) stopSpeech();
+}
 
-onMounted(() => {
-  loadVoices();
-  initCloze();
-  if (window.speechSynthesis.onvoiceschanged !== undefined) {
-    window.speechSynthesis.onvoiceschanged = loadVoices;
+function showAudioError() {
+  audioError.value = true;
+}
+
+async function togglePlayback() {
+  if (isPlaying.value) {
+    stopPlayback();
+    return;
   }
-});
-
-const speak = async () => {
-  if (!window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-
-  const text = props.exercise.transcript || props.exercise.target || '';
-
-  // Check if it's a dialogue
-  if (text.includes('A:') && text.includes('B:')) {
-    const lines = text.split('\n').filter(l => l.trim());
-    for (const line of lines) {
-      const msg = new SpeechSynthesisUtterance();
-      const content = line.replace(/^[AB]:\s*/, '').trim();
-      msg.text = content;
-      msg.lang = 'nl-NL';
-      msg.rate = rate.value;
-
-      // Try to switch voices or pitch
-      if (line.startsWith('A:')) {
-        msg.voice = voices.value[0] || null;
-        msg.pitch = 1;
-      } else {
-        msg.voice = voices.value[1] || voices.value[0] || null;
-        msg.pitch = voices.value[1] ? 1 : 1.2; // Higher pitch if same voice
-      }
-
-      window.speechSynthesis.speak(msg);
-
-      // Wait for the line to finish before next one
-      await new Promise((resolve) => {
-        msg.onend = resolve;
-      });
+  audioError.value = false;
+  const id = ++playbackId;
+  const speed = rate.value;
+  const recording = audio.value;
+  if (recording) {
+    recording.currentTime = 0;
+    recording.playbackRate = speed;
+    isPlayingRecording.value = true;
+    try {
+      await recording.play();
+      return;
+    } catch {
+      if (id !== playbackId) return;
+      isPlayingRecording.value = false;
     }
-  } else {
-    const msg = new SpeechSynthesisUtterance();
-    msg.text = text;
-    msg.lang = 'nl-NL';
-    msg.rate = rate.value;
-    msg.voice = voices.value[0] || null;
-    window.speechSynthesis.speak(msg);
   }
-};
+  speakDutch(props.exercise.transcript || props.exercise.target || '', {
+    rate: speed,
+    dialogue: true,
+    onError: showAudioError,
+  });
+}
 
-const speakWord = (word: string) => {
-  if (!window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  const msg = new SpeechSynthesisUtterance();
-  msg.text = word.replace(/[.,!?;:()]/g, '').trim();
-  msg.lang = 'nl-NL';
-  msg.rate = 0.8; // A bit slower for individual words
-  msg.voice = voices.value[0] || null;
-  window.speechSynthesis.speak(msg);
-};
+function speakWord(word: string) {
+  stopPlayback();
+  audioError.value = false;
+  speakDutch(word.replace(/[.,!?;:()]/g, '').trim(), { rate: 0.8, onError: showAudioError });
+}
 
 const toggleTranscript = () => {
   showTranscript.value = !showTranscript.value;
+  if (showTranscript.value) usedTranscript.value = true;
 };
 </script>
 
@@ -162,10 +156,11 @@ const toggleTranscript = () => {
     class="listening-ladder"
     :class="`difficulty-${difficulty}`"
   >
+    <audio v-if="exercise.audioUrl" ref="audio" :src="exercise.audioUrl" preload="none" @ended="isPlayingRecording = false" />
     <div class="audio-control">
       <div class="ladder-controls">
         <label>
-          <span class="eyebrow">Listening Level</span>
+          <span class="eyebrow">Playback speed</span>
           <input
             v-model.number="difficulty"
             type="range"
@@ -183,14 +178,13 @@ const toggleTranscript = () => {
 
       <button
         class="button audio-button"
-        @click="speak"
+        @click="togglePlayback"
       >
-        <span class="icon">🔊</span> Play Audio
+        <span class="icon" aria-hidden="true">🔊</span> {{ isPlaying ? 'Stop Audio' : 'Play Audio' }}
       </button>
-      <p class="muted">
-        <span v-if="difficulty === 1">Slow, clear speech.</span>
-        <span v-else-if="difficulty < 4">Normal learner speed.</span>
-        <span v-else>Native-level speed. Good luck!</span>
+      <p class="muted">{{ rate.toFixed(1) }}× on the next playback</p>
+      <p v-if="audioError" class="muted" role="status">
+        Dutch audio is unavailable in this browser. You can try again or show the transcript.
       </p>
     </div>
 
@@ -217,23 +211,23 @@ const toggleTranscript = () => {
             class="option-button"
             :class="{
               selected: selectedOption === idx,
-              correct: hasAttempted && opt.isCorrect,
-              wrong: hasAttempted && selectedOption === idx && !opt.isCorrect,
+              correct: feedback?.outcome === 'correct' && opt.isCorrect,
+              wrong: feedback?.outcome === 'retry' && selectedOption === idx && !opt.isCorrect,
             }"
-            :disabled="hasAttempted && feedback?.outcome !== 'retry'"
+            :disabled="!!feedback && feedback.outcome !== 'retry'"
             @click="selectedOption = idx"
           >
             {{ opt.text }}
           </button>
         </div>
         <div
-          v-if="!hasAttempted || (feedback && feedback.outcome === 'retry')"
+          v-if="!feedback || feedback.outcome === 'retry'"
           class="actions"
         >
           <button
             class="button"
             :disabled="selectedOption === null"
-            @click="hasAttempted = true; selectedOption !== null && exercise.listeningOptions && emit('submit', { answer: exercise.listeningOptions[selectedOption]?.text || '' })"
+            @click="selectedOption !== null && exercise.listeningOptions && submitListening({ answer: exercise.listeningOptions[selectedOption]?.text || '' })"
           >
             Check Answer
           </button>
@@ -274,7 +268,7 @@ const toggleTranscript = () => {
       >
         <button
           class="button"
-          @click="emit('submit', { clozeAnswers: clozeAnswers })"
+          @click="submitListening({ clozeAnswers })"
         >
           Check Transcription
         </button>
@@ -284,7 +278,7 @@ const toggleTranscript = () => {
     <form
       v-else-if="!feedback"
       class="input-area"
-      @submit.prevent="emit('submit')"
+      @submit.prevent="submitListening()"
     >
       <textarea
         v-model="response"
@@ -299,15 +293,12 @@ const toggleTranscript = () => {
         >
           Check answer
         </button>
-        <button
-          type="button"
-          class="button secondary"
-          @click="toggleTranscript"
-        >
-          {{ showTranscript ? 'Hide' : 'Show' }} Transcript
-        </button>
       </div>
     </form>
+
+    <button type="button" class="button secondary" @click="toggleTranscript">
+      {{ showTranscript ? 'Hide' : 'Show' }} Transcript{{ !hasAttempted ? ' · supported practice' : '' }}
+    </button>
 
     <div
       v-if="showTranscript || (hasAttempted && feedback?.outcome === 'correct')"

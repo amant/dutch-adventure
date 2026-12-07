@@ -12,11 +12,6 @@ const response = defineModel<string>();
 
 const achievedPointIds = computed(() => props.feedback?.mediationPointsAchieved || []);
 
-const isPointAchieved = (point: any) => {
-  if (achievedPointIds.value.includes(point.id)) return true;
-  if (!response.value) return false;
-  return point.keywords.some((k: string) => response.value?.toLowerCase().includes(k.toLowerCase()));
-};
 </script>
 
 <template>
@@ -56,9 +51,9 @@ const isPointAchieved = (point: any) => {
           v-for="point in exercise.mediationPoints"
           :key="point.id"
           class="point-item"
-          :class="{ achieved: isPointAchieved(point) }"
+          :class="{ achieved: achievedPointIds.includes(point.id) }"
         >
-          <span class="status">{{ isPointAchieved(point) ? '✓' : '○' }}</span>
+          <span class="status">{{ achievedPointIds.includes(point.id) ? '✓' : '○' }}</span>
           {{ point.label }}
         </div>
       </div>

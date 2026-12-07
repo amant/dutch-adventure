@@ -523,7 +523,7 @@ export const capstoneExercise: Exercise = {
   prompt: 'Los de situatie op als professional.',
   minimumLength: 8,
   missionGoals: [
-    { id: 'g1', label: 'Stel een vraag', keywords: ['vraag'] },
+    { id: 'g1', label: 'Stel een vraag', acceptedAnswers: ['Hoe laat begint de les?'], keywords: ['vraag'] },
   ],
 };
 

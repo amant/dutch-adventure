@@ -46,6 +46,7 @@ function handleVoiceResult(text: string) {
 
 function handleSubmit() {
   if (!response.value) return;
+  conversationHistory.value.push({ role: 'user', text: response.value });
   checkConnectors(response.value);
   emit('submit', {
     isSpeaking: isSpeaking.value,
@@ -78,7 +79,7 @@ watch(() => props.feedback, (f) => {
     stressLevel.value = Math.max(0, stressLevel.value - 10);
 
     const personality = props.exercise.aiPersonality;
-    let aiText = props.exercise.simulatorResponse || 'Heel goed! Dat begrijp ik.';
+    let aiText = props.exercise.simulatorResponse || 'Wil je daar nog iets aan toevoegen?';
 
     if (stressLevel.value > 60) {
       aiText = 'Kunt u nu eindelijk antwoord geven? Ik heb haast!';
@@ -108,8 +109,8 @@ watch(() => props.feedback, (f) => {
 });
 
 const allGoalsMet = computed(() => {
-  if (!props.exercise.missionGoals?.length) return true;
-  return props.exercise.missionGoals.every(g => achievedGoalIds.value.has(g.id));
+  const checked = props.exercise.missionGoals?.filter(goal => goal.acceptedAnswers?.length) || [];
+  return checked.length > 0 && checked.every(goal => achievedGoalIds.value.has(goal.id));
 });
 </script>
 
@@ -131,7 +132,7 @@ const allGoalsMet = computed(() => {
             :class="{ achieved: achievedGoalIds.has(goal.id) }"
           >
             <span class="status">{{ achievedGoalIds.has(goal.id) ? '✓' : '○' }}</span>
-            <span class="goal-label">{{ goal.label }}</span>
+            <span class="goal-label">{{ goal.label }}{{ goal.acceptedAnswers?.length ? '' : ' (self-check)' }}</span>
           </div>
         </div>
       </div>
@@ -205,8 +206,8 @@ const allGoalsMet = computed(() => {
       class="mission-success"
     >
       <div class="success-content">
-        <h3>Mission Successful! 🎯</h3>
-        <p>You met all the objectives for this conversation.</p>
+        <h3>Checked goals matched</h3>
+        <p>Review any self-check goals before continuing.</p>
         <button
           class="button"
           @click="emit('next')"

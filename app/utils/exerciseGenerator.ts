@@ -29,7 +29,7 @@ const contextDictionary: Record<string, { target: string; prompt: string; explan
   'overtuigen': { prompt: 'I want to convince you.', target: 'Ik wil je overtuigen.', explanation: 'Overtuigen means to convince.' },
   'pronominal-adverbs': { prompt: 'I am thinking about it.', target: 'Ik denk eraan.', explanation: 'Merge "er" + "aan" for "about it".' },
   'ermee': { prompt: 'I am working with it.', target: 'Ik ben ermee bezig.', explanation: 'Met + het becomes ermee.' },
-  'daarom': { prompt: 'That is why I am here.', target: 'Daarom ben ik hier.', explanation: 'Om + dat becomes daarom.' },
+  'daarom': { prompt: 'That is why I am here.', target: 'Daarom ben ik hier.', explanation: 'Omdat introduces a reason: omdat het regent. Daarom introduces a result: Het regent. Daarom blijf ik thuis.' },
   'nominalisation': { prompt: 'The prices are rising.', target: 'De stijging van de prijzen.', explanation: 'Transform the verb "stijgen" into the noun "stijging".' },
   'toename': { prompt: 'The number of people is increasing.', target: 'De toename van het aantal mensen.', explanation: 'Toename means increase.' },
   'uitbreiding': { prompt: 'The company is expanding.', target: 'De uitbreiding van het bedrijf.', explanation: 'Uitbreiding means expansion.' },

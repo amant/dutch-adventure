@@ -1,6 +1,59 @@
 # Dutch course quality audit
 
-## Scope and evidence
+## Implementation update · 7 December 2026
+
+The repaired course contains 74 chapters, 564 chapter exercises and 10 articles. The table counts graded listening comprehension tasks with an authored answer or choice. It excludes shadowing and cloze transcription.
+
+| Level | Chapters | Chapter exercises | Listening comprehension tasks |
+| --- | ---: | ---: | ---: |
+| A1 | 7 | 60 | 8 |
+| A2 | 7 | 59 | 8 |
+| B1 | 9 | 69 | 6 |
+| B2 | 51 | 376 | 10 |
+
+Mission progress uses explicitly accepted responses for individual goals. Other goals are labelled for self-check. For example, proposing to finish the project next week matches the timeline goal in `work-mission-1`. Negating the same timeline earns no goal credit. Independent capstone replies include models for comparison after submission.
+
+`work-2` and `news-sum-1` now accept typed Dutch answers and explain specific meaning-changing mistakes. Transcript-assisted answers receive feedback without listening mastery. The two B2 reading questions use reading controls. The introduction links to `a1-collegas`, and the B2 news discussion and article both cover residents’ concerns about rent and the cooperative’s expected energy savings.
+
+The expression library includes all eleven maritime and football expressions flagged below. Each entry gives an example and either links to a practice chapter or identifies its reference-only status. In `nieuws-lezen`, learners distinguish a proposal from a decision and retrieve *besluit*. In `professionele-precisie`, they supply *besluitvorming* for a team’s decision-making process.
+
+### NT2 editorial review · 7 December 2026
+
+Codex reviewed the published scripts, prompts, model replies, answer sets and transfer tasks against the NT2 brief. Level judgments below describe the intended classroom use. Independent teacher validation, learner trials and an assessment of the device’s spoken delivery fall outside this editorial review.
+
+| Level and register | Items and editorial decision | Example for grading or self-check |
+| --- | --- | --- |
+| A1, new colleagues | Retain the short turns in `intro-listen-1` and the changed interlocutor in `intro-3`. Accept a job title on its own. In `intro-2`, accept a reply that refers back to the colleague’s city. In `a1-collegas` / `a1-profiel`, specify that learners introduce themselves to their colleague. | “Kok” answers the listening question. “Tom is verpleegkundige” confuses speakers. “Daar woon ik ook” works in the Utrecht exchange. “Ik werk in Utrecht” gives a workplace. Open personal details receive self-check. |
+| A2, informal text and polite service call | In `a2-trein-challenge`, supply an arrival time and model a short text. In `a2-cap-platform`, state that the train is delayed so learners have a reason to reschedule. Retain the change to 15.45 in `a2-cap-slot` and the confirmation in `a2-cap-confirm`. | “Mijn trein is te laat. Ik ben er om 14.20 uur” works as a text. “Kan ik wat later komen?” fits the agent call. In the listening choice, 15.30 is already booked. |
+| B2, workplace and public debate | `work-2` accepts alternative ways to express a weekly frequency. This is a preparatory detail check within a B2 workplace exchange. In `news-sum-1` and `b2-duurzaamheid-challenge`, preserve both the speaker and the degree of certainty. Revised the article to present savings as a forecast. | “Drie dagen in de week” fits the office policy. “Drie dagen per maand” changes the period. “Ze zijn bang voor een huurverhoging” conveys the residents’ concern. “Ze hopen…” reverses their stance. |
+| B2, conversational pragmatics | Revised `under-1` through `under-4`. Contrast a congratulatory tone with hesitation, and give *het valt wel mee* an expectation to respond to. Retain `under-context` and `under-clarify` for interpretation and follow-up. | “Het eten was best lekker” suits the meal. “Het eten was slecht” reverses the appraisal. An unfamiliar reply goes to self-check. |
+| B2, historical explanation and modern workplace use | Revised `mar-reading`, `mar-7` and the linked article. Identify the WIC, the place and the date, then distinguish the company’s gain from the crew’s loss. Keep `b2-kaapvaart-challenge` as a museum caption and `mar-6` as a change of context. | “Er zijn kapers op de kust, dus we moeten het roer omgooien” preserves the causal link. Denying the competition and the need for change gets a targeted retry. |
+| B2, football conversation and formal writing | Revised `cruyff-induction`, `cruyff-info-2`, `cruyff-reading`, `cruyff-speed-1`, `cruyff-6`, `cruyff-8` and `b2-cruijff-challenge`. Explain positional play through a passing triangle. Teach the familiar form of the saying alongside its written register and acknowledge the disputed attribution. | “Ieder nadeel heeft zijn voordeel” fits the report in `cruyff-6`. “Elk nadeel heb zijn voordeel” retains the spoken verb form. The transfer task asks learners to explain where a new teammate should move and why. |
+
+The museum catalogue identifies the 1628 capture at Matanzas and the WIC commander. The club history dates Cruijff’s tenure and the 1992 European Cup and describes Michels’s influence. Van Hanegem’s competing account makes sole attribution of the saying unsuitable for a graded question. [Rijksmuseum catalogue](https://www.rijksmuseum.nl/nl/collectie/object/Verovering-van-de-Zilvervloot-1628--6149bcf078cb9c4d0b4eb0ca12d7d71e) · [FC Barcelona club history](https://www.fcbarcelona.com/en/news/643913/19881996-the-era-of-the-dream-team) · [NOS on the attribution](https://nos.nl/artikel/2223448-van-hanegem-ieder-nadeel-heeft-zijn-voordeel-is-niet-van-cruijff)
+
+### NT2 editorial review of the remaining catalog · 7 December 2026
+
+The second pass covered the other published chapters and articles, including the capstones and follow-up practice. It checked the Dutch in prompts, scripts, examples and model replies, the register required by each situation, whether the text or audio supported the keyed answer, and whether the model completed the transfer task.
+
+| Level | Examples of repairs | Grading or self-check |
+| --- | --- | --- |
+| A1 | Keep the town and the purchase distinct in the day-out reading. Give a learner asking directions a choice of a direct or indirect question. Put the supermarket article challenge at the till and ask for the total. | “Thomas gaat naar Amsterdam en koopt een kaartje voor de trein” earns reading credit. A sandwich is what he eats in town. “Pardon, weet u waar het centraal station is?” works when asking a passer-by. |
+| A2 | Accept a reason before the request in the doctor drill. Give the friend the size of the train delay. Model a polite viewing email that proposes a concrete time within the advertised hours. | “Omdat ik buikpijn heb, wil ik graag een afspraak maken” works. “Omdat ik geen buikpijn heb” reverses the symptom. The rental message can be compared with the listing for water, gas and electricity. |
+| B1 | Ask for Noor’s and Sam’s working preferences and reasons before asking for a proposal. In the municipal article, distinguish the two documents Noor needs from a different tenant’s question. Format the repair confirmation as an email. | Noor saves travel time. Sam misses his colleagues when he works at home. The shared office day is a proposal. Noor’s sister supplies the written permission because Noor will live with her. |
+| B2 | Teach *twijfelen aan* for doubts about reliability and *twijfelen over* for an undecided choice. Describe middle-field and particle placement in context. Make the *daarentegen* drills pair clear contrasts. Keep revenue falling short of a forecast distinct from revenue falling. | “Ik twijfel over een verhuizing in mei” receives self-check without a preposition warning. “Ik twijfel in zijn eerlijkheid” receives a recommendation to use *aan*. For the civic capstone, the model states the trade-off for shopkeepers and gives conditions for the trial. |
+
+The everyday administrative details in the practice articles follow the operator’s guidance on checking in and out and the government’s guidance on proof of residence. The distinction between doubt and indecision follows Team Taaladvies. The middle-field examples allow for changes in focus and context. [NS](https://www.ns.nl/reizen/inchecken-uitchecken/betaalpas) · [Rijksoverheid](https://www.rijksoverheid.nl/themas/overheid-en-democratie/privacy-en-persoonsgegevens/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente) · [Team Taaladvies](https://www.vlaanderen.be/team-taaladvies/taaladviezen/twijfelen-aan-twijfelen-over) · [Algemene Nederlandse Spraakkunst](https://e-ans.ivdnt.org/data/archief/ans2/e-ans/21/04/07/01/body.html)
+
+### Browser listening check
+
+Chrome on macOS initially selected Ellen for speaker A while requesting the `nl-NL` locale. The next speaker started 9 milliseconds after the first ended in the introduction sample. The player now prefers a Netherlands Dutch voice, uses the selected voice’s locale, and pauses for 300 milliseconds at a speaker change. A second Dutch voice is used when available. With a single Dutch voice, speaker B uses a slightly higher pitch.
+
+The playback controls show rates from 0.8× to 1.2×. The selected rate applies to every turn of the next playback. Learners can stop playback, and browser speech errors offer a transcript fallback. Chrome speech events verified the introduction and news dialogues and the platform and volunteer announcements. The traces show the configured voices, text, and turn timing. Individual sounds and intonation still need an audio check by ear.
+
+The remaining inventory, probes and repair list describe the **pre-repair baseline**.
+
+## Baseline scope and evidence
 
 Inventory source: exported `chapters` in `app/data/chapters.ts` and `articles` in `app/data/articles.ts`. The export contains **72 unique chapter slugs** (A1 7, A2 7, B1 8, B2 50), **448 chapter exercises**, and **9 unique article IDs** (A1 2, A2 2, B1 2, B2 3), each with a challenge. All chapter and article IDs were reconciled against the exports. The counts below are verified structurally; content ratings are a code-and-prompt audit, not a teacher rating or a CEFR validation.
 
