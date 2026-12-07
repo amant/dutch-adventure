@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "vue"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "ignorePatterns": [
+    "last_part.ts",
+    ".nuxt/**",
+    ".output/**",
+    "coverage/**"
+  ],
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-useless-escape": "warn"
+  }
+}

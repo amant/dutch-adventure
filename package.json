@@ -13,22 +13,24 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "vue-tsc --noEmit",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint": "oxlint --vue-plugin .",
+    "lint:fix": "oxlint --vue-plugin --fix .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "gsap": "^3.13.0",
-    "nuxt": "^4.5.2",
+    "nuxt": "4.7.1",
     "vue": "^3.5.41",
     "vue-router": "^5.2.0"
   },
   "devDependencies": {
-    "@nuxt/eslint": "^1.17.0",
     "@nuxt/test-utils": "^4.1.0",
     "@vitest/coverage-v8": "^4.1.10",
     "@vue/test-utils": "^2.4.11",
-    "eslint": "^10.8.1",
     "happy-dom": "^20.11.2",
+    "oxfmt": "^0.27.0",
+    "oxlint": "^1.31.0",
     "sass": "^1.89.2",
     "typescript": "^5.8.3",
     "vitest": "^4.1.10",
