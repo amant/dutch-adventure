@@ -3,7 +3,7 @@ import type { EvaluationInput } from './evaluateExercise';
 import * as helpers from './evaluationHelpers';
 
 export function evaluateGrammarDrills(input: EvaluationInput): Feedback | undefined {
-  const { exercise, normalized, context, target, base } = input;
+  const { exercise, normalized, base } = input;
   const { normalizeAnswer, calculateSimilarity, checkRelativePronounError, checkDoubleInfinitiveError, checkConcessionError, checkConcessionDrillError, checkParticipialError, checkConditionalRestrictiveError, checkCausalityError, checkCorrelativeError, checkInfinitiveClauseError, checkSubordinateClauseError } = helpers;
 
   // Relative Clause Drill Evaluation

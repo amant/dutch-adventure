@@ -148,7 +148,7 @@ const allGoalsMet = computed(() => {
       <div
         v-if="currentRegister"
         class="register-indicator"
-        :class="currentRegister"
+        :class="{ formal: currentRegister === 'formal', informal: currentRegister === 'informal' }"
       >
         {{ currentRegister === 'formal' ? 'U (Formal)' : 'Je (Informal)' }}
       </div>
@@ -190,7 +190,7 @@ const allGoalsMet = computed(() => {
         v-for="(msg, idx) in conversationHistory"
         :key="idx"
         class="message"
-        :class="msg.role"
+        :class="{ ai: msg.role === 'ai', user: msg.role === 'user' }"
       >
         <div class="avatar">
           {{ msg.role === 'ai' ? '🤖' : '👤' }}

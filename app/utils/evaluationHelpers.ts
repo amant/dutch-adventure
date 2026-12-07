@@ -435,7 +435,7 @@ export function checkConcessionError(normalized: string): GrammarCheckResult {
 
   // Check 2: 'al' used concessively at the start without verb-first inversion
   // e.g. "al het regent", "al we weinig tijd hebben" (without "ook al")
-  const startsWithAlPronoun = /^al\s+(het|hij|zij|ze|wij|we|ik|je|jij|jullie|u|de|het|een)\s+/i;
+  const startsWithAlPronoun = /^al\s+(het|hij|zij|ze|wij|we|ik|je|jij|jullie|u|de|een)\s+/i;
   if (startsWithAlPronoun.test(normalized.trim()) && !normalized.trim().startsWith('ook al')) {
     return {
       found: true,
@@ -635,7 +635,7 @@ export function checkConditionalRestrictiveError(normalized: string, conditionTy
   }
 
   // Check 2: "op voorwaarde" missing "dat"
-  const opVoorwaardeMissingDat = /\bop\s+voorwaarde\s+(we|wij|ze|zij|ik|je|jij|u|hij|het|men|de|het|ons|onze|deze|dit|[a-z]+)\b/i;
+  const opVoorwaardeMissingDat = /\bop\s+voorwaarde\s+(we|wij|ze|zij|ik|je|jij|u|hij|het|men|de|ons|onze|deze|dit|[a-z]+)\b/i;
   if (opVoorwaardeMissingDat.test(normalized) && !normalized.includes('op voorwaarde dat')) {
     return {
       found: true,
@@ -652,7 +652,7 @@ export function checkConditionalRestrictiveError(normalized: string, conditionTy
   }
 
   // Check 3: "gesteld" or "aangenomen" missing "dat"
-  const gesteldMissingDat = /\b(gesteld|aangenomen)\s+(we|wij|ze|zij|ik|je|jij|u|hij|het|men|de|het|ons|onze|deze|dit)\b/i;
+  const gesteldMissingDat = /\b(gesteld|aangenomen)\s+(we|wij|ze|zij|ik|je|jij|u|hij|het|men|de|ons|onze|deze|dit)\b/i;
   if (gesteldMissingDat.test(normalized) && !normalized.includes('gesteld dat') && !normalized.includes('aangenomen dat')) {
     return {
       found: true,
@@ -971,7 +971,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\brekening\s+houd/i,
-      wrongRegex: /\brekening\s+(?:moeten\s+|kunnen\s+|zullen\s+)?houden?\b(?![^\.\,\;]*\bmet\b)[^\.\,\;]*\b(voor|om|over|aan)\b/i,
+      wrongRegex: /\brekening\s+(?:moeten\s+|kunnen\s+|zullen\s+)?houden?\b(?![^.,;]*\bmet\b)[^.,;]*\b(voor|om|over|aan)\b/i,
       correctPrep: 'met',
       headName: 'rekening houden',
       wrongExample: 'Wij houden rekening voor vertragingen.',
@@ -980,7 +980,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(bestand\s+(?:is|zijn|was|waren|wezen)|bestand)\b/i,
-      wrongRegex: /\bbestand\s+(?:is|zijn|was|waren)?\b(?![^\.\,\;]*\btegen\b)[^\.\,\;]*\b(voor|aan|op)\b/i,
+      wrongRegex: /\bbestand\s+(?:is|zijn|was|waren)?\b(?![^.,;]*\btegen\b)[^.,;]*\b(voor|aan|op)\b/i,
       correctPrep: 'tegen',
       headName: 'bestand zijn',
       wrongExample: 'Dit materiaal is bestand voor hoge temperaturen.',
@@ -989,7 +989,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(neerleggen|neergelegd|leg\s+\w+\s+neer|legt\s+\w+\s+neer)\b/i,
-      wrongRegex: /\b(neerleggen|neergelegd|neer)\b(?![^\.\,\;]*\bbij\b)[^\.\,\;]*\b(aan|op|voor|met)\b/i,
+      wrongRegex: /\b(neerleggen|neergelegd|neer)\b(?![^.,;]*\bbij\b)[^.,;]*\b(aan|op|voor|met)\b/i,
       correctPrep: 'bij',
       headName: 'zich neerleggen',
       wrongExample: 'De werknemers leggen zich neer aan het besluit.',
@@ -998,7 +998,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(bijdragen|bijdraagt|bijgedragen|draag\s+\w+\s+bij|draagt\s+\w+\s+bij)\b/i,
-      wrongRegex: /\b(bijdragen|bijdraagt|bijgedragen)\b(?![^\.\,\;]*\baan\b)[^\.\,\;]*\b(naar|voor|in)\b/i,
+      wrongRegex: /\b(bijdragen|bijdraagt|bijgedragen)\b(?![^.,;]*\baan\b)[^.,;]*\b(naar|voor|in)\b/i,
       correctPrep: 'aan',
       headName: 'bijdragen',
       wrongExample: 'Dit project draagt bij voor onze doelstellingen.',
@@ -1007,7 +1007,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(voldoen|voldoet|voldaan)\b/i,
-      wrongRegex: /\b(voldoen|voldoet|voldaan)\b(?![^\.\,\;]*\baan\b)[^\.\,\;]*\b(in|op|voor|met)\b/i,
+      wrongRegex: /\b(voldoen|voldoet|voldaan)\b(?![^.,;]*\baan\b)[^.,;]*\b(in|op|voor|met)\b/i,
       correctPrep: 'aan',
       headName: 'voldoen',
       wrongExample: 'Het voorstel voldoet voor alle eisen.',
@@ -1016,7 +1016,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(gepaard\s+gaan|gepaard\s+gaat|gepaard\s+ging|gepaard\s+gegaan)\b/i,
-      wrongRegex: /\bgepaard\s+(?:gaat|gaan|ging|gegaan)\b(?![^\.\,\;]*\bmet\b)[^\.\,\;]*\b(in|aan|door|voor)\b/i,
+      wrongRegex: /\bgepaard\s+(?:gaat|gaan|ging|gegaan)\b(?![^.,;]*\bmet\b)[^.,;]*\b(in|aan|door|voor)\b/i,
       correctPrep: 'met',
       headName: 'gepaard gaan',
       wrongExample: 'De verandering gaat gepaard in grote risico\'s.',
@@ -1025,7 +1025,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(inspelen|inspeelt|ingespeeld|speel\s+\w+\s+in|speelt\s+\w+\s+in)\b/i,
-      wrongRegex: /\b(inspelen|inspeelt|ingespeeld)\b(?![^\.\,\;]*\bop\b)[^\.\,\;]*\b(in|aan|naar|voor)\b/i,
+      wrongRegex: /\b(inspelen|inspeelt|ingespeeld)\b(?![^.,;]*\bop\b)[^.,;]*\b(in|aan|naar|voor)\b/i,
       correctPrep: 'op',
       headName: 'inspelen',
       wrongExample: 'Wij moeten inspelen naar de behoeften van de klant.',
@@ -1034,7 +1034,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(voorzien|voorziet|voorziening)\b/i,
-      wrongRegex: /\b(voorzien|voorziet)\b(?![^\.\,\;]*\bin\b)[^\.\,\;]*\b(voor|met|aan)\s+(?:de\s+behoefte|het\s+onderhoud|de\s+kosten)\b/i,
+      wrongRegex: /\b(voorzien|voorziet)\b(?![^.,;]*\bin\b)[^.,;]*\b(voor|met|aan)\s+(?:de\s+behoefte|het\s+onderhoud|de\s+kosten)\b/i,
       correctPrep: 'in',
       headName: 'voorzien',
       wrongExample: 'De subsidie voorziet voor de kosten.',
@@ -1043,7 +1043,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(opgewassen)\b/i,
-      wrongRegex: /\bopgewassen\s+(?:is|zijn|was|waren)?\b(?![^\.\,\;]*\btegen\b)[^\.\,\;]*\b(voor|aan|op)\b/i,
+      wrongRegex: /\bopgewassen\s+(?:is|zijn|was|waren)?\b(?![^.,;]*\btegen\b)[^.,;]*\b(voor|aan|op)\b/i,
       correctPrep: 'tegen',
       headName: 'opgewassen zijn',
       wrongExample: 'Zij zijn niet opgewassen voor deze zware taak.',
@@ -1052,7 +1052,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(behoefte)\b/i,
-      wrongRegex: /\bbehoefte\b(?![^\.\,\;]*\baan\b)[^\.\,\;]*\b(voor|om|naar)\b/i,
+      wrongRegex: /\bbehoefte\b(?![^.,;]*\baan\b)[^.,;]*\b(voor|om|naar)\b/i,
       correctPrep: 'aan',
       headName: 'behoefte',
       wrongExample: 'Er is een grote behoefte voor vernieuwing.',
@@ -1061,7 +1061,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(bezwaar|bezwaren)\b/i,
-      wrongRegex: /\bbezwaar\b(?![^\.\,\;]*\btegen\b)[^\.\,\;]*\b(op|voor|aan)\b/i,
+      wrongRegex: /\bbezwaar\b(?![^.,;]*\btegen\b)[^.,;]*\b(op|voor|aan)\b/i,
       correctPrep: 'tegen',
       headName: 'bezwaar',
       wrongExample: 'Ik heb bezwaar op dit nieuwe beleid.',
@@ -1070,7 +1070,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(verantwoordelijk)\b/i,
-      wrongRegex: /\bverantwoordelijk\b(?![^\.\,\;]*\bvoor\b)[^\.\,\;]*\b(over|aan|van)\b/i,
+      wrongRegex: /\bverantwoordelijk\b(?![^.,;]*\bvoor\b)[^.,;]*\b(over|aan|van)\b/i,
       correctPrep: 'voor',
       headName: 'verantwoordelijk',
       wrongExample: 'Wie is verantwoordelijk over dit project?',
@@ -1079,7 +1079,7 @@ export function checkFixedPrepositionRegimeError(
     },
     {
       headRegex: /\b(bemoeien|bemoeit|bemoeid|bemoei)\b/i,
-      wrongRegex: /\b(bemoeien|bemoeit|bemoeid|bemoei)\b(?![^\.\,\;]*\bmet\b)[^\.\,\;]*\b(over|om|aan|in)\b/i,
+      wrongRegex: /\b(bemoeien|bemoeit|bemoeid|bemoei)\b(?![^.,;]*\bmet\b)[^.,;]*\b(over|om|aan|in)\b/i,
       correctPrep: 'met',
       headName: 'zich bemoeien',
       wrongExample: 'Hij bemoeit zich over alles.',
@@ -1671,7 +1671,7 @@ export function checkAspectError(
 
     // Posture durative missing 'te' (e.g. "zit studeren", "staat wachten", "ligt slapen", "loopt ijsberen")
     if (aspectCategory === 'posture-durative') {
-      if (/\b(zit|zit|zitten|zat|zaten|staat|staan|stond|stonden|ligt|liggen|lag|lagen|loopt|lopen|liep|liepen|hangt|hangen|hing|hingen)\s+(?:[a-z\s]+)?(lezen|werken|studeren|kijken|wachten|denken|praten|slapen|ijsberen|luisteren)\b/i.test(normalized)) {
+      if (/\b(zit|zitten|zat|zaten|staat|staan|stond|stonden|ligt|liggen|lag|lagen|loopt|lopen|liep|liepen|hangt|hangen|hing|hingen)\s+(?:[a-z\s]+)?(lezen|werken|studeren|kijken|wachten|denken|praten|slapen|ijsberen|luisteren)\b/i.test(normalized)) {
         if (!normalized.includes(' te ') && !normalized.includes('aan het')) {
           return {
             found: true,
@@ -1959,7 +1959,7 @@ export function checkTopicalisationError(
   },
 ): GrammarCheckResult {
   if (topicalisationData) {
-    const { focusType, frontedElement, resumptiveElement, baseSentence } = topicalisationData;
+    const { focusType, resumptiveElement, baseSentence } = topicalisationData;
 
     // 1. Infinitive fronting with dummy verb "doen"
     if (focusType === 'infinitive-fronting-doen') {
@@ -2150,7 +2150,7 @@ export function checkCorrelativeError(normalized: string): GrammarCheckResult {
   }
 
   // Check 5: "enerzijds ... anderzijds" missing inversion in the second clause
-  const anderzijdsNoInversion = /\banderzijds\s+(we|wij|ze|zij|ik|je|jij|u|hij|het|men|de|het|ons|onze|deze|dit)\s+([a-z]+)\b/i;
+  const anderzijdsNoInversion = /\banderzijds\s+(we|wij|ze|zij|ik|je|jij|u|hij|het|men|de|ons|onze|deze|dit)\s+([a-z]+)\b/i;
   const matchAnderzijds = normalized.match(anderzijdsNoInversion);
   if (matchAnderzijds) {
     const subject = matchAnderzijds[1];
@@ -2298,7 +2298,7 @@ export function checkSubordinateClauseError(normalized: string, conjunction: str
   return { found: false };
 }
 
-export function checkArticleError(normalized: string, target: string): GrammarCheckResult {
+export function checkArticleError(normalized: string): GrammarCheckResult {
   const deWords = ['man', 'vrouw', 'tafel', 'stoel', 'stad', 'bakker', 'collega', 'vergadering'];
   const hetWords = ['kind', 'meisje', 'boek', 'huis', 'weer', 'werk', 'hotel', 'ontbijt'];
 
@@ -2365,14 +2365,6 @@ export function checkAdjectiveEndingError(normalized: string): GrammarCheckResul
 }
 
 export function checkReflexiveError(normalized: string): GrammarCheckResult {
-  const reflexives = [
-    { verb: 'herinner', correct: 'me', wrong: ['mij'] },
-    { verb: 'verveel', correct: 'je', wrong: [] },
-    { verb: 'vergist', correct: 'je', wrong: [] },
-    { verb: 'voel', correct: 'me', subject: 'ik' },
-    { verb: 'voelt', correct: 'je', subject: 'je' },
-  ];
-
   const words = normalized.split(' ');
 
   if (words.includes('ik') && (words.includes('herinner') || words.includes('voel')) && !words.includes('me')) {

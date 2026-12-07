@@ -90,41 +90,6 @@ const frontier = computed(() => getFrontierConcepts(3));
   color: #176b5b;
 }
 
-.tags-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #687873;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tag {
-  background: white;
-  border: 1px solid #cad6ce;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 13px;
-  color: #687873;
-  transition: all 0.2s;
-}
-
-.tag.used {
-  background: #176b5b;
-  color: white;
-  border-color: #176b5b;
-}
-
 .input-area textarea {
   width: 100%;
   border: 1px solid #cad6ce;

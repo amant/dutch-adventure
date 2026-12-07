@@ -83,7 +83,7 @@ export const articles: Article[] = [
     content: "Noor werkt twee dagen thuis. Zo is ze minder tijd kwijt aan reizen en kan ze haar werk beter met haar privéleven combineren. Haar collega Sam komt liever naar kantoor. Hij mist thuis het contact met het team en kan zich daar soms moeilijk concentreren.",
     wordHints: {
       reizen: { meaning: 'travel', category: 'verb' },
-      privéleven: { meaning: 'private life', category: 'noun' },
+      ['privéleven']: { meaning: 'private life', category: 'noun' },
       contact: { meaning: 'contact', category: 'noun' },
       concentreren: { meaning: 'concentrate', category: 'verb' },
     },

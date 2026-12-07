@@ -220,7 +220,7 @@ export function evaluateFallback(input: EvaluationInput): Feedback {
   }
 
   // Grammar Assistant: Articles (de/het)
-  const articleError = checkArticleError(normalized, target || '');
+  const articleError = checkArticleError(normalized);
   if (articleError.found) {
     return { ...base, outcome: 'retry', message: articleError.message, miniLesson: articleError.miniLesson };
   }

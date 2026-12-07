@@ -114,7 +114,11 @@ function useElement(element: string) {
     >
       <div
         class="card feedback-card"
-        :class="feedback.outcome"
+        :class="{
+          correct: feedback.outcome === 'correct',
+          acceptable: feedback.outcome === 'acceptable',
+          retry: feedback.outcome === 'retry',
+        }"
       >
         <div class="outcome-header">
           <span class="outcome-badge">{{ feedback.selfCheck ? 'Self-check' : feedback.outcome }}</span>

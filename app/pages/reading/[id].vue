@@ -5,7 +5,6 @@ import { evaluateResponse } from '~/utils/evaluateResponse';
 import type { Feedback } from '~/types/learning';
 import SummaryChallenge from '~/components/SummaryChallenge.vue';
 import TeacherRedline from '~/components/TeacherRedline.vue';
-import VoiceInput from '~/components/VoiceInput.vue';
 import ReadAloudButton from '~/components/ReadAloudButton.vue';
 
 const route = useRoute();

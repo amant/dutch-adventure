@@ -13,7 +13,7 @@ export const a1Capstone: Chapter = {
       reply('a1-cap-directions', 'Je zoekt de supermarkt.', 'Ask a passer-by for directions. Ask them to repeat if necessary.', 'Pardon, weet u waar de supermarkt is?', 'Did you ask where the supermarket is?'),
       listen('a1-cap-route', 'Bij de brug gaat u links. De supermarkt is naast de apotheek.', 'Wat zie je naast de supermarkt?', ['Een station', 'Een bakker', 'Een apotheek'], 2, 'Listen for the place after naast.')),
     scene('checkout', 'At the counter',
-      check('a1-cap-order', 'De medewerker vraagt wat je wilt. Bestel twee croissants.', 'Twee croissants, graag.', ['Mag ik twee croissants?', 'Ik wil graag twee croissants.', 'Twee croissants, alstublieft.'], { 'Ik wil geen croissants.': 'You declined the croissants. Ask the assistant for two.', 'Ik heb twee katten.': 'Tell the assistant what you want to buy.', 'Eén croissant, graag.': 'Your shopping list says two.' }, 'Check both the product and the quantity.'),
+      check('a1-cap-order', 'De medewerker vraagt wat je wilt. Bestel twee croissants.', 'Twee croissants, graag.', ['Mag ik twee croissants?', 'Ik wil graag twee croissants.', 'Twee croissants, alstublieft.'], { 'Ik wil geen croissants.': 'You declined the croissants. Ask the assistant for two.', 'Ik heb twee katten.': 'Tell the assistant what you want to buy.', ['Eén croissant, graag.']: 'Your shopping list says two.' }, 'Check both the product and the quantity.'),
       reply('a1-cap-text', 'Stuur Rosa een berichtje over jullie afspraak.', 'Confirm the day, time and meeting place from her invitation.', 'Tot woensdag om half drie bij het station!', 'Did your message confirm Wednesday at 14.30 at the station?', 'writing')),
   ],
 };

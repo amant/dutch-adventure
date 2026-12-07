@@ -39,7 +39,7 @@ const initCloze = () => {
 
 const clozeParts = computed<ClozePart[]>(() => {
   if (props.exercise.kind !== 'listening-cloze' || !props.exercise.clozeData) return [];
-  const parts = props.exercise.clozeData.textWithGaps.split(/(\[\.\.\])/);
+  const parts = props.exercise.clozeData.textWithGaps.split(/(\[\.\.\])/u);
   let gapIndex = 0;
   return parts.map((part) => {
     if (part === '[..]') {
@@ -168,11 +168,11 @@ const toggleTranscript = () => {
             max="5"
             step="1"
           >
-          <div class="difficulty-labels">
+          <span class="difficulty-labels">
             <span>Slow</span>
             <span>Natural</span>
             <span>Fast</span>
-          </div>
+          </span>
         </label>
       </div>
 

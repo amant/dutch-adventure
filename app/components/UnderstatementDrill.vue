@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import type { Exercise, Feedback } from '~/types/learning';
 import VoiceInput from './VoiceInput.vue';
 
@@ -83,7 +83,11 @@ function handleVoiceResult(text: string) {
     >
       <div
         class="card feedback-card"
-        :class="feedback.outcome"
+        :class="{
+          correct: feedback.outcome === 'correct',
+          acceptable: feedback.outcome === 'acceptable',
+          retry: feedback.outcome === 'retry',
+        }"
       >
         <div class="outcome-header">
           <div class="outcome-badge">

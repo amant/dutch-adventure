@@ -184,7 +184,7 @@ export const opinionChapter: Chapter = {
         ],
         answerCheck: {
           nearMisses: {
-            'Sam werkt liever op kantoor omdat hij daar snel met zijn collega’s kan overleggen.': 'That describes Sam, not Noor. Listen again for Noor’s preference and reason.',
+            ['Sam werkt liever op kantoor omdat hij daar snel met zijn collega’s kan overleggen.']: 'That describes Sam, not Noor. Listen again for Noor’s preference and reason.',
             'Noor werkt liever thuis omdat ze dan eerder klaar is.': 'Noor mentions travel and concentration, not finishing earlier. Listen for her reason.',
           },
         },
@@ -2236,7 +2236,7 @@ export const circumlocutionChapter: Chapter = {
           forbiddenWords: ['duurzaam', 'duurzaamheid'],
           target: 'We gebruiken spullen zo dat er ook voor later genoeg overblijft.',
           acceptedAnswers: ['We repareren spullen zodat ze langer meegaan en we minder grondstoffen nodig hebben.'],
-          answerCheck: { nearMisses: { 'We gooien alles na één keer weg.': 'That describes single use. Explain how resources can last.' } },
+          answerCheck: { nearMisses: { ['We gooien alles na één keer weg.']: 'That describes single use. Explain how resources can last.' } },
           circumlocutionData: {
             concept: 'Sustainability',
             requiredKeywords: [],
@@ -7265,7 +7265,7 @@ Wethouder Visser: "GEZIEN hebben we die architectonische bezwaren zeker, maar ON
 Architect Lindeman: "Dat klinkt veelbelovend. Maar het was ONZE ERFGOEDCOMMISSIE DIE terecht waarschuwde voor overhaaste besluitvorming. MOCHT het budget ontoereikend blijken, laten we dan nu alvast een faseringsplan vastleggen."`,
           skills: ['reading', 'grammar', 'pragmatic'],
           wordHints: {
-            'dát project hebben we': { meaning: 'direct object fronted for topical prominence', category: 'topicalisation' },
+            ['dát project hebben we']: { meaning: 'direct object fronted for topical prominence', category: 'topicalisation' },
             'twijfelen doe ik': { meaning: 'infinitive fronting with dummy auxiliary doen', category: 'topicalisation' },
             'die gevels, die mogen we': { meaning: 'left-dislocation with resumptive pronoun die', category: 'left-dislocation' },
             'het is juist door... dat': { meaning: 'cleft sentence focusing on the causal means', category: 'cleft-sentence' },

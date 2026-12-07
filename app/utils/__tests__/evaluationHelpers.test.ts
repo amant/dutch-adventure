@@ -184,17 +184,17 @@ describe('checkSubordinateClauseError', () => {
 
 describe('checkArticleError', () => {
   it('flags "het" before a de-word', () => {
-    const result = checkArticleError('het man loopt', '');
+    const result = checkArticleError('het man loopt');
     expect(result.found).toBe(true);
     if (result.found) expect(result.miniLesson?.title).toContain('De vs Het');
   });
 
   it('flags "de" before a het-word', () => {
-    expect(checkArticleError('de boek ligt hier', '').found).toBe(true);
+    expect(checkArticleError('de boek ligt hier').found).toBe(true);
   });
 
   it('passes correct articles', () => {
-    expect(checkArticleError('de man loopt', '').found).toBe(false);
+    expect(checkArticleError('de man loopt').found).toBe(false);
   });
 });
 

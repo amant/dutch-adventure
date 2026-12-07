@@ -62,10 +62,13 @@ const showHint = (token: any) => {
         <span
           v-if="token.isInteractable"
           class="word interactable"
-          :class="[
-            token.state,
-            { active: selectedWord?.word.toLowerCase() === token.text.toLowerCase().replace(/[.,!?;:()]/g, '').trim() },
-          ]"
+          :class="{
+            new: token.state === 'new',
+            recognized: token.state === 'recognized',
+            frontier: token.state === 'frontier',
+            mastered: token.state === 'mastered',
+            active: selectedWord?.word.toLowerCase() === token.text.toLowerCase().replace(/[.,!?;:()]/g, '').trim(),
+          }"
           @click="showHint(token)"
         >
           {{ token.text }}

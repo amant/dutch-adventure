@@ -187,43 +187,6 @@ function handleClaim() {
   padding-bottom: 12px;
 }
 
-.report-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 16px;
-}
-
-.report-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.report-item .label {
-  font-size: 11px;
-  text-transform: uppercase;
-  color: #8a9a94;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-bottom: 4px;
-}
-
-.report-item .value {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1a1a1a;
-}
-
-.teacher-note {
-  background: #fdf2f8;
-  padding: 16px;
-  border-radius: 12px;
-  font-size: 14px;
-  color: #9d174d;
-  line-height: 1.6;
-}
-
-.mt-4 { margin-top: 16px; }
 .mt-6 { margin-top: 24px; }
 .large { padding: 16px 40px; font-size: 18px; font-weight: 800; border-radius: 12px; }
 </style>

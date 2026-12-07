@@ -3,7 +3,7 @@ import type { EvaluationInput } from './evaluateExercise';
 import * as helpers from './evaluationHelpers';
 
 export function evaluateCoreDrills(input: EvaluationInput): Feedback | undefined {
-  const { exercise, normalized, context, target, base } = input;
+  const { exercise, normalized, base } = input;
   const { normalizeAnswer, calculateSimilarity, checkIndirectQuestionError, checkSubordinateClauseError } = helpers;
 
   // Er-Drill Evaluation
@@ -51,8 +51,6 @@ export function evaluateCoreDrills(input: EvaluationInput): Feedback | undefined
   if (exercise.kind === 'passive-drill' && exercise.passiveData) {
     const target = normalizeAnswer(exercise.target || '');
     const containsDoor = normalized.includes(' door ');
-    const containsWorden = normalized.includes('wordt') || normalized.includes('worden') || normalized.includes('werd');
-    const containsZijn = normalized.includes(' is ') || normalized.includes(' zijn ') || normalized.includes(' was ');
 
     if (normalized === target) {
       if (!base.skills.includes('production')) base.skills.push('production');

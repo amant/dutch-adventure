@@ -74,7 +74,11 @@ function handleSelect(index: number) {
     >
       <div
         class="card feedback-card"
-        :class="feedback.outcome"
+        :class="{
+          correct: feedback.outcome === 'correct',
+          acceptable: feedback.outcome === 'acceptable',
+          retry: feedback.outcome === 'retry',
+        }"
       >
         <div class="outcome-badge">
           {{ feedback.outcome }}

@@ -53,7 +53,7 @@ export function useChapterSession(chapter: Chapter) {
     try {
       const parsed = JSON.parse(localStorage.getItem(key(chapter.slug)) ?? '');
       if (parsed?.chapterSlug === chapter.slug && Array.isArray(parsed.attempts)) {
-        state.value = { ...fresh(chapter), ...parsed };
+        state.value = { ...fresh(chapter), ...parsed, completed: parsed.completed === true };
         if (!state.value.completed) {
           const saved = state.value;
           const stageById = chapter.stages.findIndex(candidate => candidate.id === saved.stageId);
@@ -73,7 +73,7 @@ export function useChapterSession(chapter: Chapter) {
           }
           persist();
         }
-        completion.setCompleted(chapter.slug, state.value.completed === true);
+        completion.setCompleted(chapter.slug, state.value.completed);
       }
     } catch { /* Corrupt sessions are discarded. */ }
     hydrated.value = true;
