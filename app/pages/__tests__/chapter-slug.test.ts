@@ -21,7 +21,7 @@ describe('chapter page', () => {
     resetLearnerMemory();
     localStorage.clear();
     routeMock.mockReset();
-    routeMock.mockReturnValue({ params: { slug } });
+    routeMock.mockReturnValue({ params: { slug }, matched: [] });
     useChapterSession(chapter).reset();
     useChapterSession(chapter).hydrated.value = false;
   });
@@ -122,7 +122,7 @@ describe('chapter page', () => {
   });
 
   it('throws a 404 error for an unknown chapter slug', async () => {
-    routeMock.mockReturnValue({ params: { slug: 'does-not-exist' } });
+    routeMock.mockReturnValue({ params: { slug: 'does-not-exist' }, matched: [] });
 
     let threw = false;
     try {

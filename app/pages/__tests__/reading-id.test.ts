@@ -13,7 +13,7 @@ describe('reading article page', () => {
     resetLearnerMemory();
     navigateMock.mockClear();
     routeMock.mockReset();
-    routeMock.mockReturnValue({ params: { id: 'a1-weer' } });
+    routeMock.mockReturnValue({ params: { id: 'a1-weer' }, matched: [] });
   });
 
   afterEach(() => {
@@ -67,7 +67,7 @@ describe('reading article page', () => {
   });
 
   it('shows the not-found state for an unknown article id', async () => {
-    routeMock.mockReturnValue({ params: { id: 'unknown-article' } });
+    routeMock.mockReturnValue({ params: { id: 'unknown-article' }, matched: [] });
 
     const wrapper = await mountSuspended(ReadingArticlePage);
 
