@@ -2,10 +2,13 @@ import type { Attempt, Chapter, Feedback, PersistedSession, PracticeCriterion, P
 import { evaluateResponse, type EvaluationContext } from '~/utils/evaluateResponse';
 import { useLearnerMemory } from '~/composables/useLearnerMemory';
 import { useChapterCompletion } from '~/composables/useChapterCompletion';
+import { version, readSession, saveVersioned, sessionKey } from '~/utils/courseSave';
 
-const key = (slug: string) => `dutch-adventure-session-${slug}`;
 const firstStage = (chapter: Chapter) => chapter.stages.findIndex(stage => stage.exercises.length > 0);
 const fresh = (chapter: Chapter): PersistedSession => ({
+  ...version,
+  completedItems: [],
+  completedStages: [],
   chapterSlug: chapter.slug,
   stageIndex: Math.max(0, firstStage(chapter)),
   exerciseIndex: 0,
@@ -44,35 +47,17 @@ export function useChapterSession(chapter: Chapter) {
     state.value.stageId = stage.value?.id;
     state.value.exerciseId = exercise.value?.id;
     if (import.meta.client) {
-      localStorage.setItem(key(chapter.slug), JSON.stringify(state.value));
+      saveVersioned(sessionKey(chapter.slug), state.value);
     }
   }
   function hydrate() {
     learnerMemory.hydrate();
     if (hydrated.value || !import.meta.client) return;
     try {
-      const parsed = JSON.parse(localStorage.getItem(key(chapter.slug)) ?? '');
-      if (parsed?.chapterSlug === chapter.slug && Array.isArray(parsed.attempts)) {
-        state.value = { ...fresh(chapter), ...parsed, completed: parsed.completed === true };
-        if (!state.value.completed) {
-          const saved = state.value;
-          const stageById = chapter.stages.findIndex(candidate => candidate.id === saved.stageId);
-          const stageByExercise = chapter.stages.findIndex(candidate => candidate.exercises.some(item => item.id === saved.exerciseId));
-          const sameStageExercise = chapter.stages[stageById]?.exercises.findIndex(item => item.id === saved.exerciseId) ?? -1;
-          if (sameStageExercise >= 0) {
-            saved.stageIndex = stageById;
-            saved.exerciseIndex = sameStageExercise;
-          } else if (stageByExercise >= 0) {
-            saved.stageIndex = stageByExercise;
-            saved.exerciseIndex = chapter.stages[stageByExercise]!.exercises.findIndex(item => item.id === saved.exerciseId);
-          } else if (!saved.stageId && !saved.exerciseId && exercise.value) {
-            // Keep a valid index-only save from an older version.
-          } else {
-            saved.stageIndex = chapter.stages[stageById]?.exercises.length ? stageById : Math.max(0, firstStage(chapter));
-            saved.exerciseIndex = 0;
-          }
-          persist();
-        }
+      const saved = readSession(chapter);
+      if (saved) {
+        state.value = { ...fresh(chapter), ...saved };
+        if (!saved.completed) persist();
         completion.setCompleted(chapter.slug, state.value.completed);
       }
     } catch { /* Corrupt sessions are discarded. */ }
@@ -82,7 +67,17 @@ export function useChapterSession(chapter: Chapter) {
     if (!exercise.value) return;
     const responseTime = (Date.now() - startTime.value) / 1000;
     const feedback = evaluateResponse(exercise.value, answer, context);
-    const attempt: Attempt = { exerciseId: exercise.value.id, answer, feedback, createdAt: new Date().toISOString() };
+    const attempt: Attempt = {
+      ...version,
+      itemId: chapter.slug + '/' + exercise.value.id,
+      modality: exercise.value.listeningOptions ? 'choice' : context?.isSpeaking ? 'voice' : 'typed',
+      support: context?.usedTranscript ? ['transcript'] : [],
+      responseSeconds: responseTime,
+      exerciseId: exercise.value.id,
+      answer,
+      feedback,
+      createdAt: new Date().toISOString(),
+    };
     state.value.attempts = [...state.value.attempts, attempt];
     learnerMemory.record(
       feedback.skills,
@@ -108,12 +103,22 @@ export function useChapterSession(chapter: Chapter) {
   }
   function advance() {
     if (state.value.completed) return;
-    const nextStage = chapter.stages.findIndex((candidate, index) => index > state.value.stageIndex && candidate.exercises.length > 0);
-    if (stage.value && state.value.exerciseIndex < stage.value.exercises.length - 1) {
-      state.value.exerciseIndex++;
-    } else if (nextStage >= 0) {
-      state.value.stageIndex = nextStage;
-      state.value.exerciseIndex = 0;
+    const done = new Set(state.value.completedItems);
+    if (exercise.value) done.add(exercise.value.id);
+    state.value.completedItems = [...done];
+    state.value.completedStages = chapter.stages
+      .filter(s => s.exercises.length && s.exercises.every(e => done.has(e.id)))
+      .map(s => s.id);
+    // Finish the current sequence before returning to newly inserted material.
+    const pending = chapter.stages.flatMap((s, stageIndex) =>
+      s.exercises.map((e, exerciseIndex) => ({ stageIndex, exerciseIndex, id: e.id })),
+    ).filter(item => !done.has(item.id));
+    const next = pending.find(item => item.stageIndex > state.value.stageIndex ||
+      (item.stageIndex === state.value.stageIndex && item.exerciseIndex > state.value.exerciseIndex),
+    ) ?? pending[0];
+    if (next) {
+      state.value.stageIndex = next.stageIndex;
+      state.value.exerciseIndex = next.exerciseIndex;
     } else {
       state.value.completed = true;
       state.value.completedAt = new Date().toISOString();

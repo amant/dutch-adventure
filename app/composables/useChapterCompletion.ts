@@ -1,6 +1,5 @@
 import { chapters } from '~/data/chapters';
-
-const sessionKey = (slug: string) => `dutch-adventure-session-${slug}`;
+import { readSession } from '~/utils/courseSave';
 
 /**
  * Tracks which chapters have been completed (finished the full learning loop),
@@ -15,12 +14,7 @@ export function useChapterCompletion() {
     try {
       const next: Record<string, boolean> = { ...completed.value };
       chapters.forEach((chapter) => {
-        const raw = localStorage.getItem(sessionKey(chapter.slug));
-        if (!raw) return;
-        try {
-          const parsed = JSON.parse(raw);
-          if (parsed?.completed === true) next[chapter.slug] = true;
-        } catch { /* Ignore only the corrupt chapter. */ }
+        if (readSession(chapter)?.completed) next[chapter.slug] = true;
       });
       completed.value = next;
     } catch { /* Corrupt sessions are discarded. */ }

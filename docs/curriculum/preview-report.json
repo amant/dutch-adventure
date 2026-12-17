@@ -1,0 +1,776 @@
+{
+  "date": "2026-12-17",
+  "source": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+  "publication": "blocked",
+  "lessons": [
+    {
+      "id": "a1-01",
+      "version": 1,
+      "level": "A1",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • a1-01",
+      "descriptorReferences": [
+        {
+          "level": "A1",
+          "scale": "Conversation",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=74"
+        },
+        {
+          "level": "A1",
+          "scale": "Information exchange",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=79"
+        },
+        {
+          "level": "A1",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "A1",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Greet a neighbour, introduce yourself and ask back.",
+      "entry": "You meet someone at your door. Say hello in Dutch.",
+      "permittedSupport": "Slow cooperative speech, a repeat and invented details",
+      "task": "Start at a new door. Give a name and ask who lives here.",
+      "observableConditions": [
+        "You greet the other person",
+        "They know your name",
+        "You check their name"
+      ],
+      "forms": {
+        "productive": [
+          "Hoi, ik ben …",
+          "En jij?"
+        ],
+        "receptive": [
+          "de buurman · neighbour",
+          "dag · hello or goodbye"
+        ],
+        "optional": [
+          "Goedemorgen · good morning"
+        ]
+      },
+      "prerequisites": [],
+      "required": [
+        "Hoi, ik ben …",
+        "En jij?"
+      ],
+      "audience": "learner",
+      "teaching": "Ik ben Eva. Jij bent Tom. Switch the order to check a name. Ben jij Tom? With u (polite you), say Bent u Tom?",
+      "sound": "Close your lips for b in ben. Hold the vowel in maan longer than in man. Say Dag, man! then Dag, maan!",
+      "stages": [
+        "a1-01/entry",
+        "a1-01/gist",
+        "a1-01/detail",
+        "a1-01/build",
+        "a1-01/exchange",
+        "a1-01/write",
+        "a1-01/transfer",
+        "a1-01/reflect"
+      ],
+      "transfer": "In a waiting room, greet someone and ask if they are Jo.",
+      "baseline": "introduceer-jezelf",
+      "followUp": "a1-afspraak-bibliotheek",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    },
+    {
+      "id": "a1-02",
+      "version": 1,
+      "level": "A1",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • a1-02",
+      "descriptorReferences": [
+        {
+          "level": "A1",
+          "scale": "Conversation",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=74"
+        },
+        {
+          "level": "A1",
+          "scale": "Information exchange",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=79"
+        },
+        {
+          "level": "A1",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "A1",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Leave the desk with a correct badge and learn the volunteer’s name.",
+      "entry": "Greet someone as Kim.",
+      "permittedSupport": "Slow cooperative speech, a repeat and invented details",
+      "task": "Your first name is Kim. Start at the desk. Ask back, repair the badge and check what was written.",
+      "observableConditions": [
+        "Your partner writes Kim",
+        "You check the correction",
+        "You ask back and remember Noor"
+      ],
+      "forms": {
+        "productive": [
+          "Ik heet …",
+          "Hoe heet je?",
+          "Hoe spel je dat?",
+          "Kun je dat herhalen?",
+          "Nee, met een m.",
+          "Ja, dat klopt."
+        ],
+        "receptive": [
+          "het naamkaartje · badge",
+          "de achternaam · surname",
+          "bij de deur · at the door"
+        ],
+        "optional": [
+          "Met een m van maan."
+        ]
+      },
+      "prerequisites": [
+        "a1-01"
+      ],
+      "required": [
+        "Hoe spel je dat?",
+        "Nee, met een m."
+      ],
+      "audience": "learner",
+      "teaching": "Je heet Sam states a name. Hoe heet je? asks it. Ik ben and Ik heet both work for introductions. Ask how to spell Roos, then change roles.",
+      "sound": "Lips meet for m in maan. Touch behind your top teeth for n in naam. Hold the ends of Sam and San. Spell Sam as es, aa, em. Have someone read track A1b and write four letters.",
+      "stages": [
+        "a1-02/entry",
+        "a1-02/gist",
+        "a1-02/detail",
+        "a1-02/build",
+        "a1-02/exchange",
+        "a1-02/write",
+        "a1-02/transfer",
+        "a1-02/reflect"
+      ],
+      "transfer": "At a club, ask the receptionist to spell their name. Correct your own badge from Jan to Jam.",
+      "baseline": "introduceer-jezelf",
+      "followUp": "a1-afspraak-bibliotheek",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    },
+    {
+      "id": "a1-03",
+      "version": 1,
+      "level": "A1",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • a1-03",
+      "descriptorReferences": [
+        {
+          "level": "A1",
+          "scale": "Conversation",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=74"
+        },
+        {
+          "level": "A1",
+          "scale": "Information exchange",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=79"
+        },
+        {
+          "level": "A1",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "A1",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Tell someone where you live and where you come from.",
+      "entry": "Ask someone’s name informally.",
+      "permittedSupport": "Slow cooperative speech, a repeat and invented details",
+      "task": "Give a city and country of origin. Ask where your neighbour lives.",
+      "observableConditions": [
+        "Home is Utrecht",
+        "Origin is Poland",
+        "You ask back"
+      ],
+      "forms": {
+        "productive": [
+          "Ik woon in …",
+          "Ik kom uit …",
+          "Waar woon je?",
+          "Waar kom je vandaan?"
+        ],
+        "receptive": [
+          "de stad · city",
+          "nu · now"
+        ],
+        "optional": [
+          "vlak bij · near"
+        ]
+      },
+      "prerequisites": [
+        "a1-02"
+      ],
+      "required": [
+        "Ik woon in …",
+        "Ik kom uit …",
+        "Waar woon je?"
+      ],
+      "audience": "learner",
+      "teaching": "Use in for home and uit for origin. Ik woon in Delft gives a home. Ik kom uit Delft gives an origin. Drop the t of woont in Woon je hier?",
+      "sound": "Round your lips for oo in woon. Start with short o in kom. Say Ik kom uit Oss. Ik woon in Hoorn.",
+      "stages": [
+        "a1-03/entry",
+        "a1-03/gist",
+        "a1-03/detail",
+        "a1-03/build",
+        "a1-03/exchange",
+        "a1-03/write",
+        "a1-03/transfer",
+        "a1-03/reflect"
+      ],
+      "transfer": "A host family thinks you still live in your country of origin. Clarify and ask their town.",
+      "baseline": "introduceer-jezelf",
+      "followUp": "a1-afspraak-bibliotheek",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    },
+    {
+      "id": "a1-04",
+      "version": 1,
+      "level": "A1",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • a1-04",
+      "descriptorReferences": [
+        {
+          "level": "A1",
+          "scale": "Conversation",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=74"
+        },
+        {
+          "level": "A1",
+          "scale": "Information exchange",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=79"
+        },
+        {
+          "level": "A1",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "A1",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Exchange details about work or study.",
+      "entry": "Say you live in Gouda.",
+      "permittedSupport": "Slow cooperative speech, a repeat and invented details",
+      "task": "Tell a new colleague about work or study. Ask what they do.",
+      "observableConditions": [
+        "Jo is identified",
+        "Both work and study survive",
+        "The reader can answer a question"
+      ],
+      "forms": {
+        "productive": [
+          "Ik ben kok.",
+          "Ik werk als …",
+          "Ik studeer.",
+          "Wat doe je?"
+        ],
+        "receptive": [
+          "de kok · cook",
+          "de student · student",
+          "de docent · teacher"
+        ],
+        "optional": [
+          "En u?"
+        ]
+      },
+      "prerequisites": [
+        "a1-03"
+      ],
+      "required": [
+        "Ik werk als …",
+        "Wat doe je?"
+      ],
+      "audience": "learner",
+      "teaching": "For an ordinary job title say Ik ben kok, without een. With a description you can say Ik ben een goede kok. Ik werk als kok also names a job.",
+      "sound": "Stress the last part of studeer. Clap once on deer. Contrast kok and kook in Ik ben kok. Ik kook.",
+      "stages": [
+        "a1-04/entry",
+        "a1-04/gist",
+        "a1-04/detail",
+        "a1-04/build",
+        "a1-04/exchange",
+        "a1-04/write",
+        "a1-04/transfer",
+        "a1-04/reflect"
+      ],
+      "transfer": "At an evening class introduce a teacher to a cook and ask about work.",
+      "baseline": "introduceer-jezelf",
+      "followUp": "a1-afspraak-bibliotheek",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    },
+    {
+      "id": "a1-05",
+      "version": 1,
+      "level": "A1",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • a1-05",
+      "descriptorReferences": [
+        {
+          "level": "A1",
+          "scale": "Conversation",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=74"
+        },
+        {
+          "level": "A1",
+          "scale": "Information exchange",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=79"
+        },
+        {
+          "level": "A1",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "A1",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Meet a colleague, exchange details and correct a badge.",
+      "entry": "Ask a new colleague what they do.",
+      "permittedSupport": "Slow cooperative speech, a repeat and invented details",
+      "task": "You are Lin from Delft, a teacher. Introduce yourself, ask about your colleague and correct the badge.",
+      "observableConditions": [
+        "Lin is spelt correctly",
+        "Delft and docent appear",
+        "You ask the colleague a question"
+      ],
+      "forms": {
+        "productive": [
+          "Ik heet …",
+          "Ik woon in …",
+          "Ik werk als …",
+          "En jij?",
+          "Nee, met een n."
+        ],
+        "receptive": [
+          "de collega · colleague",
+          "het werk · work"
+        ],
+        "optional": [
+          "Aangenaam · pleased to meet you"
+        ]
+      },
+      "prerequisites": [
+        "a1-04"
+      ],
+      "required": [
+        "Ik heet …",
+        "Nee, met een n.",
+        "En jij?"
+      ],
+      "audience": "learner",
+      "teaching": "Use jij for emphasis in En jij? Compare Jij bent kok with Ben jij kok? With polite u the t stays in Bent u kok?",
+      "sound": "Compare maan and man. Spell their vowels aloud. Pause between your name, home and job.",
+      "stages": [
+        "a1-05/entry",
+        "a1-05/gist",
+        "a1-05/detail",
+        "a1-05/build",
+        "a1-05/exchange",
+        "a1-05/write",
+        "a1-05/transfer",
+        "a1-05/reflect"
+      ],
+      "transfer": "At a volunteer event you are Min, a student from Oss. Your badge says Mim. Resolve it and write a new badge for both people.",
+      "baseline": "introduceer-jezelf",
+      "followUp": "a1-afspraak-bibliotheek",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    },
+    {
+      "id": "a1-13",
+      "version": 1,
+      "level": "A1",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • a1-13",
+      "descriptorReferences": [
+        {
+          "level": "A1",
+          "scale": "Obtaining goods and services",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=78"
+        },
+        {
+          "level": "A1",
+          "scale": "Relaying specific information in writing",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=94"
+        },
+        {
+          "level": "A1",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "A1",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Change an unavailable order, check the price and pay.",
+      "entry": "Order one coffee without milk.",
+      "permittedSupport": "Menu, cooperative server and one repeat",
+      "task": "Order one drink without milk. Correct the quantity, ask the price, then try your card. You also have cash.",
+      "observableConditions": [
+        "One tea without milk",
+        "The total matches the receipt",
+        "You arrange payment"
+      ],
+      "forms": {
+        "productive": [
+          "Een …, graag.",
+          "Mag ik …?",
+          "Zonder melk",
+          "Wat kost die?",
+          "Kan ik pinnen?",
+          "Ik betaal contant."
+        ],
+        "receptive": [
+          "de kassabon · receipt",
+          "de suiker · sugar",
+          "de melk · milk",
+          "de koffie · coffee",
+          "de thee · tea"
+        ],
+        "optional": [
+          "Alstublieft"
+        ]
+      },
+      "prerequisites": [
+        "a1-05"
+      ],
+      "required": [
+        "Zonder melk",
+        "Wat kost die?",
+        "Kan ik pinnen?"
+      ],
+      "audience": "learner",
+      "teaching": "Geen koffie declines coffee. Zonder melk changes only the milk. Say Mag ik twee koffie? then remove the frame and order tea.",
+      "sound": "Compare graag in Thee, graag with vraag in Ik heb een vraag. Round your lips as you glide through ui in suiker.",
+      "stages": [
+        "a1-13/entry",
+        "a1-13/gist",
+        "a1-13/detail",
+        "a1-13/build",
+        "a1-13/exchange",
+        "a1-13/write",
+        "a1-13/transfer",
+        "a1-13/reflect"
+      ],
+      "transfer": "At a kiosk coffee has run out. Tea costs € 2,40. Order it without milk, ask the price and ask to pay by card.",
+      "baseline": "koffie-bestellen",
+      "followUp": "a1-afspraak-bibliotheek",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    },
+    {
+      "id": "a2-34",
+      "version": 1,
+      "level": "A2",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • a2-34",
+      "descriptorReferences": [
+        {
+          "level": "A2",
+          "scale": "Obtaining goods and services",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=78"
+        },
+        {
+          "level": "A2",
+          "scale": "Information exchange",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=79"
+        },
+        {
+          "level": "A2",
+          "scale": "Relaying specific information in writing",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=94"
+        },
+        {
+          "level": "A2",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "A2",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Een les verzetten en de juiste ophaaltijd doorgeven.",
+      "entry": "Hoe laat moet je er volgens de agenda zijn? Gebruik cijfers. Moet je een fiets meenemen?",
+      "permittedSupport": "Agenda, replay and clarification",
+      "task": "Woensdag. Door vertraging ben je pas om 14.40 bij het park. Je kunt tot 17.30 blijven. Bel de docent. Vraag naar een andere groep en controleer waar en wanneer je er moet zijn.",
+      "observableConditions": [
+        "De reden en dag kloppen",
+        "De eindtijd past bij de gekozen groep",
+        "De vriendin weet waar ze moet zijn"
+      ],
+      "forms": {
+        "productive": [
+          "Ik red het niet.",
+          "Mijn bus heeft vertraging.",
+          "Kan ik met de volgende groep mee?",
+          "Hoe laat moet ik er zijn?",
+          "Dus om … bij …, klopt dat?"
+        ],
+        "receptive": [
+          "het hek · gate",
+          "het sportveld · sports field",
+          "de brug · bridge"
+        ],
+        "optional": [
+          "Dat lukt."
+        ]
+      },
+      "prerequisites": [],
+      "required": [
+        "Dus om … bij …, klopt dat?"
+      ],
+      "audience": "learner",
+      "teaching": "Ik red het wel betekent dat het lukt. Ik kom later omdat mijn bus vertraging heeft. Begin met de reden en wissel kom en ik om. Omdat mijn bus vertraging heeft, kom ik later.",
+      "sound": "Leg nadruk op vóór en óver in kwart voor vier en kwart over vier. Laat iemand beide tijden opschrijven.",
+      "stages": [
+        "a2-34/entry",
+        "a2-34/gist",
+        "a2-34/detail",
+        "a2-34/build",
+        "a2-34/exchange",
+        "a2-34/write",
+        "a2-34/transfer",
+        "a2-34/reflect"
+      ],
+      "transfer": "Je zwemles verhuist naar vrijdag, 12.30–13.30. Verzamelen bij de balie, ophalen bij de zijdeur. Vertel je broer wat hij moet doen.",
+      "baseline": "a2-verhuisdag-capstone",
+      "followUp": "a2-afspraak-verzetten",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    },
+    {
+      "id": "b1-10",
+      "version": 1,
+      "level": "B1",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • b1-10",
+      "descriptorReferences": [
+        {
+          "level": "B1",
+          "scale": "Information exchange",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=79"
+        },
+        {
+          "level": "B1",
+          "scale": "Correspondence",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=83"
+        },
+        {
+          "level": "B1",
+          "scale": "Relaying specific information in writing",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=94"
+        },
+        {
+          "level": "B1",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "B1",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Een misverstand over een reparatie oplossen en de afspraak per mail vastleggen.",
+      "entry": "Is de afspraak zeker? Citeer de zin die dat bewijst.",
+      "permittedSupport": "Melding, twee luisterbeurten en een vraag om uitleg",
+      "task": "Woensdag 11.30. Vorige week was je op je werk. Donderdag ben je weg. Vrijdag ben je vanaf 13.00 thuis. Bel de planner, geef de melding door, doe een voorstel en controleer de werkbon.",
+      "observableConditions": [
+        "Melding en oude afspraak zijn duidelijk",
+        "Het hele tijdvak is gedekt",
+        "Geen vast tijdstip beloofd en bevestiging gevraagd"
+      ],
+      "forms": {
+        "productive": [
+          "Ik geef zijn naam door.",
+          "Kunt u bevestigen dat …?",
+          "Ik ben er vanaf …",
+          "Toen ik belde, …"
+        ],
+        "receptive": [
+          "de melding · bericht over een probleem",
+          "het tijdvak · periode",
+          "de werkbon · opdracht voor de monteur"
+        ],
+        "optional": [
+          "doorkrijgen · informatie ontvangen"
+        ]
+      },
+      "prerequisites": [],
+      "required": [
+        "Kunt u bevestigen dat …?",
+        "Ik ben er vanaf …"
+      ],
+      "audience": "learner",
+      "teaching": "Toen hij kwam, was ik weg. Eén gebeurtenis. Als hij kwam, deed ik open. Een gewoonte. Als hij kan, bel ik. Een voorwaarde. Ik geef het door. Kunt u bevestigen dat u het hebt doorgekregen?",
+      "sound": "Benadruk tot en vanaf in Ik ben er tot tien uur en Ik ben er vanaf tien uur. Laat iemand beide perioden tekenen.",
+      "stages": [
+        "b1-10/entry",
+        "b1-10/gist",
+        "b1-10/detail",
+        "b1-10/build",
+        "b1-10/exchange",
+        "b1-10/write",
+        "b1-10/transfer",
+        "b1-10/reflect"
+      ],
+      "transfer": "Een schilder komt dinsdag tussen 9 en 12 uur. Je vertrekt om 11 uur. Jo heeft een sleutel en kan vanaf 10 uur. Schrijf de overdracht en vraag om bevestiging.",
+      "baseline": "b1-reparatie-regelen",
+      "followUp": "b1-vrijwilligersdienst",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    },
+    {
+      "id": "b2-40",
+      "version": 1,
+      "level": "B2",
+      "status": "authored",
+      "source": "Dutch Adventure • December 2026 • b2-40",
+      "descriptorReferences": [
+        {
+          "level": "B2",
+          "scale": "Formal discussion (meetings)",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=76"
+        },
+        {
+          "level": "B2",
+          "scale": "Reports and essays",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=68"
+        },
+        {
+          "level": "B2",
+          "scale": "Relaying specific information in writing",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=94"
+        },
+        {
+          "level": "B2",
+          "scale": "Understanding conversation between other people",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=49"
+        },
+        {
+          "level": "B2",
+          "scale": "Overall phonological control",
+          "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=134"
+        }
+      ],
+      "goal": "Bronnen afwegen, een voorstel bijstellen en het publiek zorgvuldig informeren.",
+      "entry": "Bereken het gemiddelde per avond. Hoeveel unieke bezoekers waren er?",
+      "permittedSupport": "Dossier, notities en rekenmachine",
+      "task": "Verdedig in 90 seconden een voorstel binnen € 5.000. Weeg beide bronnen, noem een nadeel, vraag wat je mist en reageer op het bezwaar. Reken hardop.",
+      "observableConditions": [
+        "Bronnen en onzekerheid zijn herkenbaar",
+        "Je beantwoordt het bezwaar en de kosten passen",
+        "Eigenaar en meetmoment zijn duidelijk",
+        "Het publiek leest een voorstel zonder toezegging"
+      ],
+      "forms": {
+        "productive": [
+          "Uit … blijkt dat …",
+          "Dit wijst op …",
+          "Dat hangt af van …",
+          "Ik stel voor …, mits …"
+        ],
+        "receptive": [
+          "de peiling · onderzoek naar voorkeuren",
+          "de dekking · beschikbaar geld",
+          "de aanname · onbewezen uitgangspunt"
+        ],
+        "optional": [
+          "onder voorbehoud van"
+        ]
+      },
+      "prerequisites": [],
+      "required": [
+        "Uit … blijkt dat …",
+        "Ik stel voor …, mits …"
+      ],
+      "audience": "learner",
+      "teaching": "We starten mits er dekking is stelt een eis. We starten tenzij de financiering wegvalt noemt een uitzondering. Vermijd “bewijst” bij een onvolledige steekproef.",
+      "sound": "Benadruk eerst vier en dan avonden in Vier avonden zijn haalbaar. Contrasteer met acht of met middagen.",
+      "stages": [
+        "b2-40/entry",
+        "b2-40/gist",
+        "b2-40/detail",
+        "b2-40/build",
+        "b2-40/exchange",
+        "b2-40/write",
+        "b2-40/transfer",
+        "b2-40/reflect"
+      ],
+      "transfer": "Een buurthuis telt 80 bezoeken in twee avonden. Alleen vrijwilligers zijn bevraagd. Herzie een proef van € 900 nadat € 300 van het budget van € 1.000 vervalt. Een avond kost € 300. Schrijf een aangepaste mededeling.",
+      "baseline": "b2-buurtbesluit",
+      "followUp": "b2-advies-herzien",
+      "recording": "pending",
+      "independentReview": "pending",
+      "learnerTrial": "pending",
+      "observedBreakdowns": null,
+      "revisedExamples": [],
+      "delayedOutcome": null,
+      "assessorNotes": null
+    }
+  ]
+}

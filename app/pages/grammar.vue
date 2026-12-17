@@ -29,6 +29,7 @@ const formatKey = (key: string) => {
       STRUCTURAL LOG POSE
     </div>
     <h1>Grammar Command Deck</h1>
+    <PilotLink resources />
     <p class="muted">
       Structural sentence patterns you've encountered and your current battle readiness across each dimension.
     </p>

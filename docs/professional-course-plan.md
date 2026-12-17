@@ -1,10 +1,16 @@
 # Dutch Adventure • A1–B2 curriculum implementation plan
 
+## Implementation status • 17 December 2026
+
+[Release 0 and 1 preview record](curriculum/pilot.md) · [Inventory](curriculum/inventory.json) · [Descriptor map](curriculum/preview-report.json) · [Facilitator forms](curriculum/pilot-cards.md)
+
+The nine authored lessons are available at `/preview`. The two publication decisions remain open pending human review, production audio and observed learner evidence.
+
 ## Research revision • December 2026
 
 [Research and gap analysis](curriculum/research.md) · [30-module language syllabus](curriculum/syllabus.md) · [Four learner lessons](curriculum/lessons.md) · [Scripts, partner cards and answer keys](curriculum/teacher.md)
 
-The structure stays in place. The first publication decision now depends on four cross-level trials. The teaching packs are ready for editorial review and live read-through. App integration, production audio, independent NT2 assessment and learner trials remain open.
+The structure stays in place. The first publication decision now depends on four cross-level trials. The teaching packs are ready for editorial review and live read-through. Preview integration is available. Production audio, independent NT2 assessment and learner trials remain open.
 
 | Trial | Entry bridge | Observe during the lesson | Hold back for a week |
 |---|---|---|---|

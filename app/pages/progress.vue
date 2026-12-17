@@ -160,6 +160,7 @@ const retrievalTrend = computed(() => {
       Your Dutch level
     </div>
     <h1>{{ overallLevel }} candidate</h1>
+    <PilotLink progress />
     <p class="muted">
       Based on your practice across all capabilities.
     </p>

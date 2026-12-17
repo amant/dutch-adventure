@@ -1,0 +1,2503 @@
+{
+  "introduceer-jezelf": [
+    {
+      "id": "discover",
+      "items": [
+        "intro-induction",
+        "intro-1"
+      ]
+    },
+    {
+      "id": "listen",
+      "items": [
+        "intro-listen-1"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "intro-2"
+      ]
+    },
+    {
+      "id": "automate",
+      "items": [
+        "intro-speed-1",
+        "intro-speed-2"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "intro-spell",
+        "intro-form"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "intro-3"
+      ]
+    }
+  ],
+  "een-dagje-uit": [
+    {
+      "id": "story",
+      "items": [
+        "story-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "story-detail",
+        "story-trip"
+      ]
+    }
+  ],
+  "koffie-bestellen": [
+    {
+      "id": "discover",
+      "items": [
+        "coffee-dialogue",
+        "coffee-phrases"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "coffee-plain-order",
+        "coffee-2",
+        "coffee-price",
+        "coffee-payment"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "coffee-listen-price",
+        "coffee-repeat"
+      ]
+    },
+    {
+      "id": "transfer",
+      "items": [
+        "coffee-transfer"
+      ]
+    }
+  ],
+  "de-weg-vragen": [
+    {
+      "id": "discover",
+      "items": [
+        "dir-induction",
+        "dir-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "dir-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "dir-speed-1",
+        "dir-speed-2",
+        "dir-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "dir-4",
+        "dir-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "dir-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "dir-map",
+        "dir-check"
+      ]
+    }
+  ],
+  "boodschappen-doen": [
+    {
+      "id": "discover",
+      "items": [
+        "sup-induction",
+        "sup-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "sup-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "sup-speed-1",
+        "sup-speed-2",
+        "sup-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "sup-4",
+        "sup-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "sup-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "sup-pack",
+        "sup-receipt"
+      ]
+    }
+  ],
+  "tijd-en-afspraken": [
+    {
+      "id": "discover",
+      "items": [
+        "time-induction",
+        "time-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "time-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "time-speed-1",
+        "time-speed-2",
+        "time-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "time-4",
+        "time-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "time-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "time-listen",
+        "time-counter"
+      ]
+    }
+  ],
+  "a1-survival-mission": [
+    {
+      "id": "mission",
+      "items": [
+        "a1-cap-1",
+        "a1-cap-time"
+      ]
+    },
+    {
+      "id": "street",
+      "items": [
+        "a1-cap-directions",
+        "a1-cap-route"
+      ]
+    },
+    {
+      "id": "checkout",
+      "items": [
+        "a1-cap-order",
+        "a1-cap-text"
+      ]
+    }
+  ],
+  "bakkerij": [
+    {
+      "id": "discover",
+      "items": [
+        "bakery-1"
+      ]
+    },
+    {
+      "id": "drill",
+      "items": [
+        "bakery-2"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "bakery-3"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "bakery-ingredients",
+        "bakery-choice"
+      ]
+    }
+  ],
+  "bel-de-dokter": [
+    {
+      "id": "discover",
+      "items": [
+        "doc-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "doc-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "doc-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "doc-4"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "doc-5"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "doc-time",
+        "doc-counter",
+        "doc-new-slot",
+        "doc-confirm"
+      ]
+    }
+  ],
+  "praten-over-je-dag": [
+    {
+      "id": "discover",
+      "items": [
+        "day-1"
+      ]
+    },
+    {
+      "id": "drill-separable",
+      "items": [
+        "day-2"
+      ]
+    },
+    {
+      "id": "drill-perfect",
+      "items": [
+        "day-3"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "day-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "day-change",
+        "day-followup"
+      ]
+    }
+  ],
+  "openbaar-vervoer-reizen": [
+    {
+      "id": "discover",
+      "items": [
+        "tran-induction",
+        "tran-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "tran-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "tran-speed-1",
+        "tran-speed-2",
+        "tran-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "tran-4",
+        "tran-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "tran-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "tran-platform",
+        "tran-message"
+      ]
+    }
+  ],
+  "woning-zoeken-en-huren": [
+    {
+      "id": "discover",
+      "items": [
+        "hou-induction",
+        "hou-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "hou-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "hou-speed-1",
+        "hou-speed-2",
+        "hou-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "hou-4",
+        "hou-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "hou-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "hou-costs",
+        "hou-view"
+      ]
+    }
+  ],
+  "verleden-tijd-en-verhalen": [
+    {
+      "id": "discover",
+      "items": [
+        "ovt-induction",
+        "ovt-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "ovt-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "ovt-speed-1",
+        "ovt-speed-2",
+        "ovt-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "ovt-4",
+        "ovt-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "ovt-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "ovt-order",
+        "ovt-story"
+      ]
+    }
+  ],
+  "a2-verhuisdag-capstone": [
+    {
+      "id": "mission",
+      "items": [
+        "a2-cap-platform",
+        "a2-cap-1"
+      ]
+    },
+    {
+      "id": "viewing",
+      "items": [
+        "a2-cap-reschedule",
+        "a2-cap-slot",
+        "a2-cap-confirm"
+      ]
+    },
+    {
+      "id": "neighbour",
+      "items": [
+        "a2-cap-story"
+      ]
+    }
+  ],
+  "opinions-en-redenen": [
+    {
+      "id": "discover",
+      "items": [
+        "opinion-induction",
+        "discover-1"
+      ]
+    },
+    {
+      "id": "listen",
+      "items": [
+        "opinion-listen-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "understand-1"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "retrieve-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "transform-1"
+      ]
+    },
+    {
+      "id": "automate",
+      "items": [
+        "opinion-speed-1",
+        "opinion-speed-2"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "personalise-1"
+      ]
+    },
+    {
+      "id": "review",
+      "items": [
+        "review-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "opinion-club"
+      ]
+    }
+  ],
+  "huisbaas-verwarming": [
+    {
+      "id": "understand",
+      "items": [
+        "landlord-1"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "landlord-2"
+      ]
+    },
+    {
+      "id": "final",
+      "items": [
+        "landlord-agreement",
+        "landlord-3"
+      ]
+    }
+  ],
+  "klagen-over-hotel": [
+    {
+      "id": "discover",
+      "items": [
+        "hotel-1"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "hotel-2"
+      ]
+    },
+    {
+      "id": "request",
+      "items": [
+        "hotel-3"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "hotel-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "hotel-offer",
+        "hotel-counter"
+      ]
+    }
+  ],
+  "twijfel-uiten": [
+    {
+      "id": "discover",
+      "items": [
+        "doubt-1"
+      ]
+    },
+    {
+      "id": "automate",
+      "items": [
+        "doubt-2",
+        "doubt-3"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "doubt-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "doubt-settled",
+        "doubt-followup"
+      ]
+    }
+  ],
+  "ideeen-verbinden": [
+    {
+      "id": "discover",
+      "items": [
+        "pro-ind-1"
+      ]
+    },
+    {
+      "id": "drill",
+      "items": [
+        "pro-d-1",
+        "pro-d-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "pro-r-1"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "pro-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "pro-rewrite"
+      ]
+    }
+  ],
+  "zakelijke-e-mails-en-verzoeken": [
+    {
+      "id": "discover",
+      "items": [
+        "mail-induction",
+        "mail-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "mail-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "mail-speed-1",
+        "mail-speed-2",
+        "mail-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "mail-4",
+        "mail-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "mail-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "mail-attachment"
+      ]
+    }
+  ],
+  "instemmen-en-weerleggen": [
+    {
+      "id": "discover",
+      "items": [
+        "deb-induction",
+        "deb-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "deb-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "deb-speed-1",
+        "deb-speed-2",
+        "deb-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "deb-4",
+        "deb-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "deb-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "deb-club"
+      ]
+    }
+  ],
+  "gemeente-en-instanties": [
+    {
+      "id": "discover",
+      "items": [
+        "civ-induction",
+        "civ-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "civ-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "civ-speed-1",
+        "civ-speed-2",
+        "civ-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "civ-4",
+        "civ-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "civ-6"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "civ-proof",
+        "civ-relay"
+      ]
+    }
+  ],
+  "b1-reparatie-regelen": [
+    {
+      "id": "call",
+      "items": [
+        "b1-cap-offer",
+        "b1-cap-counter"
+      ]
+    },
+    {
+      "id": "agreement",
+      "items": [
+        "b1-cap-change",
+        "b1-cap-repair"
+      ]
+    },
+    {
+      "id": "writing",
+      "items": [
+        "b1-cap-mail"
+      ]
+    }
+  ],
+  "werkoverleg": [
+    {
+      "id": "discover",
+      "items": [
+        "work-1"
+      ]
+    },
+    {
+      "id": "listening",
+      "items": [
+        "work-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "work-3"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "work-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "work-constraint",
+        "work-compromise"
+      ]
+    }
+  ],
+  "nieuws-lezen": [
+    {
+      "id": "reading",
+      "items": [
+        "news-1"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "news-2"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "news-decision",
+        "news-brief"
+      ]
+    }
+  ],
+  "nieuws-samenvatten": [
+    {
+      "id": "listen",
+      "items": [
+        "news-sum-1"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "news-sum-2"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "news-source-brief"
+      ]
+    }
+  ],
+  "indirecte-rede": [
+    {
+      "id": "discover",
+      "items": [
+        "rep-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "rep-inf-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "rep-d-1",
+        "rep-d-2",
+        "rep-d-3"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "rep-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "rep-client"
+      ]
+    }
+  ],
+  "mediating-information": [
+    {
+      "id": "letter",
+      "items": [
+        "med-1"
+      ]
+    },
+    {
+      "id": "challenge",
+      "items": [
+        "med-2"
+      ]
+    },
+    {
+      "id": "personal",
+      "items": [
+        "med-3"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "med-visitor",
+        "med-visitor-reply"
+      ]
+    }
+  ],
+  "debat-thuiswerken": [
+    {
+      "id": "discover",
+      "items": [
+        "debate-1"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "items": [
+        "debate-2"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "debate-3"
+      ]
+    },
+    {
+      "id": "final-challenge",
+      "items": [
+        "debate-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "debate-cost"
+      ]
+    }
+  ],
+  "presenteren": [
+    {
+      "id": "understand",
+      "items": [
+        "pres-1"
+      ]
+    },
+    {
+      "id": "automate",
+      "items": [
+        "pres-2",
+        "pres-3"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "pres-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "pres-question",
+        "pres-answer"
+      ]
+    }
+  ],
+  "diplomatie-en-professionaliteit": [
+    {
+      "id": "discover",
+      "items": [
+        "soft-induction"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "soft-id-1"
+      ]
+    },
+    {
+      "id": "reframe",
+      "items": [
+        "reframe-1",
+        "reframe-2"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "dip-pers-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "dip-limit"
+      ]
+    }
+  ],
+  "salarisverhandeling": [
+    {
+      "id": "understand",
+      "items": [
+        "salary-1"
+      ]
+    },
+    {
+      "id": "flex",
+      "items": [
+        "salary-2"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "salary-3"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "salary-deal"
+      ]
+    }
+  ],
+  "b2-professional-integration": [
+    {
+      "id": "mission",
+      "items": [
+        "b2-cap-1",
+        "b2-cap-objection"
+      ]
+    },
+    {
+      "id": "offer",
+      "items": [
+        "b2-cap-proposal",
+        "b2-cap-revise",
+        "b2-cap-summary"
+      ]
+    }
+  ],
+  "b2-buurtbesluit": [
+    {
+      "id": "brief",
+      "items": [
+        "civic-sources",
+        "civic-resident",
+        "civic-position"
+      ]
+    },
+    {
+      "id": "budget",
+      "items": [
+        "civic-decision"
+      ]
+    }
+  ],
+  "formeel-vs-informeel": [
+    {
+      "id": "discover",
+      "items": [
+        "formal-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "formal-2"
+      ]
+    },
+    {
+      "id": "automate",
+      "items": [
+        "formal-3",
+        "formal-4"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "formal-5"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "formal-neighbour"
+      ]
+    }
+  ],
+  "toekomst-speculeren": [
+    {
+      "id": "discover",
+      "items": [
+        "spec-1"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "spec-2",
+        "spec-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "spec-4"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "spec-5"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "spec-risk"
+      ]
+    }
+  ],
+  "sociale-nuances": [
+    {
+      "id": "discover",
+      "items": [
+        "sn-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "sn-2b"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "sn-2",
+        "sn-3"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "items": [
+        "sn-4"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "sn-5"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "sn-guest"
+      ]
+    }
+  ],
+  "dutch-workplace": [
+    {
+      "id": "shadow",
+      "items": [
+        "work-shadow-1"
+      ]
+    },
+    {
+      "id": "flex",
+      "items": [
+        "work-flex-1"
+      ]
+    },
+    {
+      "id": "mission",
+      "items": [
+        "work-mission-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "delay-update"
+      ]
+    }
+  ],
+  "logical-flow": [
+    {
+      "id": "discovery",
+      "items": [
+        "arg-1"
+      ]
+    },
+    {
+      "id": "drill",
+      "items": [
+        "arg-2",
+        "arg-3"
+      ]
+    },
+    {
+      "id": "persuasion",
+      "items": [
+        "arg-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "argument-ballot"
+      ]
+    }
+  ],
+  "synthesizing-dutch": [
+    {
+      "id": "warmup",
+      "items": [
+        "syn-1"
+      ]
+    },
+    {
+      "id": "recombine",
+      "items": [
+        "syn-2",
+        "syn-3"
+      ]
+    },
+    {
+      "id": "final",
+      "items": [
+        "syn-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "syn-brief"
+      ]
+    }
+  ],
+  "sentence-morphing-agility": [
+    {
+      "id": "morphing-1",
+      "items": [
+        "morph-drill-1"
+      ]
+    },
+    {
+      "id": "morphing-2",
+      "items": [
+        "morph-drill-2"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "morph-lay"
+      ]
+    }
+  ],
+  "the-art-of-persuasion": [
+    {
+      "id": "persuasion-1",
+      "items": [
+        "persuasion-cloze-1"
+      ]
+    },
+    {
+      "id": "persuasion-2",
+      "items": [
+        "debate-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "persuade-club"
+      ]
+    }
+  ],
+  "advanced-paraphrasing": [
+    {
+      "id": "pivot",
+      "items": [
+        "para-1"
+      ]
+    },
+    {
+      "id": "flex",
+      "items": [
+        "para-2",
+        "para-3"
+      ]
+    },
+    {
+      "id": "synonym",
+      "items": [
+        "para-4"
+      ]
+    },
+    {
+      "id": "final-para",
+      "items": [
+        "para-5"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "para-customer"
+      ]
+    }
+  ],
+  "linguistic-register": [
+    {
+      "id": "register-intro",
+      "items": [
+        "register-info-1"
+      ]
+    },
+    {
+      "id": "register-idioms",
+      "items": [
+        "register-idiom-1"
+      ]
+    },
+    {
+      "id": "register-switcher",
+      "items": [
+        "register-switch-1"
+      ]
+    },
+    {
+      "id": "register-final",
+      "items": [
+        "register-mission-1"
+      ]
+    },
+    {
+      "id": "register-switch",
+      "items": [
+        "register-mission-2"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "register-neighbour"
+      ]
+    }
+  ],
+  "zelfcorrectie": [
+    {
+      "id": "discover",
+      "items": [
+        "correct-1"
+      ]
+    },
+    {
+      "id": "teacher-mode",
+      "items": [
+        "correct-2"
+      ]
+    },
+    {
+      "id": "transformation",
+      "items": [
+        "correct-3",
+        "correct-4"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "correct-5"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "repair-correction"
+      ]
+    }
+  ],
+  "omschrijving-en-flexibiliteit": [
+    {
+      "id": "discover",
+      "items": [
+        "circ-1"
+      ]
+    },
+    {
+      "id": "practice",
+      "items": [
+        "circ-2",
+        "circ-3"
+      ]
+    },
+    {
+      "id": "transformation",
+      "items": [
+        "circ-4"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "circ-5"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "circ-object"
+      ]
+    }
+  ],
+  "de-ziel-van-het-nederlands": [
+    {
+      "id": "discover",
+      "items": [
+        "nuance-1"
+      ]
+    },
+    {
+      "id": "practice",
+      "items": [
+        "nuance-2",
+        "nuance-3"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "nuance-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "particle-urgency"
+      ]
+    }
+  ],
+  "professionele-precisie": [
+    {
+      "id": "discover",
+      "items": [
+        "coll-1"
+      ]
+    },
+    {
+      "id": "practice",
+      "items": [
+        "coll-2",
+        "coll-decision-process",
+        "coll-3"
+      ]
+    },
+    {
+      "id": "transformation",
+      "items": [
+        "coll-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "coll-meeting"
+      ]
+    }
+  ],
+  "native-mirroring-challenge": [
+    {
+      "id": "mirror-1",
+      "items": [
+        "mir-1",
+        "mir-2"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "mirror-repair"
+      ]
+    }
+  ],
+  "precision-and-nuance": [
+    {
+      "id": "reflexive-discovery",
+      "items": [
+        "refl-1"
+      ]
+    },
+    {
+      "id": "precision-drills",
+      "items": [
+        "prec-1",
+        "prec-2"
+      ]
+    },
+    {
+      "id": "fixed-prepositions",
+      "items": [
+        "prep-1",
+        "prep-2"
+      ]
+    },
+    {
+      "id": "final-mission",
+      "items": [
+        "prec-mission"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "prec-neighbour"
+      ]
+    }
+  ],
+  "reading-between-the-lines": [
+    {
+      "id": "inference-discovery",
+      "items": [
+        "inf-1",
+        "inf-2"
+      ]
+    },
+    {
+      "id": "pragmatic-particles",
+      "items": [
+        "part-1"
+      ]
+    },
+    {
+      "id": "nuance-production",
+      "items": [
+        "nuance-1"
+      ]
+    },
+    {
+      "id": "final-mission",
+      "items": [
+        "subtle-mission"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "inf-verify"
+      ]
+    }
+  ],
+  "the-art-of-understatement": [
+    {
+      "id": "discover",
+      "items": [
+        "under-1"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "under-2",
+        "under-3"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "under-4"
+      ]
+    },
+    {
+      "id": "conversation",
+      "items": [
+        "under-5"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "under-context",
+        "under-clarify"
+      ]
+    }
+  ],
+  "the-art-of-logical-flow": [
+    {
+      "id": "discover",
+      "items": [
+        "flow-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "flow-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "flow-3"
+      ]
+    },
+    {
+      "id": "conversation",
+      "items": [
+        "flow-4"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "flow-decision"
+      ]
+    }
+  ],
+  "het-woordje-er": [
+    {
+      "id": "discover",
+      "items": [
+        "er-induction"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "er-role-1",
+        "er-role-2"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "er-pos-1",
+        "er-pos-2"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "er-prep-1"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "er-pers-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "er-borrow"
+      ]
+    }
+  ],
+  "formeel-nederlands-en-nominalisatie": [
+    {
+      "id": "discover",
+      "items": [
+        "nom-ind-1"
+      ]
+    },
+    {
+      "id": "drill",
+      "items": [
+        "nom-d-1",
+        "nom-d-2"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "nom-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "nom-resident"
+      ]
+    }
+  ],
+  "de-lijdende-vorm": [
+    {
+      "id": "discover",
+      "items": [
+        "pass-ind-1"
+      ]
+    },
+    {
+      "id": "drill",
+      "items": [
+        "pass-d-1",
+        "pass-d-2"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "pass-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "pass-resident"
+      ]
+    }
+  ],
+  "hypothetische-scenario-s": [
+    {
+      "id": "discover",
+      "items": [
+        "hypo-ind-1"
+      ]
+    },
+    {
+      "id": "morph",
+      "items": [
+        "hypo-m-1"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "hypo-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "hypo-budget"
+      ]
+    }
+  ],
+  "betrekkelijke-bijzinnen": [
+    {
+      "id": "discover",
+      "items": [
+        "rel-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "rel-inf-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "rel-d-1",
+        "rel-d-2",
+        "rel-d-3",
+        "rel-d-4"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "rel-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "rel-distinguish"
+      ]
+    }
+  ],
+  "om-te-infinitief": [
+    {
+      "id": "discover",
+      "items": [
+        "inf-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "inf-inf-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "inf-d-1",
+        "inf-d-2",
+        "inf-d-3",
+        "inf-d-4"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "inf-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "inf-purpose"
+      ]
+    }
+  ],
+  "dubbele-infinitief-ipp": [
+    {
+      "id": "discover",
+      "items": [
+        "ipp-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "ipp-inf-1",
+        "ipp-inf-2"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "ipp-d-1",
+        "ipp-d-2",
+        "ipp-d-3",
+        "ipp-d-4",
+        "ipp-d-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "ipp-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "ipp-follow"
+      ]
+    }
+  ],
+  "toegevende-verbanden-contrast": [
+    {
+      "id": "discover",
+      "items": [
+        "conc-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "conc-inf-1",
+        "conc-inf-2"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "conc-d-1",
+        "conc-d-2",
+        "conc-d-3",
+        "conc-d-4",
+        "conc-d-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "conc-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "conc-vote"
+      ]
+    }
+  ],
+  "deelwoordconstructies-gerundivum": [
+    {
+      "id": "discover",
+      "items": [
+        "part-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "part-inf-1",
+        "part-inf-2"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "part-d-1",
+        "part-d-2",
+        "part-d-3",
+        "part-d-4",
+        "part-d-5"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "part-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "part-plain"
+      ]
+    }
+  ],
+  "correlatieve-voegwoorden-balans": [
+    {
+      "id": "discover",
+      "items": [
+        "corr-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "corr-inf-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "corr-d-1",
+        "corr-d-2",
+        "corr-d-3",
+        "corr-d-4",
+        "corr-d-5",
+        "corr-d-6"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "corr-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "corr-balance"
+      ]
+    }
+  ],
+  "voorwaardelijke-beperkende-verbanden": [
+    {
+      "id": "discover",
+      "items": [
+        "cond-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "cond-inf-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "cond-d-1",
+        "cond-d-2",
+        "cond-d-3",
+        "cond-d-4",
+        "cond-d-5",
+        "cond-d-6"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "cond-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "cond-change"
+      ]
+    }
+  ],
+  "oorzaak-gevolg-doel": [
+    {
+      "id": "discover",
+      "items": [
+        "caus-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "caus-inf-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "caus-d-1",
+        "caus-d-2",
+        "caus-d-3",
+        "caus-d-4",
+        "caus-d-5",
+        "caus-d-6",
+        "caus-d-7",
+        "caus-d-8"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "caus-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "caus-explain"
+      ]
+    }
+  ],
+  "scheidbare-onscheidbare-werkwoorden": [
+    {
+      "id": "discover",
+      "items": [
+        "prefix-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "prefix-inf-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "prefix-d-1",
+        "prefix-d-2",
+        "prefix-d-3",
+        "prefix-d-4",
+        "prefix-d-5",
+        "prefix-d-6",
+        "prefix-d-7",
+        "prefix-d-8"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "prefix-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "prefix-hear",
+        "prefix-reuse"
+      ]
+    }
+  ],
+  "middenveld-syntaxis-tmp": [
+    {
+      "id": "discover",
+      "items": [
+        "midfield-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "midfield-und-1"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "midfield-d-1",
+        "midfield-d-2",
+        "midfield-d-3",
+        "midfield-d-4",
+        "midfield-d-5",
+        "midfield-d-6",
+        "midfield-d-7",
+        "midfield-d-8"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "midfield-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "mid-highlight"
+      ]
+    }
+  ],
+  "vaste-voorzetsels-regimes": [
+    {
+      "id": "discover",
+      "items": [
+        "fixed-prep-ind-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "fixed-prep-und-1"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "fixed-prep-d-1",
+        "fixed-prep-d-2",
+        "fixed-prep-d-3",
+        "fixed-prep-d-4",
+        "fixed-prep-d-5",
+        "fixed-prep-d-6",
+        "fixed-prep-d-7",
+        "fixed-prep-d-8",
+        "fixed-prep-d-9",
+        "fixed-prep-d-10"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "fixed-prep-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "prep-action"
+      ]
+    }
+  ],
+  "pronominale-adverbia-splitsing": [
+    {
+      "id": "discover",
+      "items": [
+        "pronominal-split-info-1",
+        "pronominal-split-induct-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "pronominal-split-dialogue-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "pronominal-split-d-1",
+        "pronominal-split-d-2",
+        "pronominal-split-d-3",
+        "pronominal-split-d-4",
+        "pronominal-split-d-5",
+        "pronominal-split-d-6",
+        "pronominal-split-d-7",
+        "pronominal-split-d-8"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "pronominal-split-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "split-reference"
+      ]
+    }
+  ],
+  "aspectuele-werkwoorden-duurconstructies": [
+    {
+      "id": "discover",
+      "items": [
+        "aspect-info-1",
+        "aspect-induct-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "aspect-scenario-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "aspect-d-1",
+        "aspect-d-2",
+        "aspect-d-3",
+        "aspect-d-4",
+        "aspect-d-5",
+        "aspect-d-6",
+        "aspect-d-7",
+        "aspect-d-8"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "aspect-p-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "aspect-timing"
+      ]
+    }
+  ],
+  "modale-partikels-schakering": [
+    {
+      "id": "discover",
+      "items": [
+        "modal-part-info-1",
+        "modal-part-induct-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "modal-part-scenario-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "modal-p-d1",
+        "modal-p-d2",
+        "modal-p-d3",
+        "modal-p-d4",
+        "modal-p-d5",
+        "modal-p-d6",
+        "modal-p-d7",
+        "modal-p-d8"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "modal-p-pers-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "modal-recheck"
+      ]
+    }
+  ],
+  "topicalisatie-en-focus": [
+    {
+      "id": "discover",
+      "items": [
+        "topical-info-1",
+        "topical-induct-1"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "topical-scenario-1"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "topical-d1",
+        "topical-d2",
+        "topical-d3",
+        "topical-d4",
+        "topical-d5",
+        "topical-d6",
+        "topical-d7",
+        "topical-d8"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "topical-pers-1"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "focus-correct"
+      ]
+    }
+  ],
+  "piraten-en-maritieme-zeevaart": [
+    {
+      "id": "discover",
+      "items": [
+        "mar-induction",
+        "mar-info-1",
+        "mar-info-2"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "mar-reading"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "mar-speed-1",
+        "mar-speed-2",
+        "mar-speed-3",
+        "mar-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "mar-4",
+        "mar-5",
+        "mar-6"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "mar-7"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "mar-caption"
+      ]
+    }
+  ],
+  "totaalvoetbal-en-johan-cruijff": [
+    {
+      "id": "discover",
+      "items": [
+        "cruyff-induction",
+        "cruyff-info-1",
+        "cruyff-info-2"
+      ]
+    },
+    {
+      "id": "understand",
+      "items": [
+        "cruyff-reading"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "items": [
+        "cruyff-speed-1",
+        "cruyff-speed-2",
+        "cruyff-speed-3",
+        "cruyff-speed-4",
+        "cruyff-3"
+      ]
+    },
+    {
+      "id": "transform",
+      "items": [
+        "cruyff-4",
+        "cruyff-5",
+        "cruyff-6",
+        "cruyff-7"
+      ]
+    },
+    {
+      "id": "personalise",
+      "items": [
+        "cruyff-8"
+      ]
+    },
+    {
+      "id": "field-practice",
+      "items": [
+        "football-friend"
+      ]
+    }
+  ],
+  "a1-afspraak-bibliotheek": [
+    {
+      "id": "invitation",
+      "items": [
+        "parallel-a1-time",
+        "parallel-a1-confirm"
+      ]
+    }
+  ],
+  "a2-afspraak-verzetten": [
+    {
+      "id": "appointment",
+      "items": [
+        "parallel-a2-call",
+        "parallel-a2-slot",
+        "parallel-a2-note"
+      ]
+    }
+  ],
+  "b1-vrijwilligersdienst": [
+    {
+      "id": "club",
+      "items": [
+        "parallel-b1-need",
+        "parallel-b1-counter",
+        "parallel-b1-agreement",
+        "parallel-b1-confirm"
+      ]
+    }
+  ],
+  "b2-advies-herzien": [
+    {
+      "id": "board",
+      "items": [
+        "parallel-b2-brief",
+        "parallel-b2-voice",
+        "parallel-b2-advice"
+      ]
+    }
+  ],
+  "b2-onderhandel-opnieuw": [
+    {
+      "id": "training",
+      "items": [
+        "parallel-b2-work",
+        "parallel-b2-work-response"
+      ]
+    }
+  ]
+}

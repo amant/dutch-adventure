@@ -106,6 +106,7 @@ const wordFamily = computed(() => {
       Language Graph
     </div>
     <h1>Vocabulary Library</h1>
+    <PilotLink resources />
     <p class="muted">
       Every word you've encountered and your current mastery across all dimensions.
     </p>

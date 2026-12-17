@@ -43,6 +43,8 @@ export interface Redline {
 }
 
 export interface LearnerMemory {
+  schemaVersion?: number;
+  contentVersion?: number;
   overall: Record<SkillDimension, number>;
   vocabulary: Record<string, ConceptState>;
   grammar: Record<string, ConceptState>;
@@ -432,6 +434,12 @@ export type PracticeRating = 'Independent' | 'With support' | 'Try again';
 export type PracticeCriterion = 'understanding' | 'purpose' | 'clarity' | 'interaction';
 
 export interface Attempt {
+  itemId?: string;
+  contentVersion?: number;
+  schemaVersion?: number;
+  modality?: 'typed' | 'voice' | 'choice';
+  support?: string[];
+  responseSeconds?: number;
   reflection?: Partial<Record<PracticeCriterion, PracticeRating>>;
   exerciseId: string;
   answer: string;
@@ -440,6 +448,10 @@ export interface Attempt {
 }
 
 export interface PersistedSession {
+  schemaVersion?: number;
+  contentVersion?: number;
+  completedItems?: string[];
+  completedStages?: string[];
   chapterSlug: string;
   stageId?: string;
   exerciseId?: string;
@@ -449,4 +461,66 @@ export interface PersistedSession {
   completed: boolean;
   completedAt?: string;
   memory: LearnerMemory;
+}
+
+export type PilotPhase =
+  | 'entry'
+  | 'gist'
+  | 'detail'
+  | 'build'
+  | 'exchange'
+  | 'write'
+  | 'transfer'
+  | 'reflect'
+  | 'day1'
+  | 'day3'
+  | 'day7'
+  | 'day14'
+  | 'day30';
+export interface PilotPrompt {
+  prompt: string;
+  models: string[];
+  repair: string;
+  near?: Record<string, string>;
+}
+export interface PilotLesson {
+  id: string;
+  level: CEFR;
+  title: string;
+  minutes: number;
+  outcome: string;
+  scales: string[];
+  prerequisites: string[];
+  baseline: string;
+  review: string;
+  support: string;
+  bridge: string;
+  forms: { productive: string[]; receptive: string[]; optional: string[] };
+  required: string[];
+  sound: string;
+  grammar: string;
+  text: string;
+  track: string;
+  recording?: {
+    src: string;
+    speakers: string[];
+    rights: string;
+    consent: string;
+    approvedOn: string;
+    regions: [number, number][];
+  };
+  entry: PilotPrompt;
+  gist: PilotPrompt;
+  detail: PilotPrompt;
+  build: PilotPrompt;
+  personal: string;
+  exchange: string;
+  write: string;
+  models: string[];
+  transfer: string;
+  reviewPrompts: [string, string, string, string];
+  rubric: string[];
+  source: string;
+  version: number;
+  audience: 'learner';
 }

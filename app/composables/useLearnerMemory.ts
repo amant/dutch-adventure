@@ -1,3 +1,4 @@
+import { version, saveVersioned } from '~/utils/courseSave';
 import type { LearnerMemory, SkillDimension, ConceptState, Feedback } from '~/types/learning';
 
 const storageKey = 'dutch-adventure-memory';
@@ -27,6 +28,7 @@ const emptyConcept = (): ConceptState => ({
 });
 
 const emptyMemory = (): LearnerMemory => ({
+  ...version,
   overall: {
     recognition: 0,
     meaning: 0,
@@ -72,7 +74,7 @@ export function useLearnerMemory() {
         }
         const normalizeConcepts = (concepts: unknown): Record<string, ConceptState> => {
           if (!concepts || typeof concepts !== 'object') return {};
-          return Object.fromEntries(Object.entries(concepts as Record<string, Partial<ConceptState>>).map(([key, concept]) => [
+          return Object.fromEntries(Object.entries(concepts as Record<string, Partial<ConceptState>>).filter(([, item]) => item && typeof item === 'object').map(([key, concept]) => [
             key,
             {
               ...emptyConcept(),
@@ -86,7 +88,7 @@ export function useLearnerMemory() {
         if (parsed.vocabulary) fresh.vocabulary = normalizeConcepts(parsed.vocabulary);
         if (parsed.grammar) fresh.grammar = normalizeConcepts(parsed.grammar);
         if (parsed.idioms) fresh.idioms = normalizeConcepts(parsed.idioms);
-        if (parsed.recentRedlines) fresh.recentRedlines = parsed.recentRedlines;
+        if (Array.isArray(parsed.recentRedlines)) fresh.recentRedlines = parsed.recentRedlines;
         memory.value = fresh;
       }
     } catch { /* Fail safe */ }
@@ -203,7 +205,7 @@ export function useLearnerMemory() {
     if (idioms) idioms.forEach(i => updateConcept(i, next.idioms, verifiedIdioms.includes(i)));
 
     memory.value = next;
-    if (import.meta.client) localStorage.setItem(storageKey, JSON.stringify(next));
+    if (import.meta.client) saveVersioned(storageKey, next);
   }
 
   function recordExposure(word: string) {
@@ -213,7 +215,7 @@ export function useLearnerMemory() {
     next.vocabulary[word].encounters++;
     next.vocabulary[word].lastEncountered = new Date().toISOString();
     memory.value = next;
-    if (import.meta.client) localStorage.setItem(storageKey, JSON.stringify(next));
+    if (import.meta.client) saveVersioned(storageKey, next);
   }
 
   function reset() {

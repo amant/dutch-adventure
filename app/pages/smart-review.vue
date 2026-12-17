@@ -134,6 +134,7 @@ function retry() {
 <template>
   <div v-if="session">
     <h3>Smart Review</h3>
+    <PilotLink />
     <section
       v-if="session.state?.value?.completed"
       class="card completion"

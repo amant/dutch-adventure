@@ -162,6 +162,7 @@ const masteredCount = computed(() => {
     <!-- Daily Routine Path -->
     <div class="section-container daily-path-section">
       <DailyPath />
+      <PilotLink />
     </div>
 
     <!-- Actionable Bottlenecks (Anime Alert Cards) -->

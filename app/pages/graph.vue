@@ -72,6 +72,7 @@ const suggestedChapter = computed(() => {
           Language Graph
         </div>
         <h1>Your Dutch Network</h1>
+    <PilotLink progress />
         <p class="muted">
           Every concept you learn connects to another. Watch your network grow as you build capabilities.
         </p>

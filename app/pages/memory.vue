@@ -103,6 +103,7 @@ const startStage6 = (candidate: typeof stage6Candidates.value[0]) => {
       MEMORY LABORATORY
     </div>
     <h1>Delayed Retrieval & Decay Watch</h1>
+    <PilotLink />
     <p class="muted">
       Stage 6: Reactivate concepts through delayed retrieval to forge unbreakable long-term conversational reflexes.
     </p>

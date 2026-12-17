@@ -1,5 +1,11 @@
+import { parallelPractice } from './app/data/parallelPractice';
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  ignore: ['**/__tests__/**'],
+  nitro: {
+    prerender: { routes: parallelPractice.map(chapter => '/chapter/' + chapter.slug) },
+  },
   devtools: { enabled: true },
   css: [
     '~/assets/scss/main.scss',

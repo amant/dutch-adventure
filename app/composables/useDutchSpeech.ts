@@ -74,7 +74,7 @@ export function useDutchSpeech() {
     const turns: { speaker: string; text: string }[] = [];
     if (options.dialogue) {
       for (const line of text.split('\n').map(line => line.trim()).filter(Boolean)) {
-        const label = /^([AB]):\s*/.exec(line);
+        const label = /^([ABC]):\s*/.exec(line);
         const content = label ? line.slice(label[0].length) : line;
         const previous = turns.at(-1);
         if (previous && (!label || previous.speaker === label[1])) previous.text += ' ' + content;
@@ -97,14 +97,15 @@ export function useDutchSpeech() {
         return;
       }
       const isSecondSpeaker = turn.speaker === 'B';
-      const voice = (isSecondSpeaker && secondary) || primary;
+      const third = voices.value.find(v => v.voiceURI !== primary?.voiceURI && v.voiceURI !== secondary?.voiceURI);
+      const voice = (turn.speaker === 'C' && third) || (isSecondSpeaker && secondary) || primary;
       let pending = sentences.length;
       for (const sentence of sentences) {
         const utterance = new SpeechSynthesisUtterance(sentence);
         utterance.voice = voice;
         utterance.lang = voice?.lang.replace('_', '-') ?? 'nl-NL';
         utterance.rate = rate;
-        utterance.pitch = isSecondSpeaker && !secondary ? 1.12 : 1;
+        utterance.pitch = turn.speaker === 'C' && !third ? 0.88 : isSecondSpeaker && !secondary ? 1.12 : 1;
         const onDone = () => {
           if (mySession !== sessionId || --pending > 0) return;
           if (index + 1 < turns.length) turnTimer = setTimeout(() => playTurn(index + 1), 300);

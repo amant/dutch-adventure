@@ -21,7 +21,7 @@ describe('smart-review page', () => {
   });
 
   it('builds a fallback review chapter when memory is empty', async () => {
-    routeMock.mockReturnValue({ query: {} });
+    routeMock.mockReturnValue({ matched: [], query: {} });
 
     const wrapper = await mountSuspended(SmartReviewPage);
 
@@ -31,7 +31,7 @@ describe('smart-review page', () => {
   });
 
   it('advances to the next exercise', async () => {
-    routeMock.mockReturnValue({ query: {} });
+    routeMock.mockReturnValue({ matched: [], query: {} });
 
     const wrapper = await mountSuspended(SmartReviewPage);
     await wrapper.findAll('button').find(b => b.text().includes('ready to continue'))!.trigger('click');
@@ -43,7 +43,7 @@ describe('smart-review page', () => {
     vi.useFakeTimers();
     const { memory } = useLearnerMemory();
     memory.value.vocabulary['zijn'] = mkState({ production: 10, automaticity: 10 });
-    routeMock.mockReturnValue({ query: { mode: 'speed' } });
+    routeMock.mockReturnValue({ matched: [], query: { mode: 'speed' } });
 
     const wrapper = await mountSuspended(SmartReviewPage);
 
@@ -59,7 +59,7 @@ describe('smart-review page', () => {
       target: 'Ik heb een goede dag gehad.',
       skills: ['production'],
     }));
-    routeMock.mockReturnValue({ query: { mode: 'custom' } });
+    routeMock.mockReturnValue({ matched: [], query: { mode: 'custom' } });
 
     const wrapper = await mountSuspended(SmartReviewPage);
 
@@ -68,7 +68,7 @@ describe('smart-review page', () => {
   });
 
   it('renders a sandbox mission with fallback concepts when memory is empty', async () => {
-    routeMock.mockReturnValue({ query: { mode: 'sandbox', scenario: 'I am at a conference' } });
+    routeMock.mockReturnValue({ matched: [], query: { mode: 'sandbox', scenario: 'I am at a conference' } });
 
     const wrapper = await mountSuspended(SmartReviewPage);
 

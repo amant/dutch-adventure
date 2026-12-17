@@ -21,6 +21,7 @@ function reset() {
         AUTHENTIC TEXT EXPLORER
       </div>
       <h1>Custom Dutch Reader</h1>
+    <PilotLink resources />
       <p class="muted">
         Paste any Dutch text below (news, articles, stories, emails). We'll highlight words based on your current knowledge log and identify frontier vocabulary to activate.
       </p>

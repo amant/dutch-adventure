@@ -3,6 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "course:report": "jiti scripts/course.ts",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
@@ -29,6 +30,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.4.11",
     "happy-dom": "^21.0.4",
+    "jiti": "2.7.0",
     "oxfmt": "^0.27.0",
     "oxlint": "^1.31.0",
     "sass": "^1.89.2",
