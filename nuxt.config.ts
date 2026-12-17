@@ -2,6 +2,7 @@ import { parallelPractice } from './app/data/parallelPractice';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  ssr: false,
   ignore: ['**/__tests__/**'],
   nitro: {
     prerender: { routes: parallelPractice.map(chapter => '/chapter/' + chapter.slug) },
