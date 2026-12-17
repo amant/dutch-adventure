@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { CourseSense } from '~/data/course/lexicon';
 import type { PilotLesson, PilotPhase } from '~/types/learning';
-import { steps, assess, promptFor, type Work } from '~/utils/pilotEvidence';
+import { steps, assess, promptFor, hasEntryText, type Work } from '~/utils/pilotEvidence';
 import { startExchange } from '~/utils/pilotDialogue';
-const props = defineProps<{ lesson: PilotLesson; work: Work }>();
+const props = defineProps<{ lesson: PilotLesson; work: Work; vocabulary?: CourseSense }>();
 const emit = defineEmits<{ close: [] }>();
 const w = computed(() => props.work);
 const phase = computed(() => w.value.phase);
@@ -15,6 +16,7 @@ const partner = ref(
   (phase.value === 'exchange' || phase.value === 'day7') && last.value?.mode === 'partner',
 );
 const heading = ref<HTMLElement>();
+const title = ref<HTMLElement>();
 const labels: Record<string, string> = {
   entry: 'Start here',
   gist: 'Listen for the main idea',
@@ -28,8 +30,7 @@ const labels: Record<string, string> = {
 const textVisible = computed(
   () =>
     phase.value === 'build' ||
-    (['entry', 'exchange', 'write'].includes(phase.value) &&
-      ['a2-34', 'b1-10', 'b2-40'].includes(props.lesson.id)),
+    (['entry', 'exchange', 'write'].includes(phase.value) && hasEntryText(props.lesson)),
 );
 function support(label: string) {
   if (!w.value.support.includes(label)) w.value.support.push(label);
@@ -43,6 +44,7 @@ function activity() {
 }
 onMounted(() => {
   tick = Date.now();
+  title.value?.focus();
 });
 function save() {
   const work = w.value;
@@ -124,7 +126,7 @@ const chosenModels = computed(() => {
   <article @keydown="activity" @click="activity">
     <button @click="emit('close')">← All lessons</button>
     <p class="eyebrow">{{ lesson.id }} · {{ lesson.minutes }} min</p>
-    <h1>{{ lesson.title }}</h1>
+    <h1 ref="title" tabindex="-1" lang="nl">{{ lesson.title }}</h1>
     <p>{{ lesson.outcome }}</p>
     <div v-if="!delayed" class="meter" aria-hidden="true">
       <i v-for="(step, i) in steps" :key="step" :class="{ reached: i <= steps.indexOf(phase) }" />
@@ -152,6 +154,13 @@ const chosenModels = computed(() => {
       <div v-if="phase === 'build'">
         <p>{{ lesson.grammar }}</p>
         <p>{{ lesson.sound }}</p>
+        <template v-if="vocabulary">
+          <p>
+            <strong lang="nl">{{ vocabulary.form }}</strong> · {{ vocabulary.status }} ·
+            {{ vocabulary.meaning }}
+          </p>
+          <p lang="nl">{{ vocabulary.example }}</p>
+        </template>
         <p lang="nl">{{ lesson.forms.productive.join(' · ') }}</p>
         <p>{{ lesson.forms.receptive.join(' • ') }}</p>
         <p>{{ lesson.personal }}</p>
@@ -159,6 +168,10 @@ const chosenModels = computed(() => {
       </div>
       <PilotRecorder v-if="phase === 'build' || phase === 'exchange'" />
       <p class="question">{{ question.prompt }}</p>
+      <p v-if="partner && lesson.interruption && phase === 'exchange'">
+        Give your partner the facilitator card for {{ lesson.id }}. Let them choose when to
+        introduce the change.
+      </p>
       <label v-if="phase === 'exchange' || phase === 'day7' || isListening"
         ><input name="partner" v-model="partner" type="checkbox" /> I am working with a partner and
         their separate card</label
@@ -175,6 +188,7 @@ const chosenModels = computed(() => {
         v-if="phase === 'exchange' && !partner"
         :state="w.exchange"
         :id="lesson.id"
+        :interruption="lesson.interruption"
         @change="w.exchange = $event"
         @support="support"
       />

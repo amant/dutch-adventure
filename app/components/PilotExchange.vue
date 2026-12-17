@@ -1,12 +1,27 @@
 <script setup lang="ts">
 import { cost, choices, intentLabels, turn, type Exchange } from '~/utils/pilotDialogue';
-const props = defineProps<{ id: string; state: Exchange }>();
+const props = defineProps<{ id: string; state: Exchange; interruption?: string }>();
 const emit = defineEmits<{ change: [state: Exchange]; support: [label: string] }>();
 const line = ref('');
 const numbers = ref<[number, number]>(props.state.initial ? [...props.state.initial] : [0, 0]);
 const error = ref('');
+const available = computed(() => {
+  if (!props.interruption) return choices(props.id, props.state);
+  if (props.state.step === 'start') return { open: props.interruption };
+  return {
+    agree: 'Ik noteer de aangepaste afspraak zoals jij die net hebt samengevat.',
+    defer: 'Dan blijft het open tot we een oplossing hebben.',
+  };
+});
 function reply(intent: string) {
-  const next = turn(props.id, props.state, intent, line.value, numbers.value);
+  const next = props.interruption
+    ? {
+        ...props.state,
+        step: intent === 'open' ? 'changed' : 'done',
+        slot: intent === 'open' ? undefined : intent,
+        lines: [...props.state.lines, line.value.trim(), available.value[intent]!],
+      }
+    : turn(props.id, props.state, intent, line.value, numbers.value);
   if (next === props.state) {
     error.value = 'Controleer het budget en gebruik hele aantallen van 0 tot 8.';
     return;
@@ -45,12 +60,19 @@ function reply(intent: string) {
       <label>My turn<textarea name="utterance" v-model="line" lang="nl" rows="2" /></label>
       <div class="actions">
         <button
-          v-for="(_, intent) in choices(id, state)"
+          v-for="(_, intent) in available"
           :key="intent"
           :disabled="!line.trim()"
           @click="reply(String(intent))"
         >
-          {{ intentLabels[intent] }}
+          {{
+            intentLabels[intent] ??
+            {
+              open: 'Open the conversation',
+              agree: 'Confirm the revised agreement',
+              defer: 'Leave it open and explain the next step',
+            }[intent]
+          }}
         </button>
       </div>
       <p v-if="error" role="alert">{{ error }}</p>

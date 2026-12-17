@@ -4,7 +4,9 @@
 
 [Release 0 and 1 preview record](curriculum/pilot.md) · [Inventory](curriculum/inventory.json) · [Descriptor map](curriculum/preview-report.json) · [Facilitator forms](curriculum/pilot-cards.md)
 
-The nine authored lessons are available at `/preview`. The two publication decisions remain open pending human review, production audio and observed learner evidence.
+[Releases 2–5 preview record](curriculum/releases-2-5.md) · [Coverage](curriculum/release-coverage.json) · [Facilitator pack](curriculum/facilitator-pack.md)
+
+The four A1–B2 paths at `/preview` include 150 draft chapters and 36 checkpoints. The original course is still available. Publication decisions remain open pending human review, production audio and observed learner evidence. The coverage report reconciles authored practice against the volume targets. The preview record identifies the remaining recording and validation work.
 
 ## Research revision • December 2026
 

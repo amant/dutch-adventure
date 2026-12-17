@@ -1,4 +1,9 @@
-import { lessons, validateLessons } from '../app/data/course';
+import { practiceCoverage } from './course/practice-coverage';
+import { coursePractice, practiceByChapter } from '../app/data/course/practice';
+import { courseSenses } from '../app/data/course/lexicon';
+import { checkpoints, forms } from '../app/data/course/assessment';
+import { workshops } from '../app/data/course/workshops';
+import { courseModules, lessons, validateLessons } from '../app/data/course';
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { chapters } from '../app/data/chapters';
@@ -157,4 +162,121 @@ output('docs/curriculum/preview-report.json', {
   source,
   publication: 'blocked',
   lessons: log,
+});
+
+const workshopSlugs = chapters
+  .filter((existing) => existing.route === 'extension')
+  .map((existing) => existing.slug);
+unique(workshops.map((workshop) => workshop.slug));
+assert.deepEqual(workshops.map((workshop) => workshop.slug).sort(), workshopSlugs.sort());
+for (const workshop of workshops)
+  assert(
+    lessons.some((l) => l.id === workshop.after),
+    workshop.after,
+  );
+
+const formRows = readFileSync('scripts/course/checkpoint-forms.txt', 'utf8')
+  .trim()
+  .split('\n')
+  .map((row) => row.split('|'));
+assert.deepEqual(
+  formRows.map(([id]) => id),
+  checkpoints.map(({ id }) => id),
+);
+const lessonMaterial = JSON.stringify([lessons, coursePractice]);
+const cards = [
+  '# Facilitator pack for Releases 2–5',
+  'Keep these cards outside the deployed site. Use fictional details. Hand over only the current learner brief. Read or play the listening material before sharing text, and keep the change to yourself until the learner has responded. For B1 and B2, expand briefings into a natural exchange with pauses and listener questions; save the exact words used for the reviewer.',
+  'For each form, record what the listener understood, the action taken, any critical detail that changed, and the support used. Require a live conversation for each exit. Rate only dimensions observed. Keep the written attempt and later revision separate. At Form A identify one repair; use the associated chapter to practise it. Use Form B in a different setting and Form C at least seven days later.',
+  'Self-study records and partner observations are provisional. An independent NT2 reviewer needs the source, prompt, learner response and accommodations. Record which critical facts the listener acted on and where a meaning error would change the outcome.',
+];
+for (const [index, check] of checkpoints.entries()) {
+  const [, ...prompts] = formRows[index]!;
+  assert(prompts.length === 3 && new Set(prompts).size === 3);
+  assert(prompts.every((prompt) => prompt.trim().length > 0 && !lessonMaterial.includes(prompt)));
+  cards.push(
+    '## ' + check.id.toUpperCase() + ' • ' + check.kind + ' after ' + check.after.toUpperCase(),
+  );
+  for (const [formIndex, form] of forms.entries())
+    cards.push('**Form ' + form + '** — ' + prompts[formIndex]);
+}
+cards.push(
+  '## Chapter conversation cards',
+  'For each chapter, share the learner goal first. Reveal the facilitator turn only after the learner initiates a request, explanation or proposal. Use a clarification request before confirming any ambiguous detail. For a chapter’s week card outside a checkpoint, prepare a new encounter with a different partner, two new facts and a fresh complication. Write it down before beginning and retain it with the observation. Use the existing pilot cards for the nine pilot chapters.',
+);
+for (const l of lessons.filter((lesson) => lesson.interruption)) {
+  cards.push(
+    '### ' + l.id.toUpperCase() + ' • ' + l.title,
+    '**Learner brief** — ' + l.exchange,
+    '**Facilitator turn** — ' + l.interruption,
+    '**Compare after the attempt** — ' + l.models[0],
+  );
+}
+writeFileSync('docs/curriculum/facilitator-pack.md', cards.join('\n\n') + '\n');
+
+assert.deepEqual(
+  courseSenses.map((sense) => sense.introduced),
+  courseModules.map(({ id }) => id),
+);
+for (const sense of courseSenses) {
+  const introduced = lessons.findIndex((l) => l.id === sense.introduced);
+  assert(
+    sense.practice.length >= 2 &&
+      sense.practice.every((id) => lessons.findIndex((l) => l.id === id) > introduced),
+  );
+}
+const practiceReport = practiceCoverage();
+const releaseCoverage = courseModules.map((module, index) => {
+  const next = courseModules[index + 1];
+  assert.equal(module.lessons.length, 5);
+  const scripts = module.lessons.flatMap(({ id, track }) => [
+    { id, track },
+    { id: id + '/practice', track: practiceByChapter.get(id)!.track },
+  ]);
+  return {
+    id: module.id,
+    level: module.level,
+    title: module.title,
+    chapters: module.lessons.map(({ id }) => id),
+    checkpoints: checkpoints
+      .filter(({ after }) => module.lessons.some(({ id }) => id === after))
+      .map(({ id }) => id),
+    teachingFocus: module.focus,
+    laterReview: next?.level === module.level ? next.id : 'delayed review',
+    authoredListeningScripts: scripts.length,
+    shortScripts: scripts
+      .filter(
+        ({ track }) =>
+          track.split(/\s+/).length < { A1: 25, A2: 50, B1: 105, B2: 315 }[module.level],
+      )
+      .map(({ id }) => id),
+    volume: practiceReport.byModule.get(module.id),
+    teachingStatus: 'authored',
+    approvedHumanRecordings: module.lessons.filter(({ recording }) => recording).length,
+  };
+});
+output('docs/curriculum/release-coverage.json', {
+  publication: 'blocked',
+  counting: {
+    coreLessonPhases: ['entry', 'gist', 'detail', 'build', 'exchange', 'write', 'transfer'],
+    excludes: [
+      'reflection',
+      'replay',
+      'revision of the same task',
+      'model answer',
+      'generated or delayed review',
+      'legacy or workshop exercise',
+      'sealed assessment form',
+    ],
+    gradedText:
+      'A distinct source with at least one bounded reading check. A comparison activity does not add another source.',
+    conversation:
+      'One activity per distinct situation with a facilitator or simulated turn; individual turns are not counted.',
+    listening: 'One comprehension task. Pronunciation shadowing and replay are excluded.',
+    writing: 'One authored prompt for a written artefact. Subsequent revisions are excluded.',
+  },
+  totals: practiceReport.totals,
+  modules: releaseCoverage,
+  checkpoints,
+  workshops,
 });

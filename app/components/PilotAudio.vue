@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PilotLesson } from '~/types/learning';
-const props = defineProps<{ lesson: PilotLesson }>();
+const props = defineProps<{ lesson: Pick<PilotLesson, 'track' | 'recording'> }>();
 const emit = defineEmits<{ support: [kind: string] }>();
 const { speak, stop, voices, isSpeaking } = useDutchSpeech();
 const audio = ref<HTMLAudioElement>();

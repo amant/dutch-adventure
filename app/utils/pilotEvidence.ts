@@ -69,6 +69,9 @@ export function due(work: Work, now: number) {
     (day) => now >= start + day * dayMs && !work.reviews.includes(('day' + day) as PilotPhase),
   );
 }
+export function hasEntryText(lesson: PilotLesson) {
+  return !!lesson.interruption || ['a2-34', 'b1-10', 'b2-40'].includes(lesson.id);
+}
 export function promptFor(l: PilotLesson, p: PilotPhase): PilotPrompt {
   if (p === 'entry' || p === 'build' || p === 'gist' || p === 'detail') return l[p];
   const [one, three, fourteen, thirty] = l.reviewPrompts;

@@ -515,6 +515,7 @@ export interface PilotLesson {
   build: PilotPrompt;
   personal: string;
   exchange: string;
+  interruption?: string;
   write: string;
   models: string[];
   transfer: string;

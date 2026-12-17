@@ -1,3 +1,5 @@
+import type { CheckpointWork } from '~/data/course/assessment';
+import type { PracticeWork } from '~/data/course/practice/author';
 import { lessons } from '~/data/course';
 import { startExchange } from '~/utils/pilotDialogue';
 import { due, phases, type Work } from '~/utils/pilotEvidence';
@@ -8,6 +10,8 @@ interface Journal {
   schemaVersion: 1;
   work: Record<string, Work>;
   last?: string;
+  checkpoints?: Record<string, CheckpointWork>;
+  practice?: Record<string, PracticeWork>;
 }
 function empty(): Journal {
   return { schemaVersion: 1, work: {} };
@@ -52,6 +56,49 @@ export function usePilot() {
           )
             throw Error();
         }
+        if (
+          data.checkpoints &&
+          (typeof data.checkpoints !== 'object' ||
+            Array.isArray(data.checkpoints) ||
+            Object.values(data.checkpoints).some(
+              (item) =>
+                !Array.isArray(item?.observations) ||
+                item.observations.some(
+                  (entry) =>
+                    !entry ||
+                    !['A', 'B', 'C'].includes(entry.form) ||
+                    typeof entry.response !== 'string' ||
+                    typeof entry.at !== 'number',
+                ),
+            ))
+        )
+          throw Error();
+        if (
+          data.practice &&
+          (typeof data.practice !== 'object' ||
+            Array.isArray(data.practice) ||
+            Object.values(data.practice).some(
+              (set) =>
+                !set?.items ||
+                typeof set.items !== 'object' ||
+                Array.isArray(set.items) ||
+                Object.values(set.items).some(
+                  (item) =>
+                    !Array.isArray(item?.attempts) ||
+                    (item.draft !== undefined && typeof item.draft !== 'string') ||
+                    (item.support !== undefined && !Array.isArray(item.support)) ||
+                    (item.exchange !== undefined && !Array.isArray(item.exchange.lines)) ||
+                    item.attempts.some(
+                      (attempt) =>
+                        !attempt ||
+                        typeof attempt.response !== 'string' ||
+                        typeof attempt.at !== 'number' ||
+                        !Array.isArray(attempt.support),
+                    ),
+                ),
+            ))
+        )
+          throw Error();
         journal.value = data;
       }
     } catch {

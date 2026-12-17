@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { lessons, validateLessons } from '~/data/course';
+import { checkpoints } from '~/data/course/assessment';
+import { workshops } from '~/data/course/workshops';
+import { levels, courseModules, lessons, validateLessons } from '~/data/course';
 import { chapters } from '~/data/chapters';
 import { parallelPractice } from '~/data/parallelPractice';
 import { startExchange, turn, cost, choices } from '~/utils/pilotDialogue';
@@ -25,6 +27,29 @@ describe('release inventory and preview contracts', () => {
       );
     }
   });
+  it('covers the four sequences and accounts for every original B2 workshop', () => {
+    expect(levels.map((level) => courseModules.filter((m) => m.level === level).length)).toEqual([
+      6, 7, 8, 9,
+    ]);
+    expect(levels.map((level) => lessons.filter((l) => l.level === level).length)).toEqual([
+      30, 35, 40, 45,
+    ]);
+    expect(levels.map((level) => checkpoints.filter((c) => c.level === level).length)).toEqual([
+      6, 8, 10, 12,
+    ]);
+    expect(checkpoints.filter(({ kind }) => kind === 'Exit').map(({ after }) => after)).toEqual([
+      'a1-30',
+      'a2-35',
+      'b1-40',
+      'b2-45',
+    ]);
+    expect(workshops.map((w) => w.slug).sort()).toEqual(
+      chapters
+        .filter((c) => c.route === 'extension')
+        .map((c) => c.slug)
+        .sort(),
+    );
+  });
   it('rejects duplicate IDs, broken links, cycles and receptive-only transfer', () => {
     const slugs = [...chapters, ...parallelPractice].map((c) => c.slug);
     validateLessons(lessons, slugs);
@@ -40,7 +65,8 @@ describe('release inventory and preview contracts', () => {
   });
   it.each(lessons)('keeps delayed cards outside $id and accepts authored variants', (l) => {
     expect(promptFor(l, 'day7').models).toEqual([]);
-    expect(JSON.stringify(l)).not.toMatch(/Tin\b|tandarts|sporthal|staffed pickup|€ 1\.200/);
+    if (!l.interruption)
+      expect(JSON.stringify(l)).not.toMatch(/Tin\b|tandarts|sporthal|staffed pickup|€ 1\.200/);
     for (const p of ['entry', 'gist', 'detail', 'build'] as const)
       for (const m of l[p].models) expect(assess(l, p, m, startExchange()).result).toBe('match');
     for (const p of ['write', 'transfer', 'day7'] as const)

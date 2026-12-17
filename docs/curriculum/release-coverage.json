@@ -1,0 +1,2152 @@
+{
+  "publication": "blocked",
+  "counting": {
+    "coreLessonPhases": [
+      "entry",
+      "gist",
+      "detail",
+      "build",
+      "exchange",
+      "write",
+      "transfer"
+    ],
+    "excludes": [
+      "reflection",
+      "replay",
+      "revision of the same task",
+      "model answer",
+      "generated or delayed review",
+      "legacy or workshop exercise",
+      "sealed assessment form"
+    ],
+    "gradedText": "A distinct source with at least one bounded reading check. A comparison activity does not add another source.",
+    "conversation": "One activity per distinct situation with a facilitator or simulated turn; individual turns are not counted.",
+    "listening": "One comprehension task. Pronunciation shadowing and replay are excluded.",
+    "writing": "One authored prompt for a written artefact. Subsequent revisions are excluded."
+  },
+  "totals": [
+    {
+      "level": "A1",
+      "target": {
+        "chapters": 30,
+        "activities": 600,
+        "listening": 100,
+        "gradedTexts": 40,
+        "conversations": 40,
+        "writing": 25,
+        "checkpoints": 6
+      },
+      "actual": {
+        "chapters": 30,
+        "activities": 600,
+        "listening": 120,
+        "gradedTexts": 84,
+        "conversations": 90,
+        "writing": 60,
+        "checkpoints": 6,
+        "extraPractice": {
+          "sets": 30,
+          "activities": 390,
+          "listening": 60,
+          "listeningTracks": 30,
+          "gradedTexts": 60,
+          "conversations": 60,
+          "writing": 30
+        }
+      },
+      "remaining": {
+        "chapters": 0,
+        "activities": 0,
+        "listening": 0,
+        "gradedTexts": 0,
+        "conversations": 0,
+        "writing": 0,
+        "checkpoints": 0
+      }
+    },
+    {
+      "level": "A2",
+      "target": {
+        "chapters": 35,
+        "activities": 800,
+        "listening": 150,
+        "gradedTexts": 60,
+        "conversations": 60,
+        "writing": 40,
+        "checkpoints": 8
+      },
+      "actual": {
+        "chapters": 35,
+        "activities": 805,
+        "listening": 175,
+        "gradedTexts": 105,
+        "conversations": 105,
+        "writing": 70,
+        "checkpoints": 8,
+        "extraPractice": {
+          "sets": 35,
+          "activities": 560,
+          "listening": 105,
+          "listeningTracks": 35,
+          "gradedTexts": 70,
+          "conversations": 70,
+          "writing": 35
+        }
+      },
+      "remaining": {
+        "chapters": 0,
+        "activities": 0,
+        "listening": 0,
+        "gradedTexts": 0,
+        "conversations": 0,
+        "writing": 0,
+        "checkpoints": 0
+      }
+    },
+    {
+      "level": "B1",
+      "target": {
+        "chapters": 40,
+        "activities": 1000,
+        "listening": 200,
+        "gradedTexts": 80,
+        "conversations": 80,
+        "writing": 60,
+        "checkpoints": 10
+      },
+      "actual": {
+        "chapters": 40,
+        "activities": 1000,
+        "listening": 200,
+        "gradedTexts": 120,
+        "conversations": 120,
+        "writing": 120,
+        "checkpoints": 10,
+        "extraPractice": {
+          "sets": 40,
+          "activities": 720,
+          "listening": 120,
+          "listeningTracks": 40,
+          "gradedTexts": 80,
+          "conversations": 80,
+          "writing": 80
+        }
+      },
+      "remaining": {
+        "chapters": 0,
+        "activities": 0,
+        "listening": 0,
+        "gradedTexts": 0,
+        "conversations": 0,
+        "writing": 0,
+        "checkpoints": 0
+      }
+    },
+    {
+      "level": "B2",
+      "target": {
+        "chapters": 45,
+        "activities": 1200,
+        "listening": 250,
+        "gradedTexts": 100,
+        "conversations": 100,
+        "writing": 80,
+        "checkpoints": 12
+      },
+      "actual": {
+        "chapters": 45,
+        "activities": 1215,
+        "listening": 270,
+        "gradedTexts": 135,
+        "conversations": 135,
+        "writing": 135,
+        "checkpoints": 12,
+        "extraPractice": {
+          "sets": 45,
+          "activities": 900,
+          "listening": 180,
+          "listeningTracks": 45,
+          "gradedTexts": 90,
+          "conversations": 90,
+          "writing": 90
+        }
+      },
+      "remaining": {
+        "chapters": 0,
+        "activities": 0,
+        "listening": 0,
+        "gradedTexts": 0,
+        "conversations": 0,
+        "writing": 0,
+        "checkpoints": 0
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "a1-01",
+      "level": "A1",
+      "title": "Meeting people",
+      "chapters": [
+        "a1-01",
+        "a1-02",
+        "a1-03",
+        "a1-04",
+        "a1-05"
+      ],
+      "checkpoints": [
+        "a1-check-01"
+      ],
+      "teachingFocus": "Ik ben and ik heet introduce you. En jij? asks back. Use u in a more formal exchange.",
+      "laterReview": "a1-06",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a1-01",
+        "a1-03",
+        "a1-04",
+        "a1-04/practice",
+        "a1-05"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 100,
+        "listening": 20,
+        "gradedTexts": 10,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 65,
+          "listening": 10,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a1-06",
+      "level": "A1",
+      "title": "People and places at home",
+      "chapters": [
+        "a1-06",
+        "a1-07",
+        "a1-08",
+        "a1-09",
+        "a1-10"
+      ],
+      "checkpoints": [
+        "a1-check-02"
+      ],
+      "teachingFocus": "Mijn means my. Use een for an unspecified thing and learn de or het with each noun. Waar ligt …? asks where an object is.",
+      "laterReview": "a1-11",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a1-06",
+        "a1-06/practice",
+        "a1-07/practice",
+        "a1-08",
+        "a1-08/practice",
+        "a1-10"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 100,
+        "listening": 20,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 65,
+          "listening": 10,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a1-11",
+      "level": "A1",
+      "title": "Shopping and ordering",
+      "chapters": [
+        "a1-11",
+        "a1-12",
+        "a1-13",
+        "a1-14",
+        "a1-15"
+      ],
+      "checkpoints": [
+        "a1-check-03"
+      ],
+      "teachingFocus": "Mag ik …? is a polite way to ask for something. Use met or zonder to specify an ingredient, and geen to say there is none.",
+      "laterReview": "a1-16",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a1-11",
+        "a1-11/practice",
+        "a1-12",
+        "a1-14",
+        "a1-14/practice",
+        "a1-15"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 100,
+        "listening": 20,
+        "gradedTexts": 14,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 65,
+          "listening": 10,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a1-16",
+      "level": "A1",
+      "title": "Making time",
+      "chapters": [
+        "a1-16",
+        "a1-17",
+        "a1-18",
+        "a1-19",
+        "a1-20"
+      ],
+      "checkpoints": [
+        "a1-check-04"
+      ],
+      "teachingFocus": "Put the verb second in a statement. Ik werk maandag. Maandag werk ik. Use Kun je …? to check and Zullen we …? to invite.",
+      "laterReview": "a1-21",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a1-16/practice",
+        "a1-17",
+        "a1-17/practice",
+        "a1-19",
+        "a1-19/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 100,
+        "listening": 20,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 65,
+          "listening": 10,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a1-21",
+      "level": "A1",
+      "title": "Finding your way",
+      "chapters": [
+        "a1-21",
+        "a1-22",
+        "a1-23",
+        "a1-24",
+        "a1-25"
+      ],
+      "checkpoints": [
+        "a1-check-05"
+      ],
+      "teachingFocus": "Use naar for a destination and bij for a meeting point. Links, rechts and rechtdoor give direction. Waar moet ik uitstappen? asks for your stop.",
+      "laterReview": "a1-26",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a1-21",
+        "a1-21/practice",
+        "a1-23",
+        "a1-23/practice",
+        "a1-25/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 100,
+        "listening": 20,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 65,
+          "listening": 10,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a1-26",
+      "level": "A1",
+      "title": "Managing a first day",
+      "chapters": [
+        "a1-26",
+        "a1-27",
+        "a1-28",
+        "a1-29",
+        "a1-30"
+      ],
+      "checkpoints": [
+        "a1-check-06"
+      ],
+      "teachingFocus": "Use want to give a short reason. Kunt u langzamer praten? asks for help with speech. Say the important detail again to check.",
+      "laterReview": "delayed review",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a1-26/practice",
+        "a1-27",
+        "a1-27/practice",
+        "a1-29"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 100,
+        "listening": 20,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 65,
+          "listening": 10,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a2-01",
+      "level": "A2",
+      "title": "Routines and shared tasks",
+      "chapters": [
+        "a2-01",
+        "a2-02",
+        "a2-03",
+        "a2-04",
+        "a2-05"
+      ],
+      "checkpoints": [
+        "a2-check-01"
+      ],
+      "teachingFocus": "Scheid het werkwoord in de hoofdzin: ik sta op. Na moet blijft het hele werkwoord staan: ik moet opstaan. Bij ik hoort me in ik haast me.",
+      "laterReview": "a2-06",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a2-01",
+        "a2-01/practice",
+        "a2-02",
+        "a2-02/practice",
+        "a2-03",
+        "a2-03/practice",
+        "a2-04",
+        "a2-04/practice",
+        "a2-05",
+        "a2-05/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 115,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 80,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a2-06",
+      "level": "A2",
+      "title": "Choosing and exchanging products",
+      "chapters": [
+        "a2-06",
+        "a2-07",
+        "a2-08",
+        "a2-09",
+        "a2-10"
+      ],
+      "checkpoints": [
+        "a2-check-02"
+      ],
+      "teachingFocus": "Deze en die horen bij de-woorden. Dit en dat horen bij het-woorden. Goedkoper dan vergelijkt twee producten.",
+      "laterReview": "a2-11",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a2-06",
+        "a2-06/practice",
+        "a2-07",
+        "a2-07/practice",
+        "a2-08",
+        "a2-08/practice",
+        "a2-09",
+        "a2-09/practice",
+        "a2-10",
+        "a2-10/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 115,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 80,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a2-11",
+      "level": "A2",
+      "title": "Calls and instructions",
+      "chapters": [
+        "a2-11",
+        "a2-12",
+        "a2-13",
+        "a2-14",
+        "a2-15"
+      ],
+      "checkpoints": [
+        "a2-check-03",
+        "a2-check-04"
+      ],
+      "teachingFocus": "Al drie dagen zegt hoe lang iets duurt. Sinds maandag geeft het begin. Na omdat en dat staat het werkwoord verder achteraan.",
+      "laterReview": "a2-16",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a2-11",
+        "a2-11/practice",
+        "a2-12",
+        "a2-12/practice",
+        "a2-13",
+        "a2-13/practice",
+        "a2-14",
+        "a2-14/practice",
+        "a2-15",
+        "a2-15/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 115,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 2,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 80,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a2-16",
+      "level": "A2",
+      "title": "Telling what happened",
+      "chapters": [
+        "a2-16",
+        "a2-17",
+        "a2-18",
+        "a2-19",
+        "a2-20"
+      ],
+      "checkpoints": [
+        "a2-check-05"
+      ],
+      "teachingFocus": "Gebruik hebben bij veel handelingen en zijn bij aankomst of vertrek: ik heb gebeld, ik ben vertrokken. Eerst en daarna geven de volgorde aan.",
+      "laterReview": "a2-21",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a2-16",
+        "a2-16/practice",
+        "a2-17",
+        "a2-17/practice",
+        "a2-18",
+        "a2-18/practice",
+        "a2-19",
+        "a2-19/practice",
+        "a2-20",
+        "a2-20/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 115,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 80,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a2-21",
+      "level": "A2",
+      "title": "Finding a home",
+      "chapters": [
+        "a2-21",
+        "a2-22",
+        "a2-23",
+        "a2-24",
+        "a2-25"
+      ],
+      "checkpoints": [
+        "a2-check-06"
+      ],
+      "teachingFocus": "Er is een kamer, er zijn twee kamers. Gebruik weet u of voor een indirecte ja/nee-vraag. Als geeft een voorwaarde.",
+      "laterReview": "a2-26",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a2-21",
+        "a2-21/practice",
+        "a2-22",
+        "a2-22/practice",
+        "a2-23",
+        "a2-23/practice",
+        "a2-24",
+        "a2-24/practice",
+        "a2-25",
+        "a2-25/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 115,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 80,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a2-26",
+      "level": "A2",
+      "title": "Changing arrangements",
+      "chapters": [
+        "a2-26",
+        "a2-27",
+        "a2-28",
+        "a2-29",
+        "a2-30"
+      ],
+      "checkpoints": [
+        "a2-check-07"
+      ],
+      "teachingFocus": "Zou je …? klinkt voorzichtig. Gebruik u bij een formeel verzoek. Na omdat komt het werkwoord achteraan: omdat ik moet werken.",
+      "laterReview": "a2-31",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a2-26",
+        "a2-26/practice",
+        "a2-27",
+        "a2-27/practice",
+        "a2-28",
+        "a2-28/practice",
+        "a2-29",
+        "a2-29/practice",
+        "a2-30",
+        "a2-30/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 115,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 80,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "a2-31",
+      "level": "A2",
+      "title": "Handling a disruption",
+      "chapters": [
+        "a2-31",
+        "a2-32",
+        "a2-33",
+        "a2-34",
+        "a2-35"
+      ],
+      "checkpoints": [
+        "a2-check-08"
+      ],
+      "teachingFocus": "Na een reden vooraan komt het werkwoord vóór het onderwerp. Omdat de bus te laat was, kwam ik later. Herhaal plaats en tijd hardop.",
+      "laterReview": "delayed review",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "a2-31",
+        "a2-31/practice",
+        "a2-32",
+        "a2-32/practice",
+        "a2-33",
+        "a2-33/practice",
+        "a2-34/practice",
+        "a2-35",
+        "a2-35/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 115,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 10,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 80,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 5
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b1-01",
+      "level": "B1",
+      "title": "A connected personal account",
+      "chapters": [
+        "b1-01",
+        "b1-02",
+        "b1-03",
+        "b1-04",
+        "b1-05"
+      ],
+      "checkpoints": [
+        "b1-check-01"
+      ],
+      "teachingFocus": "Gebruik het imperfectum voor achtergrond en gewoonten. Toen past bij één gebeurtenis in het verleden; elke keer als past bij herhaling.",
+      "laterReview": "b1-06",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b1-01",
+        "b1-01/practice",
+        "b1-02",
+        "b1-02/practice",
+        "b1-03",
+        "b1-03/practice",
+        "b1-04",
+        "b1-04/practice",
+        "b1-05",
+        "b1-05/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 125,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 90,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b1-06",
+      "level": "B1",
+      "title": "Repairing and confirming",
+      "chapters": [
+        "b1-06",
+        "b1-07",
+        "b1-08",
+        "b1-09",
+        "b1-10"
+      ],
+      "checkpoints": [
+        "b1-check-02"
+      ],
+      "teachingFocus": "Vraag Kunt u zeggen wanneer …? Een tijdvak loopt van … tot … . Een naam doorgeven wordt ik geef de naam door.",
+      "laterReview": "b1-11",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b1-06",
+        "b1-06/practice",
+        "b1-07",
+        "b1-07/practice",
+        "b1-08",
+        "b1-08/practice",
+        "b1-09",
+        "b1-09/practice",
+        "b1-10/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 125,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 90,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b1-11",
+      "level": "B1",
+      "title": "Explaining municipal requirements",
+      "chapters": [
+        "b1-11",
+        "b1-12",
+        "b1-13",
+        "b1-14",
+        "b1-15"
+      ],
+      "checkpoints": [
+        "b1-check-03",
+        "b1-check-04"
+      ],
+      "teachingFocus": "Bij wordt beoordeeld is de handeling belangrijk. Zoek wie iets moet aanleveren en vóór wanneer. Dit bewijs verwijst naar iets dat eerder is genoemd.",
+      "laterReview": "b1-16",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b1-11",
+        "b1-11/practice",
+        "b1-12",
+        "b1-12/practice",
+        "b1-13",
+        "b1-13/practice",
+        "b1-14",
+        "b1-14/practice",
+        "b1-15"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 125,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 2,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 90,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b1-16",
+      "level": "B1",
+      "title": "Starting work",
+      "chapters": [
+        "b1-16",
+        "b1-17",
+        "b1-18",
+        "b1-19",
+        "b1-20"
+      ],
+      "checkpoints": [
+        "b1-check-05"
+      ],
+      "teachingFocus": "Gebruik om … te om een doel uit te drukken. Bij een scheidbaar werkwoord: om het bestand op te slaan.",
+      "laterReview": "b1-21",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b1-16",
+        "b1-16/practice",
+        "b1-17",
+        "b1-17/practice",
+        "b1-18",
+        "b1-18/practice",
+        "b1-19",
+        "b1-19/practice",
+        "b1-20",
+        "b1-20/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 125,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 90,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b1-21",
+      "level": "B1",
+      "title": "A reasoned complaint",
+      "chapters": [
+        "b1-21",
+        "b1-22",
+        "b1-23",
+        "b1-24",
+        "b1-25"
+      ],
+      "checkpoints": [
+        "b1-check-06"
+      ],
+      "teachingFocus": "Er was afgesproken dat … verwijst naar de afspraak. Ik zou graag … opent een beleefd verzoek. Hoewel introduceert een tegengewicht.",
+      "laterReview": "b1-26",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b1-21",
+        "b1-21/practice",
+        "b1-22",
+        "b1-22/practice",
+        "b1-23",
+        "b1-23/practice",
+        "b1-24",
+        "b1-24/practice",
+        "b1-25",
+        "b1-25/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 125,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 90,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b1-26",
+      "level": "B1",
+      "title": "Reporting other voices",
+      "chapters": [
+        "b1-26",
+        "b1-27",
+        "b1-28",
+        "b1-29",
+        "b1-30"
+      ],
+      "checkpoints": [
+        "b1-check-07",
+        "b1-check-08"
+      ],
+      "teachingFocus": "Volgens … schrijft informatie toe. Een verwachting is nog niet zeker. Gebruik meldt dat voor informatie en vraagt of voor een ja/nee-vraag.",
+      "laterReview": "b1-31",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b1-26",
+        "b1-26/practice",
+        "b1-27",
+        "b1-27/practice",
+        "b1-28",
+        "b1-28/practice",
+        "b1-29",
+        "b1-29/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 125,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 2,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 90,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b1-31",
+      "level": "B1",
+      "title": "Clarifying and disagreeing",
+      "chapters": [
+        "b1-31",
+        "b1-32",
+        "b1-33",
+        "b1-34",
+        "b1-35"
+      ],
+      "checkpoints": [
+        "b1-check-09"
+      ],
+      "teachingFocus": "Vraag Wat bedoel je precies? Gebruik er … mee voor een eerder genoemd onderwerp en zou voor een denkbeeldige oplossing.",
+      "laterReview": "b1-36",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b1-31",
+        "b1-31/practice",
+        "b1-32",
+        "b1-32/practice",
+        "b1-33",
+        "b1-33/practice",
+        "b1-34",
+        "b1-34/practice",
+        "b1-35",
+        "b1-35/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 125,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 90,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b1-36",
+      "level": "B1",
+      "title": "Decisions at work",
+      "chapters": [
+        "b1-36",
+        "b1-37",
+        "b1-38",
+        "b1-39",
+        "b1-40"
+      ],
+      "checkpoints": [
+        "b1-check-10"
+      ],
+      "teachingFocus": "Enerzijds en anderzijds houden afwegingen bij elkaar. Daarom geeft een gevolg. Benoem bij een afspraak elke actie, eigenaar en datum.",
+      "laterReview": "delayed review",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b1-36",
+        "b1-36/practice",
+        "b1-37",
+        "b1-37/practice",
+        "b1-38",
+        "b1-38/practice",
+        "b1-39",
+        "b1-39/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 125,
+        "listening": 25,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 90,
+          "listening": 15,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-01",
+      "level": "B2",
+      "title": "Briefing from competing accounts",
+      "chapters": [
+        "b2-01",
+        "b2-02",
+        "b2-03",
+        "b2-04",
+        "b2-05"
+      ],
+      "checkpoints": [
+        "b2-check-01"
+      ],
+      "teachingFocus": "Scheid waarneming, verklaring en prognose. Met volgens en naar eigen zeggen blijft duidelijk wie iets beweert. Zou houdt een gevolg voorwaardelijk.",
+      "laterReview": "b2-06",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-01",
+        "b2-01/practice",
+        "b2-02",
+        "b2-02/practice",
+        "b2-03",
+        "b2-03/practice",
+        "b2-04",
+        "b2-04/practice",
+        "b2-05",
+        "b2-05/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-06",
+      "level": "B2",
+      "title": "Chairing a decision",
+      "chapters": [
+        "b2-06",
+        "b2-07",
+        "b2-08",
+        "b2-09",
+        "b2-10"
+      ],
+      "checkpoints": [
+        "b2-check-02",
+        "b2-check-03"
+      ],
+      "teachingFocus": "Met Mag ik daarop inhaken? claim je een beurt. Gebruik toegeving om erkenning en bezwaar te combineren. Leg vast wat is besloten, met wie en wanneer.",
+      "laterReview": "b2-11",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-06",
+        "b2-06/practice",
+        "b2-07",
+        "b2-07/practice",
+        "b2-08",
+        "b2-08/practice",
+        "b2-09",
+        "b2-09/practice",
+        "b2-10",
+        "b2-10/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 2,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-11",
+      "level": "B2",
+      "title": "Negotiating terms",
+      "chapters": [
+        "b2-11",
+        "b2-12",
+        "b2-13",
+        "b2-14",
+        "b2-15"
+      ],
+      "checkpoints": [
+        "b2-check-04"
+      ],
+      "teachingFocus": "Gebruik als, mits en tenzij om grenzen nauwkeurig te formuleren. Specificeer wat je kunt toezeggen en wat nog om afstemming vraagt.",
+      "laterReview": "b2-16",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-11",
+        "b2-11/practice",
+        "b2-12",
+        "b2-12/practice",
+        "b2-13",
+        "b2-13/practice",
+        "b2-14",
+        "b2-14/practice",
+        "b2-15",
+        "b2-15/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-16",
+      "level": "B2",
+      "title": "Presenting evidence",
+      "chapters": [
+        "b2-16",
+        "b2-17",
+        "b2-18",
+        "b2-19",
+        "b2-20"
+      ],
+      "checkpoints": [
+        "b2-check-05",
+        "b2-check-06"
+      ],
+      "teachingFocus": "Doordat benoemt een oorzaak; waardoor verbindt een gevolg aan wat voorafgaat. Een samenhang of kleine steekproef bewijst op zichzelf geen oorzaak.",
+      "laterReview": "b2-21",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-16",
+        "b2-16/practice",
+        "b2-17",
+        "b2-17/practice",
+        "b2-18",
+        "b2-18/practice",
+        "b2-19",
+        "b2-19/practice",
+        "b2-20",
+        "b2-20/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 2,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-21",
+      "level": "B2",
+      "title": "Mediating a formal dispute",
+      "chapters": [
+        "b2-21",
+        "b2-22",
+        "b2-23",
+        "b2-24",
+        "b2-25"
+      ],
+      "checkpoints": [
+        "b2-check-07"
+      ],
+      "teachingFocus": "De lijdende vorm kan de handelende partij ongenoemd laten. Maak in gewone taal duidelijk wie wat doet. Schrijf verantwoordelijkheid alleen toe wanneer de bron daarvoor grond geeft.",
+      "laterReview": "b2-26",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-21",
+        "b2-21/practice",
+        "b2-22",
+        "b2-22/practice",
+        "b2-23",
+        "b2-23/practice",
+        "b2-24",
+        "b2-24/practice",
+        "b2-25",
+        "b2-25/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-26",
+      "level": "B2",
+      "title": "Reading the tone",
+      "chapters": [
+        "b2-26",
+        "b2-27",
+        "b2-28",
+        "b2-29",
+        "b2-30"
+      ],
+      "checkpoints": [
+        "b2-check-08"
+      ],
+      "teachingFocus": "Partikels sturen de toon, bijvoorbeeld wel even en toch maar. Betekenis hangt af van relatie en intonatie. Vraag bij twijfel wat iemand bedoelt.",
+      "laterReview": "b2-31",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-26",
+        "b2-26/practice",
+        "b2-27",
+        "b2-27/practice",
+        "b2-28",
+        "b2-28/practice",
+        "b2-29",
+        "b2-29/practice",
+        "b2-30",
+        "b2-30/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-31",
+      "level": "B2",
+      "title": "Making space for disagreement",
+      "chapters": [
+        "b2-31",
+        "b2-32",
+        "b2-33",
+        "b2-34",
+        "b2-35"
+      ],
+      "checkpoints": [
+        "b2-check-09",
+        "b2-check-10"
+      ],
+      "teachingFocus": "Weliswaar … maar maakt concessie expliciet. Parafraseer een standpunt vóór je het bestrijdt. Noem de belangen en geef de beurt gericht door.",
+      "laterReview": "b2-36",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-31",
+        "b2-31/practice",
+        "b2-32",
+        "b2-32/practice",
+        "b2-33",
+        "b2-33/practice",
+        "b2-34",
+        "b2-34/practice",
+        "b2-35",
+        "b2-35/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 2,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-36",
+      "level": "B2",
+      "title": "Advising under constraints",
+      "chapters": [
+        "b2-36",
+        "b2-37",
+        "b2-38",
+        "b2-39",
+        "b2-40"
+      ],
+      "checkpoints": [
+        "b2-check-11"
+      ],
+      "teachingFocus": "Gebruik blijkt uit voor direct bewijs en wijst op voor een vermoeden. Mits en tenzij markeren voorwaarden. Houd voorstel, dekking en besluit uit elkaar.",
+      "laterReview": "b2-41",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-36",
+        "b2-36/practice",
+        "b2-37",
+        "b2-37/practice",
+        "b2-38",
+        "b2-38/practice",
+        "b2-39",
+        "b2-39/practice",
+        "b2-40/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    },
+    {
+      "id": "b2-41",
+      "level": "B2",
+      "title": "Defending a recommendation",
+      "chapters": [
+        "b2-41",
+        "b2-42",
+        "b2-43",
+        "b2-44",
+        "b2-45"
+      ],
+      "checkpoints": [
+        "b2-check-12"
+      ],
+      "teachingFocus": "Formuleer je eigen standpunt precies, noem de grens van elk bewijs en kom terug op een overclaim. Een gewijzigde randvoorwaarde kan een andere keuze rechtvaardigen.",
+      "laterReview": "delayed review",
+      "authoredListeningScripts": 10,
+      "shortScripts": [
+        "b2-41",
+        "b2-41/practice",
+        "b2-42",
+        "b2-42/practice",
+        "b2-43",
+        "b2-43/practice",
+        "b2-44",
+        "b2-44/practice",
+        "b2-45",
+        "b2-45/practice"
+      ],
+      "volume": {
+        "chapters": 5,
+        "activities": 135,
+        "listening": 30,
+        "gradedTexts": 15,
+        "conversations": 15,
+        "writing": 15,
+        "checkpoints": 1,
+        "extraPractice": {
+          "sets": 5,
+          "activities": 100,
+          "listening": 20,
+          "listeningTracks": 5,
+          "gradedTexts": 10,
+          "conversations": 10,
+          "writing": 10
+        }
+      },
+      "teachingStatus": "authored",
+      "approvedHumanRecordings": 0
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "a1-check-01",
+      "level": "A1",
+      "after": "a1-05",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a1-check-02",
+      "level": "A1",
+      "after": "a1-10",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a1-check-03",
+      "level": "A1",
+      "after": "a1-15",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a1-check-04",
+      "level": "A1",
+      "after": "a1-20",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a1-check-05",
+      "level": "A1",
+      "after": "a1-25",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a1-check-06",
+      "level": "A1",
+      "after": "a1-30",
+      "kind": "Exit",
+      "version": 1
+    },
+    {
+      "id": "a2-check-01",
+      "level": "A2",
+      "after": "a2-05",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a2-check-02",
+      "level": "A2",
+      "after": "a2-10",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a2-check-03",
+      "level": "A2",
+      "after": "a2-15",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a2-check-04",
+      "level": "A2",
+      "after": "a2-15",
+      "kind": "Cumulative",
+      "version": 1
+    },
+    {
+      "id": "a2-check-05",
+      "level": "A2",
+      "after": "a2-20",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a2-check-06",
+      "level": "A2",
+      "after": "a2-25",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a2-check-07",
+      "level": "A2",
+      "after": "a2-30",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "a2-check-08",
+      "level": "A2",
+      "after": "a2-35",
+      "kind": "Exit",
+      "version": 1
+    },
+    {
+      "id": "b1-check-01",
+      "level": "B1",
+      "after": "b1-05",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b1-check-02",
+      "level": "B1",
+      "after": "b1-10",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b1-check-03",
+      "level": "B1",
+      "after": "b1-15",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b1-check-04",
+      "level": "B1",
+      "after": "b1-15",
+      "kind": "Cumulative",
+      "version": 1
+    },
+    {
+      "id": "b1-check-05",
+      "level": "B1",
+      "after": "b1-20",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b1-check-06",
+      "level": "B1",
+      "after": "b1-25",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b1-check-07",
+      "level": "B1",
+      "after": "b1-30",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b1-check-08",
+      "level": "B1",
+      "after": "b1-30",
+      "kind": "Cumulative",
+      "version": 1
+    },
+    {
+      "id": "b1-check-09",
+      "level": "B1",
+      "after": "b1-35",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b1-check-10",
+      "level": "B1",
+      "after": "b1-40",
+      "kind": "Exit",
+      "version": 1
+    },
+    {
+      "id": "b2-check-01",
+      "level": "B2",
+      "after": "b2-05",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b2-check-02",
+      "level": "B2",
+      "after": "b2-10",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b2-check-03",
+      "level": "B2",
+      "after": "b2-10",
+      "kind": "Cumulative",
+      "version": 1
+    },
+    {
+      "id": "b2-check-04",
+      "level": "B2",
+      "after": "b2-15",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b2-check-05",
+      "level": "B2",
+      "after": "b2-20",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b2-check-06",
+      "level": "B2",
+      "after": "b2-20",
+      "kind": "Cumulative",
+      "version": 1
+    },
+    {
+      "id": "b2-check-07",
+      "level": "B2",
+      "after": "b2-25",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b2-check-08",
+      "level": "B2",
+      "after": "b2-30",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b2-check-09",
+      "level": "B2",
+      "after": "b2-35",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b2-check-10",
+      "level": "B2",
+      "after": "b2-35",
+      "kind": "Cumulative",
+      "version": 1
+    },
+    {
+      "id": "b2-check-11",
+      "level": "B2",
+      "after": "b2-40",
+      "kind": "Module",
+      "version": 1
+    },
+    {
+      "id": "b2-check-12",
+      "level": "B2",
+      "after": "b2-45",
+      "kind": "Exit",
+      "version": 1
+    }
+  ],
+  "workshops": [
+    {
+      "slug": "formeel-vs-informeel",
+      "after": "b2-30",
+      "task": "Convert a chat correction into a short request to an external partner.",
+      "elective": false
+    },
+    {
+      "slug": "toekomst-speculeren",
+      "after": "b2-05",
+      "task": "Write a briefing with one forecast and one confirmed fact.",
+      "elective": false
+    },
+    {
+      "slug": "sociale-nuances",
+      "after": "b2-28",
+      "task": "Check whether a colleague's remark is reassurance or a request for change.",
+      "elective": false
+    },
+    {
+      "slug": "dutch-workplace",
+      "after": "b2-08",
+      "task": "Invite a participant who has yet to comment and summarise their objection.",
+      "elective": false
+    },
+    {
+      "slug": "logical-flow",
+      "after": "b2-20",
+      "task": "Connect a revised claim to the evidence that supports it.",
+      "elective": false
+    },
+    {
+      "slug": "synthesizing-dutch",
+      "after": "b2-44",
+      "task": "Combine two claims while preserving source and population.",
+      "elective": false
+    },
+    {
+      "slug": "sentence-morphing-agility",
+      "after": "b2-21",
+      "task": "Restate a technical notice for a customer waiting for a service.",
+      "elective": false
+    },
+    {
+      "slug": "the-art-of-persuasion",
+      "after": "b2-33",
+      "task": "Write a reply to the strongest objection to a street-use proposal.",
+      "elective": false
+    },
+    {
+      "slug": "advanced-paraphrasing",
+      "after": "b2-34",
+      "task": "Check an opposing speaker's argument before giving the floor back.",
+      "elective": false
+    },
+    {
+      "slug": "linguistic-register",
+      "after": "b2-30",
+      "task": "Rewrite a comment for a colleague and for a supervisor.",
+      "elective": false
+    },
+    {
+      "slug": "zelfcorrectie",
+      "after": "b2-45",
+      "task": "Repair an overclaim aloud after a listener challenges the data.",
+      "elective": false
+    },
+    {
+      "slug": "omschrijving-en-flexibiliteit",
+      "after": "b2-41",
+      "task": "Explain an unfamiliar rule without using the technical label.",
+      "elective": false
+    },
+    {
+      "slug": "precision-and-nuance",
+      "after": "b2-20",
+      "task": "Qualify a claim after learning that the sample covered only weekdays.",
+      "elective": false
+    },
+    {
+      "slug": "de-ziel-van-het-nederlands",
+      "after": "b2-31",
+      "task": "Check the meaning of an unfamiliar expression in its speaker's context.",
+      "elective": false
+    },
+    {
+      "slug": "native-mirroring-challenge",
+      "after": "b2-32",
+      "task": "Repeat a brief position with clear focal stress and ask what the listener understood.",
+      "elective": false
+    },
+    {
+      "slug": "professionele-precisie",
+      "after": "b2-10",
+      "task": "Turn a vague intention into an action with an owner and deadline.",
+      "elective": false
+    },
+    {
+      "slug": "reading-between-the-lines",
+      "after": "b2-27",
+      "task": "Test two credible readings of a remark with one clarification question.",
+      "elective": false
+    },
+    {
+      "slug": "the-art-of-understatement",
+      "after": "b2-28",
+      "task": "Explain the effect behind an understated complaint without escalating the tone.",
+      "elective": false
+    },
+    {
+      "slug": "the-art-of-logical-flow",
+      "after": "b2-19",
+      "task": "Reorder a presentation so the risk follows the proposal it modifies.",
+      "elective": false
+    },
+    {
+      "slug": "het-woordje-er",
+      "after": "b2-06",
+      "task": "Report how many options are available and how many still need approval.",
+      "elective": false
+    },
+    {
+      "slug": "formeel-nederlands-en-nominalisatie",
+      "after": "b2-25",
+      "task": "Rewrite an instruction that hides the person who has to act.",
+      "elective": false
+    },
+    {
+      "slug": "de-lijdende-vorm",
+      "after": "b2-23",
+      "task": "Identify when the responsible party is known and make that party explicit.",
+      "elective": false
+    },
+    {
+      "slug": "hypothetische-scenario-s",
+      "after": "b2-14",
+      "task": "Test a revised schedule if a mandatory day moves.",
+      "elective": false
+    },
+    {
+      "slug": "betrekkelijke-bijzinnen",
+      "after": "b2-17",
+      "task": "Specify which respondents are covered by each source.",
+      "elective": false
+    },
+    {
+      "slug": "om-te-infinitief",
+      "after": "b2-18",
+      "task": "Explain why the slide distinguishes counts from shares.",
+      "elective": false
+    },
+    {
+      "slug": "dubbele-infinitief-ipp",
+      "after": "b2-24",
+      "task": "Explain what a team should have checked before issuing a reply.",
+      "elective": false
+    },
+    {
+      "slug": "toegevende-verbanden-contrast",
+      "after": "b2-35",
+      "task": "Acknowledge the strongest counterargument and then defend a revision.",
+      "elective": false
+    },
+    {
+      "slug": "deelwoordconstructies-gerundivum",
+      "after": "b2-21",
+      "task": "Expand a compact notice into plain Dutch for a waiting customer.",
+      "elective": false
+    },
+    {
+      "slug": "correlatieve-voegwoorden-balans",
+      "after": "b2-38",
+      "task": "Compare two figures using the same denominator.",
+      "elective": false
+    },
+    {
+      "slug": "voorwaardelijke-beperkende-verbanden",
+      "after": "b2-39",
+      "task": "Write a budget recommendation with one explicit condition.",
+      "elective": false
+    },
+    {
+      "slug": "oorzaak-gevolg-doel",
+      "after": "b2-20",
+      "task": "Distinguish why something happened from what happened afterwards.",
+      "elective": false
+    },
+    {
+      "slug": "scheidbare-onscheidbare-werkwoorden",
+      "after": "b2-06",
+      "task": "Identify what has been uploaded, checked and approved in a project update.",
+      "elective": false
+    },
+    {
+      "slug": "middenveld-syntaxis-tmp",
+      "after": "b2-10",
+      "task": "Write how, when and where one action will take place.",
+      "elective": false
+    },
+    {
+      "slug": "vaste-voorzetsels-regimes",
+      "after": "b2-23",
+      "task": "Explain which party is responsible for a specified step.",
+      "elective": false
+    },
+    {
+      "slug": "pronominale-adverbia-splitsing",
+      "after": "b2-08",
+      "task": "Answer an objection while making the referent of er clear.",
+      "elective": false
+    },
+    {
+      "slug": "aspectuele-werkwoorden-duurconstructies",
+      "after": "b2-06",
+      "task": "Distinguish an ongoing test, a planned test and a completed test.",
+      "elective": false
+    },
+    {
+      "slug": "modale-partikels-schakering",
+      "after": "b2-30",
+      "task": "Compare a softer oral request with an explicit written action.",
+      "elective": false
+    },
+    {
+      "slug": "topicalisatie-en-focus",
+      "after": "b2-09",
+      "task": "Bring a disputed condition to the front of a spoken turn.",
+      "elective": false
+    },
+    {
+      "slug": "piraten-en-maritieme-zeevaart",
+      "after": "b2-31",
+      "task": "Summarise how a speaker distinguishes an authorised privateer from a pirate.",
+      "elective": true
+    },
+    {
+      "slug": "totaalvoetbal-en-johan-cruijff",
+      "after": "b2-32",
+      "task": "Explain a football concept in ordinary Dutch to a listener who does not follow football.",
+      "elective": true
+    }
+  ]
+}

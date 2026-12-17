@@ -3,7 +3,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime';
 import { flushPromises } from '@vue/test-utils';
 import Preview from '~/pages/preview.vue';
 import PilotRecorder from '~/components/PilotRecorder.vue';
-import { lessons } from '~/data/course';
+import { courseModules, lessons } from '~/data/course';
 import { usePilot } from '~/composables/usePilot';
 import { sessionKey } from '~/utils/courseSave';
 
@@ -22,7 +22,11 @@ describe('preview journal', () => {
       error: useState<string>('preview-error'),
     };
   }
-  it.each(lessons)(
+  const authoredPilots = lessons.filter((lesson) => !lesson.interruption);
+  const addedExits = lessons.filter((lesson) =>
+    ['a1-30', 'a2-35', 'b1-40', 'b2-45'].includes(lesson.id),
+  );
+  it.each([...authoredPilots, ...addedExits])(
     'can complete $id with an ungraded partner and preserves the revision',
     async (l) => {
       const original = {
@@ -44,7 +48,14 @@ describe('preview journal', () => {
         await page.get('[name=response]').setValue(text);
         await click(revision ? 'Save revision' : 'Save response');
       };
-      await page.findAll('.row')[lessons.indexOf(l)]!.get('button').trigger('click');
+      await page.get('select').setValue(l.level);
+      const levelLessons = courseModules
+        .filter((module) => module.level === l.level)
+        .flatMap((module) => module.lessons);
+      await page
+        .findAll('.row')
+        [levelLessons.findIndex(({ id }) => id === l.id)]!.get('button')
+        .trigger('click');
       await save(l.entry.models[0]!);
       await click('Continue');
       expect(page.text()).not.toContain(l.track.split('\n')[0]);
@@ -109,6 +120,7 @@ describe('preview journal', () => {
         .findAll('button')
         .find((b) => b.text() === label)!
         .trigger('click');
+    await page.get('select').setValue('A2');
     await click('Day 7 review');
     expect(page.text()).toContain('sealed week card');
     expect(page.find('[name=response]').exists()).toBe(false);
@@ -120,6 +132,130 @@ describe('preview journal', () => {
     expect(work.reviews).toEqual(['day1', 'day3', 'day7']);
     expect(work.samples[0]).toMatchObject({ phase: 'day7', assessed: false, mode: 'partner' });
     expect(work.finished).toBe(finished);
+    page.unmount();
+  });
+  it('stores the first two checkpoint forms separately and does not expose a delayed form early', async () => {
+    const page = await mountSuspended(Preview);
+    await page
+      .findAll('nav button')
+      .find((b) => b.text() === 'checkpoints')!
+      .trigger('click');
+    expect(page.findAll('.row')).toHaveLength(6);
+    const checkpoint = page.findAll('.row').at(-1)!;
+    expect(checkpoint.text()).toContain('live conversation');
+    expect(checkpoint.text()).not.toContain('red door');
+    const save = async (response: string) => {
+      await checkpoint.get('textarea').setValue(response);
+      await checkpoint.get('form').trigger('submit');
+    };
+    await save('Form A response');
+    expect(checkpoint.find('form').exists()).toBe(false);
+    await checkpoint
+      .findAll('button')
+      .find((b) => b.text() === 'I practised the repair')!
+      .trigger('click');
+    await save('Form B response');
+    expect(checkpoint.text()).toContain('seven days after Form B');
+    expect(checkpoint.text()).not.toContain('Save Form C');
+    const journal = JSON.parse(localStorage.getItem('dutch-adventure-preview-v1')!);
+    expect(journal.checkpoints['a1-check-06'].observations).toMatchObject([
+      { form: 'A', response: 'Form A response', mode: 'self' },
+      { form: 'B', response: 'Form B response', mode: 'self' },
+    ]);
+    page.unmount();
+  });
+  it('keeps the rehearsal complication out of sight until the learner initiates a turn', async () => {
+    const l = lessons.find(({ id }) => id === 'a1-06')!;
+    const store = usePilotState();
+    store.journal.value.work[l.id] = {
+      phase: 'exchange',
+      draft: '',
+      support: [],
+      reviews: [],
+      samples: [],
+      exchange: { step: 'start', lines: [] },
+    };
+    const page = await mountSuspended(Preview);
+    const row = page.findAll('.row')[5]!;
+    await row.get('button').trigger('click');
+    expect(page.text()).not.toContain(l.interruption);
+    await page.get('[name=utterance]').setValue('Dit zijn mijn zus en broer.');
+    await page
+      .findAll('button')
+      .find((b) => b.text() === 'Open the conversation')!
+      .trigger('click');
+    expect(page.text()).toContain(l.interruption);
+    await page.get('[name=utterance]').setValue('Ik moet het nog navragen.');
+    await page
+      .findAll('button')
+      .find((b) => b.text() === 'Leave it open and explain the next step')!
+      .trigger('click');
+    await page.get('[name=response]').setValue('We spreken later verder.');
+    await page
+      .findAll('button')
+      .find((b) => b.text() === 'Save response')!
+      .trigger('click');
+    expect(store.journal.value.work[l.id]!.samples[0]).toMatchObject({
+      result: 'review',
+      assessed: false,
+      exchange: { step: 'done', slot: 'defer' },
+    });
+    page.unmount();
+  });
+  it('opens extra practice from a chapter and restores drafts, transcript exposure and revisions', async () => {
+    const page = await mountSuspended(Preview);
+    const click = async (label: string) =>
+      page
+        .findAll('button')
+        .find((button) => button.text() === label)!
+        .trigger('click');
+    await click('Extra practice');
+    expect(page.text()).toContain('Bij de tuindeur');
+    expect(page.text()).not.toContain('Possible answer');
+    await click('Show transcript');
+    await page.get('[name=practice-response]').setValue('Mo');
+    await page.get('form').trigger('submit');
+    expect(page.text()).toContain('Matches an example');
+    await click('Next activity');
+    await page.get('[name=practice-response]').setValue('in de tuin');
+    await click('← All lessons');
+    await click('Extra practice · 1 attempted');
+    expect((page.get('[name=practice-response]').element as HTMLTextAreaElement).value).toBe(
+      'in de tuin',
+    );
+    await page.get('form').trigger('submit');
+    await click('Edit my answer');
+    await page.get('form').trigger('submit');
+    const saved = JSON.parse(localStorage.getItem('dutch-adventure-preview-v1')!);
+    expect(saved.practice['a1-01'].items['a1-01/practice/listen-2'].attempts).toMatchObject([
+      { response: 'in de tuin', support: ['transcript seen'], version: 1 },
+      { response: 'in de tuin', support: ['transcript seen'], version: 1 },
+    ]);
+    expect(saved.work).toEqual({});
+    page.unmount();
+  });
+  it('keeps the complication out of view until the first turn and saves both turns as rehearsal', async () => {
+    const page = await mountSuspended(Preview);
+    const click = async (label: string) =>
+      page
+        .findAll('button')
+        .find((button) => button.text() === label)!
+        .trigger('click');
+    await click('Extra practice');
+    await page.get('select').setValue('a1-01/practice/interact');
+    expect(page.text()).not.toContain('Ik heet Pam');
+    await page.get('[name=utterance]').setValue('Hoi, ik ben Eva. Hoe heet jij?');
+    await click('Open the conversation');
+    expect(page.text()).toContain('Ik heet Pam');
+    await page.get('[name=utterance]').setValue('Ja, ik woon hier pas.');
+    await click('Confirm the revised agreement');
+    await page.get('[name=practice-response]').setValue('Ik heb Pam leren kennen.');
+    await page.get('form').trigger('submit');
+    expect(page.text()).toContain('For self-review');
+    const saved = JSON.parse(localStorage.getItem('dutch-adventure-preview-v1')!);
+    expect(saved.practice['a1-01'].items['a1-01/practice/interact'].attempts[0].turns).toHaveLength(
+      4,
+    );
     page.unmount();
   });
   it('keeps damaged journals intact', async () => {

@@ -1,6 +1,6 @@
 # Baseline and pilot • 17 December 2026
 
-**Publication is on hold.** The app contains nine authored lessons at `/preview`. Everyone can still use the original course. The pilot has no recruited participants, qualified ratings, approved human recordings or observed retention results. Automated test answers are fixtures and must never enter a cohort report.
+**Publication is on hold.** The original nine authored pilot lessons are part of the [expanded preview](releases-2-5.md) at `/preview`. Everyone can still use the original course. The pilot has no recruited participants, qualified ratings, approved human recordings or observed retention results. Automated test answers are fixtures and must never enter a cohort report.
 
 ## What to use
 
@@ -38,4 +38,4 @@ Existing chapter records hydrate by stable ID, falling back to the original orde
 
 On 17 December the author checked the supplied scripts against the four tracks, checked revised pickup facts, the full repair window, and the budget arithmetic, and tested the nine partner paths in software. Chrome verification included an interrupted A1 spelling lesson at desktop and phone widths, transcript-supported responses, two writing drafts, an old-build save, migration and restoration. The current preview supports approved local recordings with timed regions. It presently uses labelled device speech or a live reader. Browser playback state was observed. No by-ear speech, speaker identity, headphone, phone speaker or physical microphone sign-off has been performed.
 
-Before commissioning audio, cold-read every script, review phrasing and timing, secure speaker consent and rights, and verify exact transcripts against the recorded takes. Supply line regions in seconds. Name a reviewer for every take. Keep acquisition, editing, review, engineering and revision hours separate. Record the date, lesson version and reason for each change. No expansion or efficacy decision has been made.
+Before commissioning audio, cold-read every script, review phrasing and timing, secure speaker consent and rights, and verify exact transcripts against the recorded takes. Supply line regions in seconds. Name a reviewer for every take. Keep acquisition, editing, review, engineering and revision hours separate. Record the date, lesson version and reason for each change. No publication or efficacy decision has been made.

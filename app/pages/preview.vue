@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { lessons } from '~/data/course';
+import { checkpoints } from '~/data/course/assessment';
+import { courseSenses } from '~/data/course/lexicon';
+import { practiceByChapter } from '~/data/course/practice';
+import type { PracticeSet, PracticeWork } from '~/data/course/practice/author';
+import { workshops } from '~/data/course/workshops';
+import { lessons, levels, courseModules } from '~/data/course';
 import { getChapter } from '~/data/chapters';
 import { readSession, backups, restoreLegacy } from '~/utils/courseSave';
 import { due, days, dayMs, completedLesson, activitySummary } from '~/utils/pilotEvidence';
@@ -7,12 +12,36 @@ import type { PilotLesson as Lesson, PilotPhase, Attempt } from '~/types/learnin
 
 const { journal, now, loaded, error, recommendation, begin, clear, key } = usePilot();
 const tab = ref('lessons');
+const level = ref<(typeof levels)[number]>('A1');
+const heading = ref<HTMLElement>();
+const visibleModules = computed(() =>
+  courseModules.filter((module) => module.level === level.value),
+);
+const visibleChecks = computed(() => checkpoints.filter((check) => check.level === level.value));
+const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
+const titles = new Map(lessons.map((lesson) => [lesson.id, lesson.title]));
+const senses = new Map(courseSenses.map((sense) => [sense.introduced, sense]));
+const activeSense = computed(() => selected.value && senses.get(selected.value.id));
 const route = useRoute();
 function followQuery() {
   tab.value = route.query.library ? 'library' : route.query.evidence ? 'evidence' : 'lessons';
 }
 watch(() => route.fullPath, followQuery);
 const selected = ref<Lesson>();
+const selectedPractice = ref<PracticeSet>();
+function openPractice(id: string) {
+  selectedPractice.value = practiceByChapter.get(id);
+  window.scrollTo(0, 0);
+}
+function savePractice(record: PracticeWork) {
+  if (!selectedPractice.value) return;
+  journal.value.practice = { ...journal.value.practice, [selectedPractice.value.chapter]: record };
+}
+function practiceProgress(id: string) {
+  return Object.values(journal.value.practice?.[id]?.items ?? {}).filter(
+    (item) => item.attempts.length,
+  ).length;
+}
 const work = computed(() => journal.value.work);
 const summaries = computed(() =>
   Object.fromEntries(Object.entries(work.value).map(([id, w]) => [id, activitySummary(w)])),
@@ -26,13 +55,19 @@ onMounted(() => {
   followQuery();
   try {
     legacy.value = backups();
-    for (const l of lessons)
-      baseline.value[l.id] = readSession(getChapter(l.baseline)!)?.attempts ?? [];
+    const originalAttempts = new Map(
+      [...new Set(lessons.map((l) => l.baseline))].map((slug) => [
+        slug,
+        readSession(getChapter(slug)!)?.attempts ?? [],
+      ]),
+    );
+    for (const l of lessons) baseline.value[l.id] = originalAttempts.get(l.baseline) ?? [];
   } catch {
     /* Local storage may be disabled. */
   }
 });
 function open(l: Lesson, phase?: PilotPhase) {
+  level.value = l.level;
   begin(l);
   const w = work.value[l.id]!;
   w.baseline ??= baseline.value[l.id] ?? [];
@@ -62,12 +97,18 @@ function expose(l: Lesson) {
 }
 function close() {
   selected.value = undefined;
+  selectedPractice.value = undefined;
+  nextTick(() => heading.value?.focus());
   window.scrollTo(0, 0);
 }
 function download() {
   const data = {
     preview: journal.value,
-    baseline: baseline.value,
+    baseline: Object.fromEntries(
+      lessons
+        .filter((l, i) => lessons.findIndex((entry) => entry.baseline === l.baseline) === i)
+        .map((l) => [l.baseline, baseline.value[l.id] ?? []]),
+    ),
     damaged: error.value ? localStorage.getItem(key) : undefined,
   };
   const url = URL.createObjectURL(
@@ -90,17 +131,31 @@ function confirm() {
 <template>
   <div class="preview">
     <p v-if="error" role="alert">{{ error }}</p>
-    <PilotLesson v-if="selected && current" :lesson="selected" :work="current" @close="close" />
+    <PilotLesson
+      v-if="selected && current"
+      :lesson="selected"
+      :work="current"
+      :vocabulary="activeSense"
+      @close="close"
+    />
+    <CoursePractice
+      v-else-if="selectedPractice"
+      :key="selectedPractice.chapter"
+      :set="selectedPractice"
+      :work="journal.practice?.[selectedPractice.chapter]"
+      @save="savePractice"
+      @close="close"
+    />
     <template v-else>
       <div class="eyebrow">Course preview · A1 to B2</div>
-      <h1>Dutch in practice</h1>
+      <h1 ref="heading" tabindex="-1">Dutch in practice</h1>
       <p>
         Choose a situation, try it in Dutch and come back a week later. These draft lessons are for
         practice. Your course progress stays separate.
       </p>
       <nav class="actions" aria-label="Preview">
         <button
-          v-for="name in ['lessons', 'library', 'evidence']"
+          v-for="name in ['lessons', 'checkpoints', 'library', 'evidence']"
           :key="name"
           :aria-pressed="tab === name"
           @click="tab = name"
@@ -108,6 +163,12 @@ function confirm() {
           {{ name }}
         </button>
       </nav>
+      <label v-if="loaded">
+        Course level
+        <select v-model="level">
+          <option v-for="item in levels" :key="item">{{ item }}</option>
+        </select>
+      </label>
       <template v-if="loaded">
         <template v-if="tab === 'lessons'">
           <aside>
@@ -116,7 +177,8 @@ function confirm() {
             <p>{{ recommendation.lesson.outcome }}</p>
             <button class="primary" @click="open(recommendation.lesson)">Open lesson →</button>
           </aside>
-          <h2>Choose your starting point</h2>
+          <CoursePrimer v-if="level === 'A1'" />
+          <h2>{{ level }} lessons</h2>
           <p>
             New to Dutch? Start with A1 01. Returning learners can take the entry check in any
             lesson. For a baseline, try the linked original chapter first.
@@ -150,128 +212,201 @@ function confirm() {
           </aside>
         </template>
         <template v-if="tab === 'library'"
-          ><h2>Language in context</h2>
+          ><h2>{{ level }} language in context</h2>
           <p>
             Opening a lesson here exposes study material. Practise the phrases again in a new
             situation.
           </p></template
         >
-        <section v-for="l in lessons" :key="l.id" class="row">
-          <div class="line">
-            <strong>{{ l.id.toUpperCase() }} · {{ l.title }}</strong
-            ><span>{{ l.minutes }} min</span>
-          </div>
-          <p>{{ l.outcome }}</p>
-          <template v-if="tab === 'lessons'">
-            <div class="actions">
-              <button v-if="!work[l.id]?.finished" @click="open(l)">
-                {{ work[l.id] ? 'Resume' : 'Start' }}
-              </button>
-              <template v-else>
-                <strong>{{
-                  completedLesson(work[l.id]) ? 'Completed' : 'Entry shortcut taken'
-                }}</strong>
-                <button
-                  v-for="day in due(work[l.id]!, now)"
-                  :key="day"
-                  @click="open(l, ('day' + day) as PilotPhase)"
-                >
-                  Day {{ day }} review
-                </button>
-                <button @click="open(l, 'transfer')">Retry independently</button>
-                <button v-if="work[l.id]?.phase !== 'reflect'" @click="open(l)">Resume</button>
-                <button @click="open(l, 'entry')">Revisit lesson</button>
-              </template>
-              <NuxtLink :to="'/chapter/' + l.baseline"
-                >Original chapter · {{ baseline[l.id]?.length ?? 0 }}
-                {{ baseline[l.id]?.length === 1 ? 'attempt' : 'attempts' }}</NuxtLink
-              >
-            </div>
-            <p v-if="work[l.id]?.finished">
-              Week card available
-              {{ new Date(work[l.id]!.finished! + 7 * dayMs).toLocaleDateString() }} with a partner.
-            </p>
-          </template>
-          <details
-            v-else-if="tab === 'library'"
-            @toggle="($event.target as HTMLDetailsElement).open && expose(l)"
-          >
-            <summary>Sounds, phrases and reading</summary>
-            <blockquote>{{ l.text }}</blockquote>
-            <p>{{ l.bridge }}</p>
-            <p>{{ l.sound }}</p>
-            <p>{{ l.grammar }}</p>
-            <p v-for="(forms, status) in l.forms" :key="status">
-              <strong>{{ status }}</strong> · {{ forms.join(' • ') }}
-            </p>
-            <PilotAudio
-              :lesson="l"
-              @support="
-                (kind) => {
-                  begin(l);
-                  work[l.id]!.support.push(kind);
-                }
+        <template v-if="tab === 'checkpoints'">
+          <h2>{{ level }} checkpoints</h2>
+          <p>
+            After the first task, repair one issue and try a parallel form. Return a week later for
+            a different task. Records are local and unverified.
+          </p>
+          <details v-for="check in visibleChecks" :key="check.id" class="row">
+            <summary>
+              {{ check.kind }} · after {{ check.after.toUpperCase() }} ·
+              {{ titles.get(check.after) }}
+            </summary>
+            <CourseCheckpoint
+              :key="check.id"
+              :checkpoint="check"
+              :work="journal.checkpoints?.[check.id]"
+              :now="now"
+              :repair-title="titles.get(check.after)!"
+              @save="
+                (record) => (journal.checkpoints = { ...journal.checkpoints, [check.id]: record })
               "
+              @repair="open(lessonById.get(check.after)!, 'build')"
             />
-            <NuxtLink :to="'/chapter/' + l.review">Further practice</NuxtLink>
           </details>
-          <template v-else>
-            <p>
-              Original chapter · {{ baseline[l.id]?.length ?? 0 }}
-              {{ baseline[l.id]?.length === 1 ? 'attempt' : 'attempts' }} ·
-              {{
-                completedLesson(work[l.id])
-                  ? 'Lesson completed'
-                  : work[l.id]?.finished
-                    ? 'Entry shortcut taken'
-                    : 'Pending'
-              }}
-            </p>
-            <p v-if="summaries[l.id]">
-              {{ summaries[l.id]!.firstAttempts }} first responses ·
-              {{ summaries[l.id]!.supported }} with help ·
-              {{ summaries[l.id]!.revisions }} revisions · {{ summaries[l.id]!.flagged }} flagged ·
-              {{ summaries[l.id]!.activeSeconds }} active seconds
-            </p>
-            <details v-if="work[l.id]?.baseline?.length">
-              <summary>Original attempts before the preview</summary>
-              <p v-for="a in work[l.id]?.baseline" :key="a.createdAt">
-                {{ a.exerciseId }} · {{ a.answer }} · {{ a.feedback.outcome }} ·
-                {{ a.modality ?? 'mode unknown' }}
-              </p>
-            </details>
-            <p>
-              Reviews ·
-              {{
-                days
-                  .map(
-                    (d) =>
-                      d +
-                      'd ' +
-                      (work[l.id]?.reviews.some((r) => r === 'day' + d) ? 'done' : 'pending'),
-                  )
-                  .join(' · ')
-              }}
-            </p>
-            <details v-for="s in work[l.id]?.samples" :key="s.at">
-              <summary>
-                {{ s.phase }} · {{ s.revision ? 'revision' : 'first response' }} · {{ s.result }} ·
-                {{ s.support.join(', ') || 'no reported help' }}
-              </summary>
-              <p v-for="(line, index) in s.exchange?.lines" :key="index">{{ line }}</p>
-              <p>{{ s.answer }}</p>
-              <p>{{ s.feedback }}</p>
+        </template>
+        <template v-else>
+          <section v-for="module in visibleModules" :key="module.id">
+            <h3>{{ module.title }}</h3>
+            <template v-if="tab === 'library' && senses.get(module.id)">
               <p>
-                {{ s.mode }} · input {{ s.input }} ·
-                {{ s.priorExposure ? 'previously exposed' : 'first encounter' }} ·
-                {{ s.seconds }} active seconds · {{ s.reviewer }}
-                {{ s.challenged ? '· flagged' : '' }}
+                <strong lang="nl">{{ senses.get(module.id)!.form }}</strong> ·
+                {{ senses.get(module.id)!.status }}
               </p>
-              <p v-for="(rating, goal) in s.ratings" :key="goal">{{ goal }} · {{ rating }}</p>
-              <p>{{ s.notes }}</p>
-            </details>
-          </template>
-        </section>
+              <p>
+                {{ senses.get(module.id)!.meaning }} ·
+                <span lang="nl">{{ senses.get(module.id)!.example }}</span>
+              </p>
+              <div class="actions">
+                Revisit the phrase
+                <button
+                  v-for="id in senses.get(module.id)!.practice"
+                  :key="id"
+                  @click="open(lessonById.get(id)!)"
+                >
+                  {{ id.toUpperCase() }} · {{ titles.get(id) }}
+                </button>
+              </div>
+            </template>
+            <section v-for="l in module.lessons" :key="l.id" class="row">
+              <div class="line">
+                <strong>{{ l.id.toUpperCase() }} · {{ l.title }}</strong
+                ><span>{{ l.minutes }} min</span>
+              </div>
+              <p>{{ l.outcome }}</p>
+              <template v-if="tab === 'lessons'">
+                <div class="actions">
+                  <button v-if="!work[l.id]?.finished" @click="open(l)">
+                    {{ work[l.id] ? 'Resume' : 'Start' }}
+                  </button>
+                  <template v-else>
+                    <strong>{{
+                      completedLesson(work[l.id]) ? 'Completed' : 'Entry shortcut taken'
+                    }}</strong>
+                    <button
+                      v-for="day in due(work[l.id]!, now)"
+                      :key="day"
+                      @click="open(l, ('day' + day) as PilotPhase)"
+                    >
+                      Day {{ day }} review
+                    </button>
+                    <button @click="open(l, 'transfer')">Retry independently</button>
+                    <button v-if="work[l.id]?.phase !== 'reflect'" @click="open(l)">Resume</button>
+                    <button @click="open(l, 'entry')">Revisit lesson</button>
+                  </template>
+                  <button @click="openPractice(l.id)">
+                    Extra practice<span v-if="practiceProgress(l.id)">
+                      · {{ practiceProgress(l.id) }} attempted</span
+                    >
+                  </button>
+                  <NuxtLink v-if="l.id === 'a1-20'" to="/chapter/een-dagje-uit"
+                    >Read the Thomas story and practise a new invitation</NuxtLink
+                  >
+                  <NuxtLink :to="'/chapter/' + l.baseline"
+                    >Original chapter · {{ baseline[l.id]?.length ?? 0 }}
+                    {{ baseline[l.id]?.length === 1 ? 'attempt' : 'attempts' }}</NuxtLink
+                  >
+                </div>
+                <p v-if="work[l.id]?.finished">
+                  Week card available
+                  {{ new Date(work[l.id]!.finished! + 7 * dayMs).toLocaleDateString() }} with a
+                  partner.
+                </p>
+              </template>
+              <details
+                v-else-if="tab === 'library'"
+                @toggle="($event.target as HTMLDetailsElement).open && expose(l)"
+              >
+                <summary>Sounds, phrases and reading</summary>
+                <blockquote>{{ l.text }}</blockquote>
+                <p>{{ l.bridge }}</p>
+                <p>{{ l.sound }}</p>
+                <p>{{ l.grammar }}</p>
+                <p v-for="(forms, status) in l.forms" :key="status">
+                  <strong>{{ status }}</strong> · {{ forms.join(' • ') }}
+                </p>
+                <PilotAudio
+                  :lesson="l"
+                  @support="
+                    (kind) => {
+                      begin(l);
+                      work[l.id]!.support.push(kind);
+                    }
+                  "
+                />
+                <NuxtLink :to="'/chapter/' + l.review">Further practice</NuxtLink>
+              </details>
+              <template v-else>
+                <p>
+                  Original chapter · {{ baseline[l.id]?.length ?? 0 }}
+                  {{ baseline[l.id]?.length === 1 ? 'attempt' : 'attempts' }} ·
+                  {{
+                    completedLesson(work[l.id])
+                      ? 'Lesson completed'
+                      : work[l.id]?.finished
+                        ? 'Entry shortcut taken'
+                        : 'Pending'
+                  }}
+                </p>
+                <button v-if="practiceProgress(l.id)" @click="openPractice(l.id)">
+                  Review extra practice · {{ practiceProgress(l.id) }} attempted
+                </button>
+                <p v-if="summaries[l.id]">
+                  {{ summaries[l.id]!.firstAttempts }} first responses ·
+                  {{ summaries[l.id]!.supported }} with help ·
+                  {{ summaries[l.id]!.revisions }} revisions ·
+                  {{ summaries[l.id]!.flagged }} flagged ·
+                  {{ summaries[l.id]!.activeSeconds }} active seconds
+                </p>
+                <details v-if="work[l.id]?.baseline?.length">
+                  <summary>Original attempts before the preview</summary>
+                  <p v-for="a in work[l.id]?.baseline" :key="a.createdAt">
+                    {{ a.exerciseId }} · {{ a.answer }} · {{ a.feedback.outcome }} ·
+                    {{ a.modality ?? 'mode unknown' }}
+                  </p>
+                </details>
+                <p>
+                  Reviews ·
+                  {{
+                    days
+                      .map(
+                        (d) =>
+                          d +
+                          'd ' +
+                          (work[l.id]?.reviews.some((r) => r === 'day' + d) ? 'done' : 'pending'),
+                      )
+                      .join(' · ')
+                  }}
+                </p>
+                <details v-for="s in work[l.id]?.samples" :key="s.at">
+                  <summary>
+                    {{ s.phase }} · {{ s.revision ? 'revision' : 'first response' }} ·
+                    {{ s.result }} ·
+                    {{ s.support.join(', ') || 'no reported help' }}
+                  </summary>
+                  <p v-for="(line, index) in s.exchange?.lines" :key="index">{{ line }}</p>
+                  <p>{{ s.answer }}</p>
+                  <p>{{ s.feedback }}</p>
+                  <p>
+                    {{ s.mode }} · input {{ s.input }} ·
+                    {{ s.priorExposure ? 'previously exposed' : 'first encounter' }} ·
+                    {{ s.seconds }} active seconds · {{ s.reviewer }}
+                    {{ s.challenged ? '· flagged' : '' }}
+                  </p>
+                  <p v-for="(rating, goal) in s.ratings" :key="goal">{{ goal }} · {{ rating }}</p>
+                  <p>{{ s.notes }}</p>
+                </details>
+              </template>
+            </section>
+          </section>
+          <section v-if="level === 'B2' && tab === 'library'">
+            <h2>Workshops and cultural electives</h2>
+            <div v-for="item in workshops" :key="item.slug" class="row">
+              <NuxtLink :to="'/chapter/' + item.slug">{{ getChapter(item.slug)?.title }}</NuxtLink>
+              <p>
+                {{ item.elective ? 'Cultural elective' : 'After ' + item.after.toUpperCase() }} ·
+                {{ item.task }}
+              </p>
+            </div>
+          </section>
+        </template>
       </template>
       <NuxtLink to="/">← Return to the full course</NuxtLink>
     </template>
