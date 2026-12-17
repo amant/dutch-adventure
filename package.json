@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "course:report": "jiti scripts/course.ts",
+    "course:cohort": "jiti scripts/cohort.ts",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",

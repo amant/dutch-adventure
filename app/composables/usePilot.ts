@@ -1,3 +1,4 @@
+import { validValidation, type Validation } from '~/utils/courseValidation';
 import type { CheckpointWork } from '~/data/course/assessment';
 import type { PracticeWork } from '~/data/course/practice/author';
 import { lessons } from '~/data/course';
@@ -10,6 +11,7 @@ interface Journal {
   schemaVersion: 1;
   work: Record<string, Work>;
   last?: string;
+  validation?: Validation;
   checkpoints?: Record<string, CheckpointWork>;
   practice?: Record<string, PracticeWork>;
 }
@@ -99,6 +101,7 @@ export function usePilot() {
             ))
         )
           throw Error();
+        if (data.validation !== undefined && !validValidation(data.validation)) throw Error();
         journal.value = data;
       }
     } catch {

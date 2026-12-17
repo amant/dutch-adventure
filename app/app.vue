@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 useHead({
+  htmlAttrs: { lang: 'en' },
   title: 'Netherlands Taal Avonturen | Grand Line Dutch Learning',
   meta: [
     { name: 'description', content: 'Master Dutch through an epic anime-inspired language voyage from A1 to B2.' },
@@ -33,6 +34,7 @@ const navLinks = [
 <template>
   <div class="app-shell">
     <NuxtRouteAnnouncer />
+    <a class="skip-link" href="#course-content">Skip to content</a>
 
     <!-- Top Adventure Header -->
     <header class="topbar">
@@ -66,6 +68,7 @@ const navLinks = [
           class="mobile-toggle"
           :class="{ active: isMobileNavOpen }"
           aria-label="Toggle navigation menu"
+          :aria-expanded="isMobileNavOpen"
           @click="toggleMobileNav"
         >
           <span class="bar" />
@@ -95,7 +98,7 @@ const navLinks = [
     </header>
 
     <!-- Main Content Area -->
-    <main class="main-content">
+    <main id="course-content" tabindex="-1" class="main-content">
       <NuxtPage />
     </main>
 
@@ -114,14 +117,14 @@ const navLinks = [
 
         <div class="footer-links">
           <div class="footer-col">
-            <h4>Log Pose</h4>
+            <h2>Log Pose</h2>
             <NuxtLink to="/">Home Base</NuxtLink>
             <NuxtLink to="/progress">Capability Map</NuxtLink>
             <NuxtLink to="/graph">Language Graph</NuxtLink>
             <NuxtLink to="/sandbox">Scenario Sandbox</NuxtLink>
           </div>
           <div class="footer-col">
-            <h4>Training Grounds</h4>
+            <h2>Training Grounds</h2>
             <NuxtLink to="/smart-review">Smart Review</NuxtLink>
             <NuxtLink to="/vocabulary">Vocabulary Vault</NuxtLink>
             <NuxtLink to="/grammar">Grammar Lab</NuxtLink>
@@ -138,6 +141,24 @@ const navLinks = [
 </template>
 
 <style scoped lang="scss">
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.75rem;
+  background: white;
+  color: $ocean-dark;
+
+  &:not(:focus) {
+    transform: translateY(-150%);
+  }
+}
+
+.main-content {
+  scroll-margin-top: 7rem;
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -407,7 +428,7 @@ const navLinks = [
   flex-direction: column;
   gap: 10px;
 
-  h4 {
+  h2 {
     font-family: $font-anime;
     font-size: 13px;
     font-weight: 800;

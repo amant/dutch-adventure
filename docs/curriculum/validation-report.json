@@ -1,0 +1,58 @@
+{
+  "publication": "blocked",
+  "reviewDate": "2026-12-17",
+  "version": 1,
+  "placementTasks": 72,
+  "examTasks": 19,
+  "listeningScriptsWithTranscript": 16,
+  "coreRecordings": 0,
+  "sources": [
+    "https://www.staatsexamensnt2.nl/voorbereiden/hoe-ziet-het-examen-eruit",
+    "https://nt2-oefenomgeving.facet.onl/facet-openbaar-portaal/oefenen/opdrachten"
+  ],
+  "pending": [
+    "Rights and speaker consent sign-off",
+    "Human recordings and listening review",
+    "Independent accessibility testing",
+    "NT2 review of exemplars and anchors",
+    "Observed cohorts and delayed outcomes"
+  ],
+  "skills": [
+    {
+      "skill": "Reading",
+      "limitation": "A single keyed choice per task can be guessed. Longer texts need independent review.",
+      "observedLearners": null,
+      "verifiedOutcomes": null
+    },
+    {
+      "skill": "Listening",
+      "limitation": "Device speech or partner reading is self-reported. No calibrated listening score.",
+      "observedLearners": null,
+      "verifiedOutcomes": null
+    },
+    {
+      "skill": "Writing",
+      "limitation": "Self-check only. Accuracy, cohesion and register await assessment.",
+      "observedLearners": null,
+      "verifiedOutcomes": null
+    },
+    {
+      "skill": "Speaking",
+      "limitation": "Self-report only. Voice is not saved or rated for fluency or intelligibility.",
+      "observedLearners": null,
+      "verifiedOutcomes": null
+    },
+    {
+      "skill": "Interaction",
+      "limitation": "Partner observations require independent review of a live exchange.",
+      "observedLearners": null,
+      "verifiedOutcomes": null
+    },
+    {
+      "skill": "Mediation",
+      "limitation": "Written relay only. Source fidelity needs human review.",
+      "observedLearners": null,
+      "verifiedOutcomes": null
+    }
+  ]
+}

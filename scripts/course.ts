@@ -1,3 +1,4 @@
+import { validationReport } from './course/validation';
 import { practiceCoverage } from './course/practice-coverage';
 import { coursePractice, practiceByChapter } from '../app/data/course/practice';
 import { courseSenses } from '../app/data/course/lexicon';
@@ -280,3 +281,4 @@ output('docs/curriculum/release-coverage.json', {
   checkpoints,
   workshops,
 });
+output('docs/curriculum/validation-report.json', validationReport());

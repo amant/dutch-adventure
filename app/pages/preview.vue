@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { followUps, type Validation } from '~/utils/courseValidation';
 import { checkpoints } from '~/data/course/assessment';
 import { courseSenses } from '~/data/course/lexicon';
 import { practiceByChapter } from '~/data/course/practice';
@@ -11,6 +12,13 @@ import { due, days, dayMs, completedLesson, activitySummary } from '~/utils/pilo
 import type { PilotLesson as Lesson, PilotPhase, Attempt } from '~/types/learning';
 
 const { journal, now, loaded, error, recommendation, begin, clear, key } = usePilot();
+function saveValidation(update: Partial<Validation>) {
+  journal.value.validation = { placement: [], exams: [], ...journal.value.validation, ...update };
+}
+const placements = computed(() => journal.value.validation?.placement ?? []);
+const seen = computed(() => journal.value.validation?.seen ?? []);
+const dueSkills = computed(() => followUps(placements.value, now.value));
+const rehearsals = computed(() => journal.value.validation?.exams ?? []);
 const tab = ref('lessons');
 const level = ref<(typeof levels)[number]>('A1');
 const heading = ref<HTMLElement>();
@@ -24,9 +32,17 @@ const senses = new Map(courseSenses.map((sense) => [sense.introduced, sense]));
 const activeSense = computed(() => selected.value && senses.get(selected.value.id));
 const route = useRoute();
 function followQuery() {
-  tab.value = route.query.library ? 'library' : route.query.evidence ? 'evidence' : 'lessons';
+  tab.value = route.query.placement
+    ? 'placement'
+    : route.query.exams
+      ? 'exams'
+      : route.query.library
+        ? 'library'
+        : route.query.evidence
+          ? 'evidence'
+          : 'lessons';
 }
-watch(() => route.fullPath, followQuery);
+watch(() => JSON.stringify(route.query), followQuery);
 const selected = ref<Lesson>();
 const selectedPractice = ref<PracticeSet>();
 function openPractice(id: string) {
@@ -155,7 +171,7 @@ function confirm() {
       </p>
       <nav class="actions" aria-label="Preview">
         <button
-          v-for="name in ['lessons', 'checkpoints', 'library', 'evidence']"
+          v-for="name in ['lessons', 'placement', 'checkpoints', 'library', 'exams', 'evidence']"
           :key="name"
           :aria-pressed="tab === name"
           @click="tab = name"
@@ -163,7 +179,7 @@ function confirm() {
           {{ name }}
         </button>
       </nav>
-      <label v-if="loaded">
+      <label v-if="loaded && tab !== 'placement' && tab !== 'exams'">
         Course level
         <select v-model="level">
           <option v-for="item in levels" :key="item">{{ item }}</option>
@@ -171,6 +187,9 @@ function confirm() {
       </label>
       <template v-if="loaded">
         <template v-if="tab === 'lessons'">
+          <button v-if="dueSkills.length" class="primary" @click="tab = 'placement'">
+            Follow-up due · {{ dueSkills.map((p) => p.skill).join(', ') }}
+          </button>
           <aside>
             <strong>{{ recommendation.reason }} · {{ recommendation.lesson.minutes }} min</strong>
             <h2>{{ recommendation.lesson.title }}</h2>
@@ -186,13 +205,20 @@ function confirm() {
         </template>
         <template v-if="tab === 'evidence'">
           <h2>Practice record</h2>
+          <div class="actions">
+            <button @click="tab = 'placement'">
+              Placement and follow-up · {{ placements.length }} samples
+            </button>
+            <button @click="tab = 'exams'">Exam rehearsals · {{ rehearsals.length }}</button>
+          </div>
           <p>
             Completion records activity. A checked response only matches a specific exercise. Typed
             work gives no spoken credit. All broader skill judgements await review.
           </p>
           <p>
             The download includes the written responses in your preview and linked original
-            chapters. Keep your file private.
+            chapters, placement and follow-up responses, access notes and exam rehearsals. Keep your
+            file private.
           </p>
           <button @click="download">Export drafts and baseline attempts</button>
           <button @click="confirmAction = 'clear'">Delete preview data</button>
@@ -218,7 +244,21 @@ function confirm() {
             situation.
           </p></template
         >
-        <template v-if="tab === 'checkpoints'">
+        <CoursePlacement
+          v-if="tab === 'placement'"
+          :records="placements"
+          :seen="seen"
+          @seen="saveValidation({ seen: [...seen, $event] })"
+          :now="now"
+          @save="saveValidation({ placement: [...placements, $event] })"
+          @open="open(lessonById.get($event)!)"
+        />
+        <CourseExams
+          v-else-if="tab === 'exams'"
+          :records="rehearsals"
+          @save="saveValidation({ exams: [...rehearsals, $event] })"
+        />
+        <template v-else-if="tab === 'checkpoints'">
           <h2>{{ level }} checkpoints</h2>
           <p>
             After the first task, repair one issue and try a parallel form. Return a week later for
@@ -543,8 +583,11 @@ function confirm() {
       background: $ocean-primary;
     }
   }
+  :focus {
+    scroll-margin-block: 7rem;
+  }
   :focus-visible {
-    outline: 3px solid $gold-deep;
+    outline: 3px solid $gold-dark;
     outline-offset: 3px;
   }
 }

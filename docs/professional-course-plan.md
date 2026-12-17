@@ -6,6 +6,10 @@
 
 [Releases 2–5 preview record](curriculum/releases-2-5.md) · [Coverage](curriculum/release-coverage.json) · [Facilitator pack](curriculum/facilitator-pack.md)
 
+[Release 6 validation preview](curriculum/release-6.md) · [Evidence and limitations by skill](curriculum/validation-report.json)
+
+Placement and optional Nt2 practice are available in the preview. Week and month follow-ups use different situations at the suggested level for each skill. Cohort outcomes, teacher calibration, human recordings and final rights and accessibility sign-off remain open.
+
 The four A1–B2 paths at `/preview` include 150 draft chapters and 36 checkpoints. The original course is still available. Publication decisions remain open pending human review, production audio and observed learner evidence. The coverage report reconciles authored practice against the volume targets. The preview record identifies the remaining recording and validation work.
 
 ## Research revision • December 2026
